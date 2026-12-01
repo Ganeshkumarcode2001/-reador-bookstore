@@ -1,0 +1,146 @@
+
+/* =================================
+   READOR - LUXURY EDITORIAL FOOTER
+================================= */
+
+.reador-footer {
+  width: 100%;
+  background: #29241f;
+  color: #faf8f4;
+  padding: 38px 7%;
+  margin-top: 0;
+  border-top: 2px solid #a16d52;
+  box-sizing: border-box;
+}
+
+.reador-footer-inner {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* Brand Section */
+
+.reador-footer-brand-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reador-footer-brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #fffdf9;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.reador-footer-brand:hover {
+  color: #c49a7e;
+}
+
+.reador-footer-tagline {
+  color: #c49a7e;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* Copyright Section */
+
+.reador-footer-copyright {
+  color: #bcb2a8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+  text-align: right;
+}
+
+.reador-footer-copyright span {
+  color: #d0a083;
+  font-weight: 600;
+}
+
+/* Hover Effects */
+
+.reador-footer a {
+  transition: color 0.3s ease;
+}
+
+.reador-footer a:hover {
+  color: #d0a083;
+}
+
+/* Tablet Responsive */
+
+@media (max-width: 900px) {
+  .reador-footer {
+    padding: 34px 5%;
+  }
+
+  .reador-footer-brand {
+    font-size: 29px;
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+  .reador-footer {
+    padding: 32px 20px;
+  }
+
+  .reador-footer-inner {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .reador-footer-brand {
+    font-size: 30px;
+  }
+
+  .reador-footer-tagline {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+  }
+
+  .reador-footer-copyright {
+    text-align: center;
+    font-size: 12px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 380px) {
+  .reador-footer {
+    padding: 28px 15px;
+  }
+
+  .reador-footer-brand {
+    font-size: 27px;
+  }
+
+  .reador-footer-copyright {
+    font-size: 11px;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .reador-footer-brand,
+  .reador-footer a {
+    transition: none;
+  }
+}

@@ -1,0 +1,4163 @@
+/* =========================
+   READOR HEADER
+========================= */
+
+.reador-header {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 110px;
+  padding: 20px 0 !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  border-bottom: 1px solid #eeeeee;
+  position: relative;
+  overflow: hidden;
+}
+
+.reador-header * {
+  box-sizing: border-box;
+}
+
+.reador-header-inner {
+  width: 90%;
+  max-width: 1600px;
+  min-height: 70px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.reador-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #26364b !important;
+  font-size: 36px;
+  font-weight: 700;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.reador-logo-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #b52d20;
+  color: white;
+  font-size: 32px;
+}
+
+.reador-logo > span:last-child > span {
+  color: #b52d20;
+}
+
+/* HEADER SEARCH */
+
+.reador-search {
+  display: flex;
+  flex: 1;
+  max-width: 650px;
+  height: 55px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.reador-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 12px 20px;
+  font-size: 17px;
+}
+
+.reador-search button {
+  width: 55px;
+  border: none;
+  background: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* HEADER ACTIONS */
+
+.reador-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.reador-actions a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #26364b !important;
+  font-size: 25px;
+  text-decoration: none !important;
+}
+
+.reador-actions small {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =========================
+   READOR NAVIGATION
+========================= */
+
+.reador-navbar {
+  width: 100%;
+  background: #ffffff;
+  border-top: 1px solid #eeeeee;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.reador-nav-inner {
+  width: 90%;
+  max-width: 1600px;
+  min-height: 60px;
+  margin: auto;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 38px !important;
+}
+
+.reador-nav-inner a {
+  display: inline-block;
+  padding: 18px 0;
+  color: #26364b !important;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.reador-nav-inner a:hover,
+.reador-nav-inner a.active {
+  color: #b52d20 !important;
+}
+
+/* =========================
+   READOR HOMEPAGE
+========================= */
+
+.reador-home {
+  display: block !important;
+  width: 100%;
+  min-height: 500px;
+  color: #26364b;
+}
+
+/* HERO SECTION */
+
+.reador-hero {
+  width: 100%;
+  min-height: 450px;
+  padding: 70px 8%;
+  background: #f8f3ed !important;
+  display: flex;
+  align-items: center;
+}
+
+.reador-hero-content {
+  max-width: 680px;
+}
+
+.hero-label,
+.featured-heading span {
+  color: #b52d20;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.reador-hero-content h1 {
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 20px 0;
+  color: #26364b;
+}
+
+.reador-hero-content p {
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+/* SHOP BUTTON */
+
+.reador-shop-btn {
+  display: inline-block;
+  padding: 15px 32px;
+  background: #b52d20;
+  color: #fff !important;
+  text-decoration: none !important;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.reador-shop-btn:hover {
+  background: #872116;
+}
+
+/* FEATURED SECTION */
+
+.reador-featured {
+  padding: 65px 8%;
+  text-align: center;
+}
+
+.featured-heading h2 {
+  font-size: 34px;
+  margin: 15px 0;
+}
+
+.featured-heading p {
+  color: #777;
+}
+
+/* CATEGORY CARDS */
+
+.reador-categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.category-card {
+  background: #f8f3ed;
+  padding: 35px 20px;
+  border-radius: 8px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.category-card h3 {
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.category-card p {
+  color: #777;
+}
+
+.category-card a {
+  color: #b52d20;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+  .reador-header-inner {
+    flex-wrap: wrap;
+  }
+
+  .reador-search {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .reador-logo {
+    font-size: 27px;
+  }
+
+  .reador-actions {
+    gap: 12px;
+  }
+
+  .reador-hero-content h1 {
+    font-size: 36px;
+  }
+
+  .reador-categories {
+    grid-template-columns: 1fr;
+  }
+
+  .reador-hero {
+    padding: 50px 6%;
+  }
+}
+
+/* READOR TOAST NOTIFICATIONS */
+
+.reador-toast {
+  position: fixed !important;
+  top: 100px !important;
+  right: 30px !important;
+  z-index: 999999 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+
+  min-width: 280px;
+  max-width: 400px;
+  padding: 18px 24px !important;
+
+  background: #ffffff !important;
+  color: #26364b !important;
+
+  border-left: 5px solid #b52d20 !important;
+  border-radius: 8px !important;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18) !important;
+
+  font-size: 15px !important;
+  font-weight: 600 !important;
+
+  animation: readorToastIn 0.35s ease forwards;
+}
+
+.reador-toast.success {
+  border-left-color: #28a745 !important;
+}
+
+.reador-toast.info {
+  border-left-color: #b52d20 !important;
+}
+
+.reador-toast-icon {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #28a745;
+  color: #ffffff;
+
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.reador-toast.info .reador-toast-icon {
+  background: #b52d20;
+}
+
+.reador-toast-message {
+  line-height: 1.5;
+}
+
+@keyframes readorToastIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 576px) {
+  .reador-toast {
+    top: 85px !important;
+    right: 15px !important;
+    left: 15px !important;
+    min-width: unset;
+    max-width: unset;
+  }
+}
+
+
+/* ==========================================
+   READOR PREMIUM HOMEPAGE REDESIGN
+========================================== */
+
+.reador-home-new {
+  background: #faf8f4;
+  color: #24221f;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+.reador-home-new a {
+  text-decoration: none;
+}
+
+/* HERO */
+.home-premium-hero {
+  min-height: 600px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  padding: 75px 8%;
+  background:
+    radial-gradient(circle at 80% 20%, #eee5d7 0, transparent 38%),
+    #faf8f4;
+  position: relative;
+}
+
+.home-hero-left {
+  max-width: 620px;
+  z-index: 2;
+}
+
+.home-eyebrow,
+.home-section-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #9a674e;
+  margin-bottom: 22px;
+}
+
+.home-premium-hero h1 {
+  font-size: clamp(44px, 5.5vw, 78px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  font-weight: 800;
+  color: #25221f;
+  margin: 0 0 24px;
+}
+
+.home-premium-hero h1 span {
+  color: #a36d53;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.home-hero-left > p {
+  max-width: 500px;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #716d66;
+  margin-bottom: 32px;
+}
+
+.home-hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.home-primary-btn {
+  background: #29241f;
+  color: #fff !important;
+  padding: 16px 25px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.home-primary-btn:hover {
+  background: #a16d52;
+  transform: translateY(-3px);
+}
+
+.home-primary-btn span {
+  font-size: 19px;
+}
+
+.home-secondary-btn {
+  color: #29241f;
+  padding: 15px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid #d5c9bb;
+  transition: 0.3s;
+}
+
+.home-secondary-btn:hover {
+  color: #a16d52;
+  border-color: #a16d52;
+}
+
+.home-trust-row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 60px;
+}
+
+.home-trust-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.home-trust-item strong {
+  font-size: 13px;
+  color: #38332e;
+}
+
+.home-trust-item span {
+  font-size: 11px;
+  color: #888178;
+}
+
+.home-trust-divider {
+  height: 35px;
+  width: 1px;
+  background: #dfd7cc;
+}
+
+/* HERO IMAGE */
+.home-hero-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.home-hero-image-wrap {
+  width: min(100%, 470px);
+  height: 460px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-hero-image-bg {
+  position: absolute;
+  width: 85%;
+  height: 85%;
+  border-radius: 48% 48% 8px 8px;
+  background: #e8ddd0;
+  transform: rotate(3deg);
+}
+
+.home-hero-book {
+  position: relative;
+  z-index: 1;
+  width: 260px;
+  max-height: 360px;
+  object-fit: contain;
+  filter: drop-shadow(15px 20px 20px rgba(45, 35, 25, 0.22));
+  transform: rotate(-6deg);
+  transition: transform 0.5s ease;
+}
+
+.home-hero-image-wrap:hover .home-hero-book {
+  transform: rotate(0deg) translateY(-8px);
+}
+
+.home-floating-note {
+  position: absolute;
+  left: -10px;
+  bottom: 50px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  padding: 16px 20px;
+  border-radius: 8px;
+  box-shadow: 0 15px 40px rgba(50, 40, 30, 0.08);
+  z-index: 2;
+}
+
+.home-note-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #f3ece3;
+  color: #a16d52;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.home-floating-note div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.home-floating-note strong {
+  font-size: 12px;
+  color: #38332e;
+}
+
+.home-floating-note div span {
+  font-size: 11px;
+  color: #8b847c;
+}
+
+.home-hero-badge {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  width: 110px;
+  height: 110px;
+  background: #a16d52;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transform: rotate(10deg);
+  z-index: 2;
+  box-shadow: 0 10px 25px rgba(130, 80, 50, 0.15);
+}
+
+.home-hero-badge span {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.home-hero-badge strong {
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+/* BENEFITS */
+.home-benefits-strip {
+  background: #29241f;
+  color: #fff;
+  padding: 27px 8%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.home-benefit {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: center;
+}
+
+.home-benefit-icon {
+  font-size: 25px;
+  color: #d2a88e;
+}
+
+.home-benefit > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.home-benefit strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.home-benefit > div > span {
+  font-size: 11px;
+  color: #b8b0a6;
+}
+
+/* SECTION HEADINGS */
+.home-category-section,
+.home-book-showcase {
+  padding: 100px 8%;
+}
+
+.home-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.home-section-heading h2 {
+  font-size: clamp(30px, 3.5vw, 48px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  color: #29241f;
+  margin: 0 0 12px;
+}
+
+.home-section-heading p {
+  color: #837b72;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.home-section-heading .home-section-label {
+  margin-bottom: 14px;
+}
+
+.home-view-all {
+  color: #4a4037;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 1px solid #d4c5b4;
+  padding-bottom: 9px;
+  transition: 0.3s;
+}
+
+.home-view-all span {
+  margin-left: 12px;
+  font-size: 17px;
+}
+
+.home-view-all:hover {
+  color: #a16d52;
+  border-color: #a16d52;
+}
+
+/* CATEGORY CARDS */
+.home-category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.home-category-card {
+  min-height: 260px;
+  position: relative;
+  padding: 25px;
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.home-category-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px rgba(40, 30, 20, 0.12);
+}
+
+.home-cat-fiction {
+  background: #e8e1d6;
+}
+
+.home-cat-business {
+  background: #dce3db;
+}
+
+.home-cat-growth {
+  background: #e8d9d1;
+}
+
+.home-cat-money {
+  background: #d9d7cc;
+}
+
+.home-category-number {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgba(50, 40, 30, 0.45);
+}
+
+.home-category-content {
+  position: relative;
+  width: 100%;
+}
+
+.home-category-content > span:first-child {
+  color: #81766b;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.home-category-content h3 {
+  font-size: 29px;
+  margin: 12px 0;
+  color: #302922;
+  letter-spacing: -1px;
+}
+
+.home-category-content p {
+  color: #72685e;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+  padding-right: 25px;
+}
+
+.home-category-arrow {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font-size: 24px;
+  color: #55473a;
+  transition: transform 0.3s ease;
+}
+
+.home-category-card:hover .home-category-arrow {
+  transform: translate(4px, -4px);
+}
+
+/* FEATURED BOOKS */
+.home-book-showcase {
+  background: #f1ede6;
+}
+
+.home-featured-books {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.home-featured-book {
+  display: block;
+  min-width: 0;
+  transition: transform 0.3s ease;
+}
+
+.home-featured-book:hover {
+  transform: translateY(-6px);
+}
+
+.home-featured-cover {
+  height: 350px;
+  position: relative;
+  background: #e4ddd3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 35px;
+  border-radius: 4px;
+}
+
+.home-featured-cover img {
+  max-height: 285px;
+  max-width: 85%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(7px 12px 12px rgba(30, 20, 10, 0.18));
+  transition: transform 0.4s ease;
+}
+
+.home-featured-book:hover .home-featured-cover img {
+  transform: scale(1.06);
+}
+
+.home-book-tag {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: #faf8f4;
+  color: #6e5847;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  padding: 8px 11px;
+  border-radius: 2px;
+}
+
+.home-featured-info {
+  padding: 22px 4px 0;
+}
+
+.home-featured-info > span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #9a735c;
+  font-weight: 700;
+}
+
+.home-featured-info h3 {
+  font-size: 20px;
+  color: #302922;
+  margin: 10px 0 6px;
+}
+
+.home-featured-info p {
+  font-size: 13px;
+  color: #847b71;
+  margin: 0;
+}
+
+/* READING PROMOTION */
+.home-reading-banner {
+  margin: 0 8% 90px;
+  min-height: 350px;
+  background: #332a24;
+  color: #fff;
+  padding: 65px 70px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.home-reading-banner-content {
+  max-width: 550px;
+  position: relative;
+  z-index: 2;
+}
+
+.home-reading-banner .home-section-label {
+  color: #c9a78c;
+}
+
+.home-reading-banner h2 {
+  font-size: clamp(35px, 4vw, 55px);
+  line-height: 1.15;
+  letter-spacing: -2px;
+  margin: 0 0 20px;
+}
+
+.home-reading-banner h2 span {
+  color: #c7a388;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.home-reading-banner p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #c4b9ac;
+  max-width: 450px;
+  margin-bottom: 25px;
+}
+
+.home-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  color: #fff;
+  border-bottom: 1px solid #a88b70;
+  padding-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.home-banner-btn:hover {
+  color: #c7a388;
+}
+
+.home-banner-btn span {
+  font-size: 20px;
+}
+
+.home-banner-decoration {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  right: 30px;
+  top: -25px;
+  opacity: 0.6;
+}
+
+.home-banner-circle {
+  position: absolute;
+  inset: 40px;
+  border: 1px solid #786352;
+  border-radius: 50%;
+}
+
+.home-banner-circle::before,
+.home-banner-circle::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #786352;
+  border-radius: 50%;
+  inset: 25px;
+}
+
+.home-banner-circle::after {
+  inset: 60px;
+}
+
+.home-banner-star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 110px;
+  color: #c4a083;
+  transform: translate(-50%, -50%);
+}
+
+.home-banner-text {
+  position: absolute;
+  bottom: 10px;
+  right: 30px;
+  color: #c6aa8d;
+  letter-spacing: 4px;
+  font-size: 10px;
+}
+
+/* FINAL CTA */
+.home-final-cta {
+  text-align: center;
+  padding: 20px 20px 110px;
+}
+
+.home-final-cta .home-section-label {
+  margin-bottom: 15px;
+}
+
+.home-final-cta h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -1.5px;
+  margin: 0 0 15px;
+  color: #29241f;
+}
+
+.home-final-cta p {
+  font-size: 14px;
+  color: #837b72;
+  margin-bottom: 28px;
+}
+
+.home-final-cta .home-primary-btn {
+  display: inline-flex;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1050px) {
+  .home-premium-hero {
+    padding: 65px 5%;
+  }
+
+  .home-category-section,
+  .home-book-showcase {
+    padding: 80px 5%;
+  }
+
+  .home-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-category-card {
+    min-height: 230px;
+  }
+
+  .home-reading-banner {
+    margin-left: 5%;
+    margin-right: 5%;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-premium-hero {
+    grid-template-columns: 1fr;
+    padding: 55px 6% 30px;
+  }
+
+  .home-premium-hero h1 {
+    font-size: 51px;
+    letter-spacing: -2px;
+  }
+
+  .home-hero-right {
+    margin-top: 30px;
+  }
+
+  .home-hero-image-wrap {
+    height: 380px;
+    max-width: 400px;
+  }
+
+  .home-hero-book {
+    max-height: 290px;
+    width: 220px;
+  }
+
+  .home-floating-note {
+    left: 0;
+    bottom: 25px;
+  }
+
+  .home-hero-badge {
+    right: 0;
+    top: 15px;
+    width: 90px;
+    height: 90px;
+  }
+
+  .home-trust-row {
+    gap: 14px;
+    margin-top: 38px;
+  }
+
+  .home-trust-item strong {
+    font-size: 11px;
+  }
+
+  .home-trust-item span {
+    font-size: 10px;
+  }
+
+  .home-benefits-strip {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 30px 6%;
+  }
+
+  .home-benefit {
+    justify-content: flex-start;
+  }
+
+  .home-category-section,
+  .home-book-showcase {
+    padding: 65px 6%;
+  }
+
+  .home-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 30px;
+  }
+
+  .home-section-heading h2 {
+    font-size: 35px;
+  }
+
+  .home-category-grid {
+    gap: 14px;
+  }
+
+  .home-category-card {
+    padding: 20px;
+    min-height: 210px;
+  }
+
+  .home-category-content h3 {
+    font-size: 24px;
+  }
+
+  .home-featured-books {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .home-featured-cover {
+    height: 350px;
+  }
+
+  .home-featured-cover img {
+    max-height: 280px;
+  }
+
+  .home-reading-banner {
+    margin: 0 6% 65px;
+    padding: 50px 30px;
+  }
+
+  .home-banner-decoration {
+    right: -200px;
+    opacity: 0.2;
+  }
+
+  .home-reading-banner h2 {
+    font-size: 42px;
+  }
+
+  .home-final-cta {
+    padding-bottom: 75px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-premium-hero h1 {
+    font-size: 42px;
+  }
+
+  .home-hero-left > p {
+    font-size: 14px;
+  }
+
+  .home-hero-buttons {
+    gap: 10px;
+  }
+
+  .home-primary-btn {
+    padding: 14px 18px;
+  }
+
+  .home-trust-row {
+    gap: 10px;
+  }
+
+  .home-trust-divider {
+    height: 28px;
+  }
+
+  .home-category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-category-card {
+    min-height: 185px;
+  }
+
+  .home-reading-banner {
+    padding: 40px 23px;
+  }
+
+  .home-reading-banner h2 {
+    font-size: 36px;
+  }
+
+  .home-final-cta h2 {
+    font-size: 34px;
+  }
+}
+
+
+/* ==========================================
+   READOR CATEGORY CARDS WITH IMAGES
+========================================== */
+
+.home-category-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Category images */
+.home-cat-fiction {
+  background-image: url("https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=85");
+}
+
+.home-cat-business {
+  background-image: url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85");
+}
+
+.home-cat-growth {
+  background-image: url("https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=85");
+}
+
+.home-cat-money {
+  background-color: #d9d7cc;
+  background-image: url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+/* Dark overlay for readable text */
+.home-category-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 15, 15, 0.08) 0%,
+    rgba(15, 15, 15, 0.22) 35%,
+    rgba(15, 15, 15, 0.78) 100%
+  );
+  z-index: -1;
+  transition: background 0.35s ease;
+}
+
+/* Text color */
+.home-category-number {
+  color: rgba(255, 255, 255, 0.75) !important;
+  z-index: 1;
+}
+
+.home-category-content {
+  z-index: 1;
+}
+
+.home-category-content > span:first-child {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.home-category-content h3 {
+  color: #ffffff !important;
+}
+
+.home-category-content p {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.home-category-arrow {
+  color: #ffffff !important;
+}
+
+/* Hover */
+.home-category-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 35px rgba(30, 20, 10, 0.25);
+}
+
+.home-category-card:hover::before {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 15, 15, 0.15) 0%,
+    rgba(15, 15, 15, 0.35) 30%,
+    rgba(15, 15, 15, 0.85) 100%
+  );
+}
+
+/* Subtle image zoom */
+.home-category-card {
+  background-size: 100% 100%;
+}
+
+.home-category-card:hover {
+  background-size: 110% 110%;
+}
+
+
+/* ==========================================
+   READOR — PREMIUM READERS' FAVOURITES
+========================================== */
+
+.home-book-showcase {
+  background: #f1ede6;
+  padding: 100px 8%;
+}
+
+.home-featured-books {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.home-featured-book {
+  min-width: 0;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.35s ease;
+}
+
+.home-featured-book:hover {
+  transform: translateY(-7px);
+}
+
+/* Book cover container */
+.home-featured-cover {
+  height: 400px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  border-radius: 5px;
+  background: #e6ded2;
+}
+
+/* Individual backgrounds */
+.home-featured-book:nth-child(1) .home-featured-cover {
+  background: #e2d8c9;
+}
+
+.home-featured-book:nth-child(2) .home-featured-cover {
+  background: #dce2d9;
+}
+
+.home-featured-book:nth-child(3) .home-featured-cover {
+  background: #dfd7ce;
+}
+
+/* Book images */
+.home-featured-cover img {
+  max-height: 310px;
+  max-width: 85%;
+  width: auto;
+  object-fit: contain;
+  border-radius: 2px;
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.17);
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+.home-featured-book:hover .home-featured-cover img {
+  transform: scale(1.06) rotate(-1deg);
+  box-shadow: 0 24px 38px rgba(0, 0, 0, 0.23);
+}
+
+/* Bestseller labels */
+.home-book-tag {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  padding: 9px 12px;
+  background: #29241f;
+  color: #fff;
+  border-radius: 2px;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  font-weight: 600;
+}
+
+/* Book details */
+.home-featured-info {
+  padding: 23px 3px 10px;
+}
+
+.home-featured-info > span {
+  color: #a16d52;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.home-featured-info h3 {
+  color: #29241f;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 10px 0 7px;
+  transition: color 0.3s ease;
+}
+
+.home-featured-book:hover .home-featured-info h3 {
+  color: #a16d52;
+}
+
+.home-featured-info p {
+  color: #82796f;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Responsive tablets */
+@media (max-width: 900px) {
+  .home-featured-books {
+    gap: 20px;
+  }
+
+  .home-featured-cover {
+    height: 330px;
+  }
+
+  .home-featured-cover img {
+    max-height: 260px;
+  }
+}
+
+/* Responsive mobiles */
+@media (max-width: 650px) {
+  .home-book-showcase {
+    padding: 65px 6%;
+  }
+
+  .home-featured-books {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .home-featured-cover {
+    height: 370px;
+  }
+
+  .home-featured-cover img {
+    max-height: 290px;
+  }
+
+  .home-featured-info h3 {
+    font-size: 20px;
+  }
+}
+
+
+/* ==========================================
+   READOR PREMIUM NAVBAR
+========================================== */
+
+.reador-navbar-premium {
+  background: #f5f1eb;
+  border-bottom: 1px solid #e8dfd5;
+  position: relative;
+  z-index: 999;
+}
+
+.reador-navbar-premium .reador-nav-inner {
+  max-width: 1500px;
+  margin: 0 auto;
+  min-height: 56px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+}
+
+.reador-navbar-premium .reador-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 56px;
+  color: #5f554a;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+/* Underline animation */
+.reador-navbar-premium .reador-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 12px;
+  width: 100%;
+  height: 1px;
+  background: #a16d52;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.reador-navbar-premium .reador-nav-link:hover {
+  color: #a16d52;
+}
+
+.reador-navbar-premium .reador-nav-link:hover::after,
+.reador-navbar-premium .reador-nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Active route */
+.reador-navbar-premium .reador-nav-link.active {
+  color: #a16d52;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .reador-navbar-premium .reador-nav-inner {
+    justify-content: space-around;
+    gap: 10px;
+    padding: 0 3%;
+  }
+
+  .reador-navbar-premium .reador-nav-link {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    height: 48px;
+  }
+
+  .reador-navbar-premium .reador-nav-link::after {
+    bottom: 9px;
+  }
+}
+
+/* =========================================
+   READOR HEADER & NAVBAR - LAYOUT FIX
+   Paste at the very bottom of styles.css
+========================================= */
+
+.reador-header-premium {
+  width: 100%;
+  position: relative;
+  top: auto;
+  z-index: 100;
+  background: #fbf9f6 !important;
+  border-bottom: 1px solid #e8e0d6;
+  box-shadow: none;
+}
+
+.reador-header-premium .reador-header-inner {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 88px;
+  height: auto;
+  margin: 0 auto;
+  padding: 18px 42px;
+  display: grid;
+  grid-template-columns: 235px minmax(260px, 1fr) 240px;
+  align-items: center;
+  gap: 36px;
+  box-sizing: border-box;
+}
+
+/* LOGO FIX */
+.reador-header-premium .reador-logo {
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.reador-header-premium .reador-logo-mark {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  font-size: 24px;
+}
+
+.reador-header-premium .reador-logo-text {
+  font-size: 27px;
+  letter-spacing: -1px;
+}
+
+.reador-header-premium .reador-logo-text small {
+  font-size: 8px;
+  letter-spacing: 1.8px;
+  margin-top: 5px;
+  line-height: 1.2;
+}
+
+/* SEARCH FIX */
+.reador-header-premium .reador-search-premium {
+  width: 100%;
+  max-width: 540px;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  display: flex;
+  box-sizing: border-box;
+  border-radius: 3px;
+}
+
+.reador-header-premium .reador-search-premium input {
+  flex: 1 1 auto;
+  width: 0;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.reador-header-premium .reador-search-premium button {
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 18px;
+  font-size: 11px;
+}
+
+/* ACTIONS FIX */
+.reador-header-premium .reador-actions-premium {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 26px;
+  margin: 0;
+}
+
+.reador-header-premium .reador-header-action {
+  min-width: 54px;
+  gap: 5px;
+}
+
+.reador-header-premium .reador-action-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.reador-header-premium .reador-action-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.reador-header-premium .reador-action-label {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.reador-header-premium .reador-header-count {
+  top: -5px;
+  right: -8px;
+}
+
+/* NAVBAR FIX */
+.reador-navbar-premium {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #f3eee7 !important;
+  border-bottom: 1px solid #e5dcd1;
+}
+
+.reador-navbar-premium .reador-nav-inner {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 46px;
+  height: 46px;
+  margin: 0 auto;
+  padding: 0 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 42px;
+  box-sizing: border-box;
+}
+
+.reador-navbar-premium .reador-nav-link {
+  height: 46px;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  color: #55483c;
+}
+
+.reador-navbar-premium .reador-nav-link::after {
+  bottom: 0;
+}
+
+/* REMOVE DEFAULT LINK/HEADER SPACING CONFLICTS */
+.reador-header-premium *,
+.reador-navbar-premium * {
+  box-sizing: border-box;
+}
+
+/* TABLET */
+@media (max-width: 1050px) {
+  .reador-header-premium .reador-header-inner {
+    grid-template-columns: 200px minmax(200px, 1fr) 205px;
+    gap: 20px;
+    padding: 16px 24px;
+  }
+
+  .reador-header-premium .reador-logo-text {
+    font-size: 24px;
+  }
+
+  .reador-header-premium .reador-actions-premium {
+    gap: 16px;
+  }
+
+  .reador-navbar-premium .reador-nav-inner {
+    padding: 0 24px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .reador-header-premium .reador-header-inner {
+    grid-template-columns: 1fr auto;
+    min-height: auto;
+    padding: 15px 18px;
+    gap: 14px;
+  }
+
+  .reador-header-premium .reador-logo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .reador-header-premium .reador-actions-premium {
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    gap: 12px;
+  }
+
+  .reador-header-premium .reador-search-premium {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+  }
+
+  .reador-navbar-premium .reador-nav-inner {
+    gap: 0;
+    justify-content: space-around;
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 400px) {
+  .reador-header-premium .reador-logo-text {
+    font-size: 22px;
+  }
+
+  .reador-header-premium .reador-actions-premium {
+    gap: 9px;
+  }
+
+  .reador-header-premium .reador-action-label {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   READOR - FINAL LOGO & COUNT BADGE FIX
+========================================= */
+
+/* LOGO alignment */
+.reador-header-premium .reador-logo {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.reador-header-premium .reador-logo-mark {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  flex-shrink: 0 !important;
+  border-radius: 50% !important;
+  border: 1px solid #a16d52 !important;
+  color: #a16d52 !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+}
+
+.reador-header-premium .reador-logo-text {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+.reador-header-premium .reador-logo-text small {
+  display: block !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+/* ACTIONS alignment */
+.reador-header-premium .reador-actions-premium {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 28px !important;
+}
+
+.reador-header-premium .reador-header-action {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  position: relative !important;
+}
+
+/* Icon area */
+.reador-header-premium .reador-action-icon,
+.reador-header-premium .reador-count-icon {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  overflow: visible !important;
+}
+
+/* Red count badges ABOVE icon */
+.reador-header-premium .reador-header-count {
+  position: absolute !important;
+  top: -9px !important;
+  right: -10px !important;
+  z-index: 20 !important;
+  min-width: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #c74736 !important;
+  color: #ffffff !important;
+  border: 2px solid #fbf9f6 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  line-height: 18px !important;
+}
+
+/* Labels */
+.reador-header-premium .reador-action-label {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+/* Responsive logo/action sizing */
+@media (max-width: 700px) {
+  .reador-header-premium .reador-logo {
+    gap: 8px !important;
+  }
+
+  .reador-header-premium .reador-logo-mark {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+  }
+
+  .reador-header-premium .reador-actions-premium {
+    gap: 12px !important;
+  }
+}
+
+
+/* ==========================================
+   READOR — PREMIUM HOMEPAGE ENHANCEMENTS
+   Add at the very bottom of styles.css
+========================================== */
+
+/* GLOBAL HOMEPAGE */
+.reador-home-new {
+  width: 100%;
+  background: #faf8f4;
+  color: #29241f;
+}
+
+.reador-home-new img {
+  display: block;
+}
+
+/* PREMIUM HERO */
+.home-premium-hero {
+  min-height: 650px;
+  padding: 85px 8%;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 45px;
+}
+
+.home-hero-left {
+  max-width: 680px;
+  animation: readorHeroLeft 0.8s ease both;
+}
+
+.home-premium-hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(48px, 5.4vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -2.8px;
+  font-weight: 600;
+}
+
+.home-premium-hero h1 span {
+  display: inline-block;
+  margin-top: 5px;
+}
+
+.home-hero-left > p {
+  max-width: 540px;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #746b61;
+}
+
+.home-hero-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: readorHeroRight 1s ease both;
+}
+
+.home-hero-image-wrap {
+  width: min(100%, 490px);
+  min-height: 500px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-hero-image-bg {
+  width: 92%;
+  height: 85%;
+  border-radius: 48% 48% 12px 12px;
+  background: #e8ded0;
+}
+
+.home-hero-book {
+  max-height: 470px;
+  max-width: 72%;
+  width: auto;
+  object-fit: contain;
+  position: absolute;
+  z-index: 1;
+  filter: drop-shadow(15px 20px 20px rgba(40, 30, 20, 0.18));
+  transition: transform 0.5s ease;
+}
+
+.home-hero-image-wrap:hover .home-hero-book {
+  transform: translateY(-9px) rotate(-2deg);
+}
+
+.home-hero-badge {
+  right: -5px;
+  top: 65px;
+  width: 118px;
+  height: 118px;
+}
+
+/* BUTTON POLISH */
+.home-primary-btn,
+.home-banner-btn {
+  transition: background 0.3s ease,
+              transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.home-primary-btn:hover,
+.home-banner-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(41, 36, 31, 0.18);
+}
+
+.home-secondary-btn {
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+/* BENEFITS */
+.home-benefits-strip {
+  padding: 30px 8%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.home-benefit {
+  transition: transform 0.3s ease;
+}
+
+.home-benefit:hover {
+  transform: translateY(-4px);
+}
+
+.home-benefit-icon {
+  font-size: 28px;
+}
+
+/* SECTION SPACING */
+.home-category-section,
+.home-book-showcase {
+  padding: 105px 8%;
+}
+
+.home-section-heading {
+  margin-bottom: 48px;
+}
+
+.home-section-heading h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 4vw, 48px);
+  letter-spacing: -1.5px;
+  color: #29241f;
+}
+
+.home-section-heading p {
+  color: #81766c;
+  line-height: 1.7;
+}
+
+/* CATEGORY CARDS */
+.home-category-grid {
+  gap: 24px;
+}
+
+.home-category-card {
+  min-height: 370px;
+  border-radius: 7px;
+  background-position: center;
+  background-size: cover;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.home-category-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(41, 36, 31, 0.2);
+}
+
+.home-category-content h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 31px;
+  margin: 12px 0;
+}
+
+.home-category-arrow {
+  transition: transform 0.3s ease;
+}
+
+.home-category-card:hover .home-category-arrow {
+  transform: translate(5px, -5px);
+}
+
+/* FEATURED BOOKS */
+.home-featured-books {
+  gap: 30px;
+}
+
+.home-featured-book {
+  transition: transform 0.4s ease;
+}
+
+.home-featured-cover {
+  min-height: 390px;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px rgba(60, 45, 30, 0.04);
+}
+
+.home-featured-cover img {
+  max-height: 315px;
+  filter: drop-shadow(0 18px 18px rgba(30, 20, 10, 0.16));
+}
+
+.home-featured-info h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23px;
+  line-height: 1.35;
+}
+
+.home-book-tag {
+  border-radius: 3px;
+}
+
+/* PROMOTIONAL BANNER */
+.home-reading-banner {
+  border-radius: 8px;
+  min-height: 390px;
+  box-shadow: 0 18px 45px rgba(40, 30, 20, 0.08);
+}
+
+.home-reading-banner h2 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.home-banner-star {
+  transition: transform 1s ease;
+}
+
+.home-reading-banner:hover .home-banner-star {
+  transform: rotate(45deg) scale(1.08);
+}
+
+/* FINAL CTA */
+.home-final-cta {
+  padding: 100px 20px 115px;
+}
+
+.home-final-cta h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 4vw, 52px);
+  letter-spacing: -1.5px;
+}
+
+.home-final-cta p {
+  color: #81766c;
+  margin-bottom: 28px;
+}
+
+/* ANIMATIONS */
+@keyframes readorHeroLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes readorHeroRight {
+  from {
+    opacity: 0;
+    transform: translateX(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .home-premium-hero {
+    grid-template-columns: 1fr 0.85fr;
+    padding: 65px 6%;
+    gap: 20px;
+  }
+
+  .home-premium-hero h1 {
+    font-size: clamp(40px, 5.5vw, 56px);
+  }
+
+  .home-hero-image-wrap {
+    min-height: 390px;
+  }
+
+  .home-hero-book {
+    max-height: 350px;
+  }
+
+  .home-category-card {
+    min-height: 290px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+  .home-premium-hero {
+    grid-template-columns: 1fr;
+    padding: 55px 6% 35px;
+    text-align: left;
+    gap: 20px;
+  }
+
+  .home-premium-hero h1 {
+    font-size: clamp(40px, 10vw, 52px);
+    letter-spacing: -1.8px;
+  }
+
+  .home-hero-left > p {
+    font-size: 14px;
+  }
+
+  .home-hero-image-wrap {
+    min-height: 350px;
+  }
+
+  .home-hero-book {
+    max-height: 330px;
+  }
+
+  .home-hero-badge {
+    width: 85px;
+    height: 85px;
+    right: 0;
+    top: 20px;
+  }
+
+  .home-floating-note {
+    left: 0;
+    bottom: 20px;
+    padding: 12px;
+  }
+
+  .home-benefits-strip {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 28px 7%;
+  }
+
+  .home-benefit {
+    justify-content: flex-start;
+  }
+
+  .home-category-section,
+  .home-book-showcase {
+    padding: 65px 6%;
+  }
+
+  .home-category-card {
+    min-height: 250px;
+  }
+
+  .home-featured-cover {
+    min-height: 340px;
+  }
+
+  .home-reading-banner {
+    margin: 0 6% 60px;
+    padding: 45px 25px;
+  }
+
+  .home-final-cta {
+    padding: 65px 20px 80px;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .reador-home-new *,
+  .reador-home-new *::before,
+  .reador-home-new *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================
+   READOR - FINAL HEADER & NAVBAR RESPONSIVE
+========================================= */
+
+/* TABLET */
+@media (min-width: 701px) and (max-width: 1050px) {
+  .reador-header-premium .reador-header-inner {
+    grid-template-columns: 180px minmax(180px, 1fr) 200px;
+    gap: 16px;
+    padding: 14px 22px;
+  }
+
+  .reador-header-premium .reador-actions-premium {
+    gap: 12px !important;
+  }
+
+  .reador-header-premium .reador-action-label {
+    font-size: 9px !important;
+  }
+
+  .reador-header-premium .reador-logo-text {
+    font-size: 23px !important;
+  }
+
+  .reador-navbar-premium .reador-nav-inner {
+    gap: 32px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .reador-header-premium {
+    width: 100%;
+  }
+
+  .reador-header-premium .reador-header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+    padding: 14px 16px;
+  }
+
+  .reador-header-premium .reador-logo {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0 !important;
+  }
+
+  .reador-header-premium .reador-logo-mark {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+  }
+
+  .reador-header-premium .reador-logo-text {
+    font-size: 22px !important;
+  }
+
+  .reador-header-premium .reador-logo-text small {
+    font-size: 7px !important;
+    letter-spacing: 1.2px !important;
+  }
+
+  .reador-header-premium .reador-actions-premium {
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    gap: 10px !important;
+  }
+
+  .reador-header-premium .reador-header-action {
+    min-width: 0;
+  }
+
+  .reador-header-premium .reador-action-icon {
+    width: 23px !important;
+    height: 23px !important;
+  }
+
+  .reador-header-premium .reador-action-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .reador-header-premium .reador-action-label {
+    font-size: 8px !important;
+  }
+
+  .reador-header-premium .reador-search-premium {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+    height: 42px;
+  }
+
+  .reador-header-premium .reador-search-premium button {
+    height: 42px;
+    padding: 0 13px;
+  }
+
+  .reador-navbar-premium .reador-nav-inner {
+    min-height: 46px;
+    height: 46px;
+    display: flex;
+    justify-content: space-around;
+    gap: 4px;
+    padding: 0 8px;
+  }
+
+  .reador-navbar-premium .reador-nav-link {
+    height: 46px;
+    font-size: 10px;
+    letter-spacing: 0.4px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  .reador-header-premium .reador-header-inner {
+    padding: 12px 10px;
+    gap: 10px;
+  }
+
+  .reador-header-premium .reador-logo {
+    gap: 6px !important;
+  }
+
+  .reador-header-premium .reador-logo-text {
+    font-size: 20px !important;
+  }
+
+  .reador-header-premium .reador-actions-premium {
+    gap: 7px !important;
+  }
+
+  .reador-header-premium .reador-action-label {
+    font-size: 7px !important;
+  }
+
+  .reador-navbar-premium .reador-nav-link {
+    font-size: 9px;
+    letter-spacing: 0.2px;
+  }
+}
+
+
+/* =========================================
+   READOR — LUXURY EDITORIAL DESIGN SYSTEM
+   Stage 1: Global foundation
+========================================= */
+
+:root {
+  --reador-ivory: #faf8f4;
+  --reador-cream: #f3eee6;
+  --reador-paper: #fffdf9;
+  --reador-espresso: #29241f;
+  --reador-brown: #514238;
+  --reador-copper: #a16d52;
+  --reador-copper-dark: #81523d;
+  --reador-muted: #81766c;
+  --reador-border: #e5ddd3;
+  --reador-success: #55745b;
+  --reador-shadow: 0 12px 35px rgba(41, 36, 31, 0.07);
+  --reador-radius: 5px;
+  --reador-transition: 0.3s ease;
+}
+
+/* Global foundation */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--reador-ivory);
+  color: var(--reador-espresso);
+  font-family: "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #dfc8b5;
+  color: var(--reador-espresso);
+}
+
+a {
+  transition: color var(--reador-transition);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Editorial headings */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--reador-espresso);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Consistent form controls */
+input,
+select,
+textarea {
+  color: var(--reador-espresso);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--reador-copper) !important;
+  box-shadow: 0 0 0 3px rgba(161, 109, 82, 0.12);
+}
+
+/* Luxury button interaction */
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--reador-copper);
+  outline-offset: 3px;
+}
+
+/* Image consistency */
+img {
+  max-width: 100%;
+}
+
+/* Subtle premium transitions */
+.reador-book-card,
+.home-category-card,
+.home-featured-card {
+  transition:
+    transform var(--reador-transition),
+    box-shadow var(--reador-transition);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================
+   READOR — LUXURY HEADER & NAVBAR
+   Stage 2
+========================================= */
+
+/* HEADER */
+.reador-header-premium {
+  position: relative !important;
+  z-index: 100 !important;
+  width: 100% !important;
+  min-height: auto !important;
+  padding: 0 !important;
+  background: var(--reador-paper) !important;
+  border-bottom: 1px solid var(--reador-border) !important;
+  box-shadow: 0 3px 15px rgba(41, 36, 31, 0.035);
+  overflow: visible !important;
+}
+
+.reador-header-premium .reador-header-inner {
+  width: 92% !important;
+  max-width: 1440px !important;
+  min-height: 94px !important;
+  margin: auto !important;
+  padding: 15px 0 !important;
+  display: grid !important;
+  grid-template-columns: 230px minmax(180px, 1fr) auto !important;
+  align-items: center !important;
+  gap: 35px !important;
+}
+
+/* LOGO */
+.reador-header-premium .reador-logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  color: var(--reador-espresso) !important;
+  text-decoration: none !important;
+}
+
+.reador-header-premium .reador-logo-mark {
+  width: 43px !important;
+  height: 43px !important;
+  min-width: 43px !important;
+  border: 1px solid var(--reador-copper) !important;
+  border-radius: 50% !important;
+  color: var(--reador-copper) !important;
+  font-family: Georgia, serif !important;
+  font-size: 23px !important;
+}
+
+.reador-header-premium .reador-logo-text {
+  color: var(--reador-espresso) !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: 31px !important;
+  font-weight: 600 !important;
+  letter-spacing: -1px !important;
+}
+
+.reador-header-premium .reador-logo-text small {
+  color: var(--reador-copper) !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 8px !important;
+  letter-spacing: 2.5px !important;
+}
+
+/* SEARCH */
+.reador-header-premium .reador-search-premium {
+  width: 100% !important;
+  max-width: 570px !important;
+  height: 45px !important;
+  display: flex !important;
+  border: 1px solid var(--reador-border) !important;
+  border-radius: 3px !important;
+  background: var(--reador-ivory) !important;
+  overflow: hidden !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.reador-header-premium .reador-search-premium:focus-within {
+  border-color: var(--reador-copper) !important;
+  box-shadow: 0 0 0 3px rgba(161, 109, 82, 0.09);
+}
+
+.reador-header-premium .reador-search-premium input {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 16px !important;
+  border: 0 !important;
+  outline: none !important;
+  background: transparent !important;
+  color: var(--reador-espresso) !important;
+  font-size: 13px !important;
+  box-shadow: none !important;
+}
+
+.reador-header-premium .reador-search-premium button {
+  min-width: 48px !important;
+  border: 0 !important;
+  background: var(--reador-espresso) !important;
+  color: white !important;
+  transition: background 0.3s ease;
+}
+
+.reador-header-premium .reador-search-premium button:hover {
+  background: var(--reador-copper) !important;
+}
+
+/* HEADER ACTIONS */
+.reador-header-premium .reador-actions-premium {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 25px !important;
+}
+
+.reador-header-premium .reador-header-action {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  color: var(--reador-brown) !important;
+  text-decoration: none !important;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.reador-header-premium .reador-header-action:hover {
+  color: var(--reador-copper) !important;
+  transform: translateY(-2px);
+}
+
+.reador-header-premium .reador-action-icon,
+.reador-header-premium .reador-count-icon {
+  width: 25px !important;
+  height: 25px !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+
+.reador-header-premium .reador-action-icon svg,
+.reador-header-premium .reador-count-icon svg {
+  width: 21px !important;
+  height: 21px !important;
+}
+
+.reador-header-premium .reador-action-label {
+  color: inherit !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 10px !important;
+  letter-spacing: 0.4px !important;
+  white-space: nowrap !important;
+}
+
+/* COUNT BADGES */
+.reador-header-premium .reador-header-count {
+  position: absolute !important;
+  top: -8px !important;
+  right: -10px !important;
+  z-index: 5 !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 2px solid var(--reador-paper) !important;
+  border-radius: 50% !important;
+  background: var(--reador-copper) !important;
+  color: white !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+}
+
+/* NAVBAR */
+.reador-navbar-premium {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--reador-cream) !important;
+  border-bottom: 1px solid var(--reador-border) !important;
+}
+
+.reador-navbar-premium .reador-nav-inner {
+  width: 100% !important;
+  max-width: 1440px !important;
+  min-height: 49px !important;
+  height: 49px !important;
+  margin: auto !important;
+  padding: 0 25px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 48px !important;
+}
+
+.reador-navbar-premium .reador-nav-link {
+  position: relative !important;
+  height: 49px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  color: var(--reador-brown) !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 1.2px !important;
+  text-decoration: none !important;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.reador-navbar-premium .reador-nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--reador-copper);
+  transition: width 0.3s ease;
+}
+
+.reador-navbar-premium .reador-nav-link:hover,
+.reador-navbar-premium .reador-nav-link.active {
+  color: var(--reador-copper) !important;
+}
+
+.reador-navbar-premium .reador-nav-link:hover::after,
+.reador-navbar-premium .reador-nav-link.active::after {
+  width: 100%;
+}
+
+/* TABLET */
+@media (max-width: 1050px) {
+  .reador-header-premium .reador-header-inner {
+    width: 94% !important;
+    grid-template-columns: 190px minmax(150px, 1fr) auto !important;
+    gap: 16px !important;
+  }
+
+  .reador-header-premium .reador-actions-premium {
+    gap: 14px !important;
+  }
+
+  .reador-navbar-premium .reador-nav-inner {
+    gap: 32px !important;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .reador-header-premium .reador-header-inner {
+    width: 100% !important;
+    min-height: auto !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 14px !important;
+    padding: 15px 16px !important;
+  }
+
+  .reador-header-premium .reador-logo {
+    grid-column: 1;
+    grid-row: 1;
+    gap: 8px !important;
+  }
+
+  .reador-header-premium .reador-logo-mark {
+    width: 35px !important;
+    height: 35px !important;
+    min-width: 35px !important;
+  }
+
+  .reador-header-premium .reador-logo-text {
+    font-size: 24px !important;
+  }
+
+  .reador-header-premium .reador-actions-premium {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 12px !important;
+  }
+
+  .reador-header-premium .reador-action-label {
+    font-size: 8px !important;
+  }
+
+  .reador-header-premium .reador-search-premium {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: none !important;
+    height: 42px !important;
+  }
+
+  .reador-navbar-premium .reador-nav-inner {
+    min-height: 46px !important;
+    height: 46px !important;
+    justify-content: space-around !important;
+    gap: 5px !important;
+    padding: 0 7px !important;
+  }
+
+  .reador-navbar-premium .reador-nav-link {
+    height: 46px !important;
+    font-size: 9px !important;
+    letter-spacing: 0.4px !important;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  .reador-header-premium .reador-header-inner {
+    padding: 12px 10px !important;
+    gap: 9px !important;
+  }
+
+  .reador-header-premium .reador-logo-text {
+    font-size: 21px !important;
+  }
+
+  .reador-header-premium .reador-actions-premium {
+    gap: 8px !important;
+  }
+
+  .reador-header-premium .reador-action-label {
+    font-size: 7px !important;
+  }
+
+  .reador-navbar-premium .reador-nav-link {
+    font-size: 8px !important;
+  }
+}
+
+
+/* =========================================
+   READOR STAGE 3 — SHOP & BOOK DETAILS
+   Luxury Editorial Bookstore
+========================================= */
+
+/* SHOP PAGE */
+.reador-shop {
+  background: var(--reador-ivory);
+  color: var(--reador-espresso);
+}
+
+.reador-shop-hero {
+  background:
+    radial-gradient(circle at 80% 20%, #e9d8c8 0%, transparent 38%),
+    linear-gradient(120deg, #eee7dc, #faf8f4 60%, #e8ded2);
+}
+
+.reador-shop-hero h1,
+.reador-shop-section-heading h2,
+.reador-shop-bottom-inner h2 {
+  color: var(--reador-espresso);
+}
+
+.reador-shop-hero h1 span {
+  color: var(--reador-copper);
+}
+
+.reador-shop-eyebrow,
+.reador-shop-small-label,
+.reador-shop-search-result,
+.reador-shop-stat-icon {
+  color: var(--reador-copper);
+}
+
+.reador-shop-main {
+  max-width: 1480px;
+}
+
+.reador-shop-search,
+.reador-shop-sort select {
+  background: var(--reador-paper);
+  border-color: var(--reador-border);
+  border-radius: 3px;
+}
+
+.reador-shop-search:focus-within {
+  border-color: var(--reador-copper);
+  box-shadow: 0 0 0 3px rgba(161, 109, 82, 0.10);
+}
+
+.reador-shop-search input {
+  min-width: 0;
+}
+
+.reador-shop-grid {
+  gap: 28px;
+}
+
+.reador-book-card {
+  background: var(--reador-paper);
+  border: 1px solid var(--reador-border);
+  border-radius: 3px;
+  box-shadow: 0 5px 18px rgba(41, 36, 31, 0.025);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.reador-book-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--reador-shadow);
+}
+
+.reador-book-cover-area {
+  background: linear-gradient(145deg, #f2ece3, #e8ded2);
+}
+
+.reador-book-heart {
+  border-color: #d8c9bb;
+  color: var(--reador-copper-dark);
+  transition: all 0.25s ease;
+}
+
+.reador-book-heart:hover,
+.reador-book-heart.is-wished {
+  background: var(--reador-copper-dark);
+  color: #fff;
+  border-color: var(--reador-copper-dark);
+  transform: scale(1.05);
+}
+
+.reador-book-title {
+  color: var(--reador-espresso);
+}
+
+.reador-book-title-link:hover,
+.reador-view-details:hover {
+  color: var(--reador-copper-dark);
+}
+
+.reador-book-description {
+  color: #756b62;
+  line-height: 1.75;
+  min-height: 108px;
+-webkit-line-clamp: 5;
+line-clamp: 5;
+
+}
+
+.reador-book-price span {
+  color: var(--reador-espresso);
+}
+
+.reador-book-add,
+.reador-shop-message button {
+  background: var(--reador-espresso);
+  color: #fff;
+  border: 1px solid var(--reador-espresso);
+  border-radius: 2px;
+  transition: background 0.25s ease, border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.reador-book-add:hover,
+.reador-shop-message button:hover {
+  background: var(--reador-copper-dark);
+  border-color: var(--reador-copper-dark);
+  transform: translateY(-2px);
+}
+
+.reador-shop-bottom-banner {
+  background:
+    radial-gradient(circle at 85% 50%, rgba(255,255,255,0.08), transparent 30%),
+    #29241f;
+}
+
+.reador-shop-bottom-inner h2 {
+  color: #fff;
+}
+
+/* BOOK DETAILS PAGE */
+.reador-book-details-page {
+  background: var(--reador-ivory);
+  color: var(--reador-espresso);
+}
+
+.reador-details-breadcrumb a {
+  color: var(--reador-copper-dark);
+}
+
+.reador-details-cover-bg {
+  background: linear-gradient(145deg, #f0e9df, #e5d9cb);
+  border: 1px solid var(--reador-border);
+}
+
+.reador-details-cover {
+  filter: saturate(0.97);
+}
+
+.reador-details-info h1 {
+  color: var(--reador-espresso);
+}
+
+.reador-details-eyebrow,
+.reador-details-author strong,
+.reador-details-price span,
+.reador-details-benefits span {
+  color: var(--reador-copper-dark);
+}
+
+.reador-details-divider {
+  background: var(--reador-copper);
+}
+
+.reador-details-description {
+  color: #71675e;
+}
+
+.reador-details-price {
+  border-color: var(--reador-border);
+}
+
+.reador-details-price strong {
+  color: var(--reador-espresso);
+}
+
+.reador-details-quantity {
+  background: var(--reador-paper);
+  border-color: var(--reador-border);
+}
+
+.reador-details-quantity button {
+  color: var(--reador-copper-dark);
+  transition: background 0.2s ease;
+}
+
+.reador-details-quantity button:hover {
+  background: var(--reador-cream);
+}
+
+.reador-details-cart-btn {
+  background: var(--reador-espresso);
+  border-color: var(--reador-espresso);
+  border-radius: 2px;
+}
+
+.reador-details-cart-btn:hover {
+  background: var(--reador-copper-dark);
+  border-color: var(--reador-copper-dark);
+}
+
+.reador-details-wishlist-btn {
+  color: var(--reador-copper-dark);
+  border-color: var(--reador-border);
+  transition: all 0.25s ease;
+}
+
+.reador-details-wishlist-btn:hover,
+.reador-details-wishlist-btn.active {
+  background: var(--reador-cream);
+  border-color: var(--reador-copper);
+}
+
+.reador-details-cart-feedback {
+  background: #f0f4ec;
+  border-color: #d9e3d1;
+  color: #4e6747;
+}
+
+.reador-details-benefits {
+  border-color: var(--reador-border);
+}
+
+.reador-related-heading h2,
+.reador-related-card h3 {
+  color: var(--reador-espresso);
+}
+
+.reador-related-cover {
+  background: linear-gradient(145deg, #f0e9df, #e5d9cb);
+}
+
+.reador-related-card {
+  color: var(--reador-espresso);
+}
+
+.reador-related-card:hover h3 {
+  color: var(--reador-copper-dark);
+}
+
+.reador-details-message {
+  background: var(--reador-ivory);
+}
+
+.reador-details-message a {
+  color: var(--reador-copper-dark);
+}
+
+/* RESPONSIVE POLISH */
+@media (max-width: 900px) {
+  .reador-details-layout {
+    gap: 35px;
+  }
+
+  .reador-book-cover-area {
+    height: 350px;
+  }
+}
+
+@media (max-width: 650px) {
+  .reador-shop-section-heading h2 {
+    font-size: 32px;
+  }
+
+  .reador-book-description {
+    min-height: 108px;
+-webkit-line-clamp: 5;
+line-clamp: 5;
+  }
+
+  .reador-book-bottom {
+    gap: 15px;
+  }
+
+  .reador-details-purchase {
+    gap: 10px;
+  }
+
+  .reador-details-quantity {
+    min-width: 105px;
+  }
+
+  .reador-related-card h3 {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .reador-details-purchase {
+    flex-direction: column;
+  }
+
+  .reador-details-quantity {
+    width: 100%;
+  }
+
+  .reador-details-cart-btn {
+    min-height: 48px;
+  }
+}
+
+
+/* =========================================
+   READOR STAGE 4 — CART, CHECKOUT & ORDERS
+========================================= */
+
+/* CART */
+.premium-cart {
+  background: var(--reador-ivory);
+  color: var(--reador-espresso);
+}
+
+.cart-breadcrumb a,
+.cart-remove-link,
+.cart-continue a {
+  color: var(--reador-copper-dark);
+}
+
+.cart-heading h1,
+.cart-summary h2,
+.cart-product-text h3 {
+  color: var(--reador-espresso);
+}
+
+.cart-eyebrow {
+  color: var(--reador-copper-dark);
+}
+
+.cart-count {
+  background: var(--reador-cream);
+  border-color: var(--reador-border);
+  color: var(--reador-copper-dark);
+}
+
+.cart-products,
+.cart-summary {
+  background: var(--reador-paper);
+  border-color: var(--reador-border);
+  border-radius: 3px;
+}
+
+.cart-table-heading {
+  background: var(--reador-cream);
+  color: var(--reador-muted);
+}
+
+.cart-product {
+  border-color: var(--reador-border);
+}
+
+.cart-product:hover {
+  background: #fcfaf6;
+}
+
+.cart-cover {
+  background: var(--reador-cream);
+  border-radius: 2px;
+}
+
+.cart-cover-fallback {
+  background: var(--reador-espresso);
+}
+
+.cart-quantity button {
+  border: 1px solid var(--reador-border);
+  background: var(--reador-paper);
+  color: var(--reador-copper-dark);
+  border-radius: 2px;
+  transition: background 0.2s ease;
+}
+
+.cart-quantity button:hover {
+  background: var(--reador-cream);
+}
+
+.cart-line-total,
+.summary-total {
+  color: var(--reador-espresso);
+}
+
+.summary-divider,
+.cart-trust {
+  border-color: var(--reador-border);
+}
+
+.checkout-cart-button,
+.cart-primary {
+  background: var(--reador-espresso);
+  color: #fff;
+  border: 1px solid var(--reador-espresso);
+  border-radius: 2px;
+  transition: all 0.25s ease;
+}
+
+.checkout-cart-button:hover,
+.cart-primary:hover {
+  background: var(--reador-copper-dark);
+  border-color: var(--reador-copper-dark);
+  transform: translateY(-2px);
+}
+
+.cart-trust {
+  color: var(--reador-muted);
+}
+
+.cart-trust span,
+.empty-icon {
+  color: var(--reador-copper);
+}
+
+.cart-empty {
+  background: var(--reador-paper);
+  border-color: var(--reador-border);
+  border-radius: 3px;
+}
+
+.cart-empty h2 {
+  color: var(--reador-espresso);
+}
+
+/* CHECKOUT */
+.checkout-page {
+  color: var(--reador-espresso);
+  background: var(--reador-ivory);
+}
+
+.checkout-breadcrumb a,
+.checkout-empty a {
+  color: var(--reador-copper-dark);
+}
+
+.checkout-label {
+  color: var(--reador-copper-dark);
+}
+
+.checkout-heading h1,
+.checkout-section-heading h2,
+.checkout-summary h2 {
+  color: var(--reador-espresso);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+}
+
+.checkout-card,
+.checkout-summary {
+  background: var(--reador-paper);
+  border: 1px solid var(--reador-border);
+  border-radius: 3px;
+  box-shadow: 0 5px 20px rgba(41, 36, 31, 0.035);
+}
+
+.checkout-section-heading > span {
+  background: var(--reador-cream);
+  color: var(--reador-copper-dark);
+}
+
+.checkout-fields input,
+.checkout-fields textarea {
+  border-color: var(--reador-border);
+  border-radius: 2px;
+  background: #fff;
+}
+
+.checkout-fields input:focus,
+.checkout-fields textarea:focus {
+  border-color: var(--reador-copper);
+}
+
+.payment-options label {
+  border-color: var(--reador-border);
+  border-radius: 3px;
+  background: var(--reador-paper);
+}
+
+.payment-options label.payment-active {
+  border-color: var(--reador-copper);
+  background: var(--reador-cream);
+}
+
+.payment-options input {
+  accent-color: var(--reador-copper-dark);
+}
+
+.payment-options label > span {
+  color: var(--reador-copper-dark);
+}
+
+.checkout-book {
+  border-color: var(--reador-border);
+}
+
+.checkout-book img {
+  background: var(--reador-cream);
+}
+
+.checkout-book span,
+.checkout-grand-total strong:last-child {
+  color: var(--reador-copper-dark);
+}
+
+.checkout-grand-total {
+  border-color: var(--reador-border);
+}
+
+.place-order-button,
+.checkout-button,
+.checkout-empty a {
+  background: var(--reador-espresso);
+  color: #fff;
+  border: 1px solid var(--reador-espresso);
+  border-radius: 2px;
+  transition: all 0.25s ease;
+}
+
+.place-order-button:hover:not(:disabled),
+.checkout-button:hover,
+.checkout-empty a:hover {
+  background: var(--reador-copper-dark);
+  border-color: var(--reador-copper-dark);
+}
+
+.checkout-security {
+  color: var(--reador-muted);
+}
+
+.checkout-error {
+  background: #fff2ef;
+  border-color: #edc9c1;
+  color: #a34b42;
+  border-radius: 2px;
+}
+
+.checkout-success {
+  background: var(--reador-paper);
+  border: 1px solid var(--reador-border);
+  border-radius: 3px;
+  color: var(--reador-espresso);
+}
+
+.checkout-success h1,
+.checkout-success h2 {
+  color: var(--reador-espresso);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+}
+
+/* MY ORDERS */
+.my-orders-page {
+  color: var(--reador-espresso);
+  background: var(--reador-ivory);
+}
+
+.orders-breadcrumb a,
+.orders-bottom-link a {
+  color: var(--reador-copper-dark);
+}
+
+.orders-eyebrow {
+  color: var(--reador-copper-dark);
+}
+
+.orders-header h1,
+.orders-results-heading h2,
+.orders-search-card h2,
+.orders-empty h2 {
+  color: var(--reador-espresso);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+}
+
+.orders-search-card,
+.order-card {
+  background: var(--reador-paper);
+  border: 1px solid var(--reador-border);
+  border-radius: 3px;
+  box-shadow: 0 5px 20px rgba(41, 36, 31, 0.035);
+}
+
+.orders-search-form input {
+  border-color: var(--reador-border);
+  border-radius: 2px;
+}
+
+.orders-search-form input:focus {
+  border-color: var(--reador-copper);
+}
+
+.orders-search-form button,
+.orders-empty a {
+  background: var(--reador-espresso);
+  color: #fff;
+  border: 1px solid var(--reador-espresso);
+  border-radius: 2px;
+  transition: background 0.25s ease;
+}
+
+.orders-search-form button:hover,
+.orders-empty a:hover {
+  background: var(--reador-copper-dark);
+  border-color: var(--reador-copper-dark);
+}
+
+.order-card-header,
+.order-card-footer {
+  border-color: var(--reador-border);
+}
+
+.order-status {
+  border-radius: 2px;
+}
+
+.order-price {
+  color: var(--reador-copper-dark);
+}
+
+.order-book {
+  background: var(--reador-cream);
+  border-radius: 2px;
+}
+
+.order-book img {
+  background: #fff;
+}
+
+.orders-error {
+  border-radius: 2px;
+}
+
+/* RESPONSIVE REFINEMENTS */
+@media (max-width: 650px) {
+  .cart-heading {
+    flex-wrap: wrap;
+  }
+
+  .cart-product {
+    min-width: 0;
+  }
+
+  .cart-product-info {
+    min-width: 0;
+  }
+
+  .cart-product-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .checkout-page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .checkout-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .orders-search-card {
+    padding: 22px;
+  }
+
+  .order-book-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+/* =========================================
+   STAGE 5 — LUXURY ACCOUNT PAGE
+========================================= */
+
+.account-page {
+  background: var(--reador-ivory) !important;
+  color: var(--reador-espresso) !important;
+  padding: 75px 20px 95px !important;
+}
+
+.account-container {
+  max-width: 1180px !important;
+}
+
+.account-heading {
+  margin-bottom: 50px !important;
+}
+
+.account-heading > span {
+  color: var(--reador-copper) !important;
+  letter-spacing: 3px !important;
+}
+
+.account-heading h1 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.8px;
+}
+
+.account-heading p {
+  color: var(--reador-muted) !important;
+}
+
+.account-layout {
+  grid-template-columns: 275px minmax(0, 1fr) !important;
+  gap: 25px !important;
+}
+
+.account-sidebar,
+.account-content {
+  background: var(--reador-paper) !important;
+  border: 1px solid var(--reador-border) !important;
+  border-radius: 4px !important;
+  box-shadow: var(--reador-shadow);
+}
+
+.account-sidebar {
+  padding: 28px 22px !important;
+}
+
+.account-content {
+  padding: 36px !important;
+}
+
+.account-avatar {
+  background: var(--reador-espresso) !important;
+  color: var(--reador-ivory) !important;
+  border: 2px solid var(--reador-copper);
+}
+
+.account-user h3 {
+  color: var(--reador-espresso);
+  font-family: Georgia, serif;
+}
+
+.account-user p {
+  color: var(--reador-muted) !important;
+}
+
+.account-sidebar button,
+.account-sidebar-link {
+  border-radius: 3px !important;
+  transition: background .25s ease, color .25s ease,
+    padding-left .25s ease;
+}
+
+.account-sidebar button.active,
+.account-sidebar button:hover,
+.account-sidebar-link:hover {
+  background: var(--reador-cream) !important;
+  color: var(--reador-copper-dark) !important;
+}
+
+.account-content-heading {
+  border-bottom: 1px solid var(--reador-border) !important;
+}
+
+.account-content-heading h2 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 400;
+  color: var(--reador-espresso);
+}
+
+.account-content-heading p {
+  color: var(--reador-muted) !important;
+}
+
+.account-form-grid {
+  gap: 24px !important;
+}
+
+.account-field {
+  gap: 10px !important;
+}
+
+.account-field label {
+  color: var(--reador-brown) !important;
+  font-size: 12px !important;
+  letter-spacing: .3px;
+}
+
+.account-field input,
+.account-field textarea {
+  background: #fff !important;
+  border: 1px solid var(--reador-border) !important;
+  border-radius: 3px !important;
+  padding: 15px !important;
+  font-size: 14px !important;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.account-field input:focus,
+.account-field textarea:focus {
+  border-color: var(--reador-copper) !important;
+  box-shadow: 0 0 0 3px rgba(161,109,82,.10) !important;
+}
+
+.account-save-btn {
+  background: var(--reador-espresso) !important;
+  color: #fff !important;
+  border: 1px solid var(--reador-espresso) !important;
+  border-radius: 3px !important;
+  padding: 15px 30px !important;
+  letter-spacing: .5px;
+  transition: all .25s ease !important;
+}
+
+.account-save-btn:hover {
+  background: var(--reador-copper-dark) !important;
+  border-color: var(--reador-copper-dark) !important;
+  transform: translateY(-2px);
+}
+
+.account-success {
+  color: var(--reador-success) !important;
+}
+
+/* Account responsive layout */
+@media (max-width: 700px) {
+  .account-page {
+    padding: 45px 15px 65px !important;
+  }
+
+  .account-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .account-sidebar {
+    padding: 22px 18px !important;
+  }
+
+  .account-content {
+    padding: 25px 18px !important;
+  }
+
+  .account-form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .account-full {
+    grid-column: auto !important;
+  }
+
+  .account-save-btn {
+    width: 100%;
+  }
+}
+
+
+/* =========================================
+   STAGE 5A — LUXURY LOGIN PAGE
+========================================= */
+
+.login-page {
+  background: var(--reador-ivory) !important;
+  color: var(--reador-espresso) !important;
+  padding: 75px 20px !important;
+}
+
+.login-page .login-card {
+  max-width: 470px !important;
+  padding: 48px !important;
+  background: var(--reador-paper) !important;
+  border: 1px solid var(--reador-border) !important;
+  border-radius: 4px !important;
+  box-shadow: var(--reador-shadow) !important;
+}
+
+.login-page .login-brand {
+  margin-bottom: 42px !important;
+}
+
+.login-page .login-logo {
+  color: var(--reador-espresso) !important;
+  font-size: 46px !important;
+  letter-spacing: -1.5px;
+}
+
+.login-page .login-logo span {
+  color: var(--reador-copper) !important;
+}
+
+.login-page .login-brand small {
+  color: var(--reador-copper) !important;
+  letter-spacing: 3.5px !important;
+}
+
+.login-page .login-heading > span {
+  color: var(--reador-copper) !important;
+  letter-spacing: 2.5px !important;
+}
+
+.login-page .login-heading h1 {
+  color: var(--reador-espresso) !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: 32px !important;
+  font-weight: 400 !important;
+}
+
+.login-page .login-heading p {
+  color: var(--reador-muted) !important;
+  line-height: 1.7;
+}
+
+.login-page .login-card form > label,
+.login-page .login-password-heading label {
+  color: var(--reador-brown) !important;
+  font-size: 12px !important;
+  letter-spacing: .3px;
+}
+
+.login-page .login-card input {
+  background: #fff !important;
+  color: var(--reador-espresso) !important;
+  border: 1px solid var(--reador-border) !important;
+  border-radius: 3px !important;
+  padding: 15px !important;
+  font-size: 14px !important;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.login-page .login-card input:focus {
+  border-color: var(--reador-copper) !important;
+  box-shadow: 0 0 0 3px rgba(161,109,82,.10) !important;
+}
+
+.login-page .login-password-heading a,
+.login-page .login-password-wrap button {
+  color: var(--reador-copper-dark) !important;
+  transition: color .25s ease;
+}
+
+.login-page .login-password-heading a:hover,
+.login-page .login-password-wrap button:hover {
+  color: var(--reador-espresso) !important;
+}
+
+.login-page .login-submit {
+  background: var(--reador-espresso) !important;
+  color: #fff !important;
+  border: 1px solid var(--reador-espresso) !important;
+  border-radius: 3px !important;
+  padding: 17px !important;
+  letter-spacing: 1.5px !important;
+  transition: all .3s ease !important;
+}
+
+.login-page .login-submit:hover {
+  background: var(--reador-copper-dark) !important;
+  border-color: var(--reador-copper-dark) !important;
+  transform: translateY(-2px);
+}
+
+.login-page .login-submit:disabled {
+  opacity: .6 !important;
+  transform: none;
+}
+
+.login-page .login-error {
+  color: #b33b32 !important;
+}
+
+.login-page .login-register {
+  color: var(--reador-muted) !important;
+}
+
+.login-page .login-register a {
+  color: var(--reador-copper-dark) !important;
+}
+
+.login-page .login-back {
+  color: var(--reador-muted) !important;
+  transition: color .25s ease;
+}
+
+.login-page .login-back:hover {
+  color: var(--reador-copper-dark) !important;
+}
+
+@media (max-width: 500px) {
+  .login-page {
+    padding: 40px 15px !important;
+  }
+
+  .login-page .login-card {
+    padding: 32px 22px !important;
+  }
+
+  .login-page .login-heading h1 {
+    font-size: 27px !important;
+  }
+}
+
+
+
+/* =========================================
+   STAGE 5B — LUXURY REGISTER PAGE
+========================================= */
+
+.register-page {
+  min-height: 80vh;
+  padding: 65px 20px !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--reador-ivory) !important;
+  color: var(--reador-espresso);
+}
+
+.register-card {
+  width: 100%;
+  max-width: 480px;
+  box-sizing: border-box;
+  padding: 45px !important;
+  background: var(--reador-paper);
+  border: 1px solid var(--reador-border);
+  border-radius: 4px;
+  box-shadow: var(--reador-shadow);
+}
+
+.register-logo {
+  display: block;
+  text-align: center;
+  margin-bottom: 35px;
+  color: var(--reador-espresso);
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.register-logo span {
+  color: var(--reador-copper);
+}
+
+.register-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.register-heading > span {
+  color: var(--reador-copper);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+}
+
+.register-heading h1 {
+  margin: 12px 0;
+  color: var(--reador-espresso);
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.register-heading p {
+  color: var(--reador-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.register-card form > label:not(.register-show-password) {
+  display: block;
+  margin: 18px 0 8px;
+  color: var(--reador-brown);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.register-card form > input:not([type="checkbox"]) {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 15px;
+  border: 1px solid var(--reador-border);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--reador-espresso);
+  font-size: 14px;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.register-card form > input:focus {
+  border-color: var(--reador-copper);
+  box-shadow: 0 0 0 3px rgba(161,109,82,.10);
+  outline: none;
+}
+
+.register-show-password {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  color: var(--reador-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.register-show-password input {
+  accent-color: var(--reador-copper-dark);
+  width: 15px;
+  height: 15px;
+}
+
+.register-error {
+  margin: 15px 0;
+  color: #b33b32;
+  font-size: 13px;
+}
+
+.register-submit {
+  width: 100%;
+  margin-top: 23px;
+  padding: 16px;
+  border: 1px solid var(--reador-espresso);
+  border-radius: 3px;
+  background: var(--reador-espresso);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+
+.register-submit:hover {
+  background: var(--reador-copper-dark);
+  border-color: var(--reador-copper-dark);
+  transform: translateY(-2px);
+}
+
+.register-submit:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.register-footer {
+  margin-top: 27px;
+  text-align: center;
+  color: var(--reador-muted);
+  font-size: 13px;
+}
+
+.register-footer a {
+  color: var(--reador-copper-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-back {
+  display: block;
+  margin-top: 22px;
+  text-align: center;
+  color: var(--reador-muted);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.register-back:hover {
+  color: var(--reador-copper-dark);
+}
+
+@media (max-width: 500px) {
+  .register-page {
+    padding: 40px 15px !important;
+  }
+
+  .register-card {
+    padding: 32px 22px !important;
+  }
+
+  .register-heading h1 {
+    font-size: 26px;
+  }
+}
+
+/* =================================
+   READOR - FORGOT PASSWORD
+================================= */
+
+.forgot-password-page {
+  background: var(--reador-ivory) !important;
+  padding: 75px 20px !important;
+}
+
+.forgot-password-card {
+  max-width: 490px !important;
+  background: var(--reador-paper) !important;
+  border: 1px solid var(--reador-border);
+  border-radius: 6px !important;
+  padding: 48px !important;
+  box-shadow: var(--reador-shadow) !important;
+  transition: box-shadow 0.3s ease;
+}
+
+.forgot-password-card:hover {
+  box-shadow: 0 18px 45px rgba(41, 36, 31, 0.1) !important;
+}
+
+.forgot-password-card a {
+  color: var(--reador-copper) !important;
+  transition: color 0.3s ease;
+}
+
+.forgot-password-card a:hover {
+  color: var(--reador-copper-dark) !important;
+}
+
+.forgot-password-card input {
+  background: #fffdf9 !important;
+  border: 1px solid var(--reador-border) !important;
+  border-radius: 4px !important;
+  color: var(--reador-espresso) !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.forgot-password-card input:focus {
+  border-color: var(--reador-copper) !important;
+  box-shadow: 0 0 0 3px rgba(161, 109, 82, 0.12) !important;
+}
+
+.forgot-password-card button {
+  background: var(--reador-espresso) !important;
+  color: #fff !important;
+  border-radius: 4px !important;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.forgot-password-card button:hover:not(:disabled) {
+  background: var(--reador-copper-dark) !important;
+  transform: translateY(-2px);
+}
+
+.forgot-password-card button:disabled {
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .forgot-password-page {
+    padding: 45px 16px !important;
+  }
+
+  .forgot-password-card {
+    padding: 30px 22px !important;
+  }
+}
+
+.reador-nav-link.active {
+  color: var(--reador-copper-dark);
+  border-bottom: 2px solid var(--reador-copper);
+}
