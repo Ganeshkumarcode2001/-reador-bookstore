@@ -1,7 +1,7 @@
 import express from "express";
 import crypto from "crypto";
 import { pool } from "../config/db.js";
-
+import { sendOrderEmails } from "../config/mailer.js";
 const router = express.Router();
 
 // Generate unique READOR order number
@@ -210,9 +210,31 @@ router.post("/", async (req, res) => {
     // Commit transaction
     await connection.commit();
 
+   // Send order confirmation emails to customer and admin
+let emailSent = false;
+
+try {
+  await sendOrderEmails({
+    fullName: fullName.trim(),
+    email: email.trim(),
+    orderNumber,
+    items: orderItems,
+    subtotal,
+    shippingCharge,
+    totalAmount,
+    paymentMethod,
+  });
+
+  emailSent = true;
+  console.log("Order confirmation emails sent:", orderNumber);
+} catch (emailError) {
+  console.error("Order saved, but email sending failed:", emailError);
+}
+
     return res.status(201).json({
-      success: true,
-      message: "Your order has been placed successfully!",
+    success: true,
+    emailSent,
+    message: "Your order has been placed successfully!",
       order: {
         id: orderId,
         orderNumber,

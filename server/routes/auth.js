@@ -1,13 +1,16 @@
+
 import express from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import nodemailer from "nodemailer";
+import { OAuth2Client } from "google-auth-library";
 
 import { pool } from "../config/db.js";
 import { verifyToken } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
+const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 // Generate authentication token
 function generateToken(customer) {
@@ -224,15 +227,15 @@ router.post("/forgot-password", async (req, res) => {
       "SELECT id, full_name, email FROM customers WHERE email = ?",
       [normalizedEmail]
     );
+
     const [[dbInfo]] = await pool.query(
-  "SELECT DATABASE() AS databaseName"
-);
+      "SELECT DATABASE() AS databaseName"
+    );
 
-console.log("READOR FORGOT PASSWORD DIAGNOSTIC:", {
-  database: dbInfo.databaseName,
-  customerFound: customers.length > 0,
-}); 
-
+    console.log("READOR FORGOT PASSWORD DIAGNOSTIC:", {
+      database: dbInfo.databaseName,
+      customerFound: customers.length > 0,
+    });
 
     const genericMessage =
       "If an account exists for this email, a password reset link will be sent.";
@@ -286,7 +289,6 @@ console.log("READOR FORGOT PASSWORD DIAGNOSTIC:", {
           address: process.env.SMTP_USER.trim(),
         },
 
-        // Send to the customer's registered email
         to: customer.email,
 
         subject: "Reset your Reador password",
@@ -527,6 +529,126 @@ router.get("/profile", verifyToken, async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to retrieve customer profile.",
+    });
+  }
+});
+
+// GOOGLE CUSTOMER LOGIN / REGISTRATION
+// POST /api/auth/google
+router.post("/google", async (req, res) => {
+  try {
+    const { credential } = req.body;
+
+    if (!process.env.GOOGLE_CLIENT_ID) {
+      console.error("GOOGLE_CLIENT_ID is not configured.");
+
+      return res.status(500).json({
+        success: false,
+        message: "Google sign-in is not configured on the server.",
+      });
+    }
+
+    if (!credential || typeof credential !== "string") {
+      return res.status(400).json({
+        success: false,
+        message: "Google credential is required.",
+      });
+    }
+
+    // Verify the ID token with Google
+    const ticket = await googleClient.verifyIdToken({
+      idToken: credential,
+      audience: process.env.GOOGLE_CLIENT_ID,
+    });
+
+    const googleUser = ticket.getPayload();
+
+    if (
+      !googleUser ||
+      !googleUser.email ||
+      googleUser.email_verified !== true
+    ) {
+      return res.status(401).json({
+        success: false,
+        message: "Google account email could not be verified.",
+      });
+    }
+
+    const normalizedEmail = googleUser.email.trim().toLowerCase();
+
+    const fullName = String(
+      googleUser.name || googleUser.given_name || "Reador Customer"
+    )
+      .trim()
+      .slice(0, 150);
+
+    // Check whether this Google email already belongs to a customer
+    let [customers] = await pool.execute(
+      `SELECT id, full_name, email, phone
+       FROM customers
+       WHERE email = ?
+       LIMIT 1`,
+      [normalizedEmail]
+    );
+
+    // Create a new Google customer if no account exists
+    if (customers.length === 0) {
+      try {
+        const [result] = await pool.execute(
+          `INSERT INTO customers
+           (full_name, email, phone, password_hash)
+           VALUES (?, ?, NULL, NULL)`,
+          [fullName, normalizedEmail]
+        );
+
+        customers = [
+          {
+            id: result.insertId,
+            full_name: fullName,
+            email: normalizedEmail,
+            phone: null,
+          },
+        ];
+      } catch (insertError) {
+        // Handle simultaneous registration attempts for the same email
+        if (insertError.code !== "ER_DUP_ENTRY") {
+          throw insertError;
+        }
+
+        [customers] = await pool.execute(
+          `SELECT id, full_name, email, phone
+           FROM customers
+           WHERE email = ?
+           LIMIT 1`,
+          [normalizedEmail]
+        );
+
+        if (customers.length === 0) {
+          throw insertError;
+        }
+      }
+    }
+
+    const customer = customers[0];
+    const token = generateToken(customer);
+
+    return res.json({
+      success: true,
+      message: "Google sign-in successful!",
+      token,
+      customer: {
+        id: customer.id,
+        full_name: customer.full_name,
+        email: customer.email,
+        phone: customer.phone,
+      },
+    });
+  } catch (error) {
+    console.error("Google authentication error:", error.message);
+
+    return res.status(401).json({
+      success: false,
+      message: "Google sign-in failed. Please try again.",
     });
   }
 });

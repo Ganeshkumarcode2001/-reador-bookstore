@@ -156,8 +156,7 @@ export default function Checkout() {
           </div>
 
           <p className="demo-payment-note">
-            This is a demo checkout. No real payment
-            has been collected.
+              Your order has been confirmed. Payment will be processed according to your selected payment method.
           </p>
 
           <Link to="/shop" className="checkout-button">

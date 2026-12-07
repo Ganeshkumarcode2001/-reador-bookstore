@@ -134,23 +134,29 @@ export default function Shop() {
 
   return (
     <main className="reador-shop">
-      {/* SHOP HERO */}
+      {/* VINTAGE SHOP BANNER */}
       <section className="reador-shop-hero">
-        <div className="reador-shop-hero-content">
-          <span className="reador-shop-eyebrow">
-            THE READOR BOOKSTORE
-          </span>
+        <div className="reador-shop-hero-frame">
+          <img
+            className="reador-shop-hero-image"
+            src="/reador-vintage-shop-banner.jpg"
+            alt="Vintage open book display at Reador bookstore"
+          />
 
-          <h1>
-            Find your next <span>great read.</span>
-          </h1>
+          <div className="reador-shop-hero-overlay">
+            <span>THE READOR BOOKSTORE</span>
 
-          <p>
-            Explore stories, ideas, and knowledge that stay with you long
-            after the last page.
-          </p>
+            <h1>
+              The Best Vintage
+              <em>Collection of Books</em>
+            </h1>
 
-          <div className="reador-shop-hero-line" />
+            <p>
+              Discover timeless stories, thoughtful ideas and new perspectives.
+            </p>
+
+            <div className="reador-shop-hero-rule" />
+          </div>
         </div>
       </section>
 
@@ -438,71 +444,112 @@ export default function Shop() {
           font-family: inherit;
         }
 
-        /* HERO */
+        /* VINTAGE HERO BANNER */
         .reador-shop-hero {
-          min-height: 340px;
-          background:
-            radial-gradient(circle at 80% 20%, #e8d9c8 0%, transparent 36%),
-            linear-gradient(120deg, #eee7dc, #f8f5ef 60%, #e9dfd2);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 65px 25px;
-          position: relative;
+          width: 100%;
+          padding: 28px 2.1%;
+          background: var(--rs-cream);
+          box-sizing: border-box;
         }
 
-        .reador-shop-hero::before {
-          content: "READOR";
+        .reador-shop-hero-frame {
+          position: relative;
+          width: 100%;
+          height: clamp(250px, 27vw, 370px);
+          overflow: hidden;
+          isolation: isolate;
+          background: #38251b;
+          border: 1px solid #a88668;
+          box-shadow: 0 14px 32px rgba(45, 33, 22, 0.16);
+        }
+
+        .reador-shop-hero-frame::after {
+          content: "";
           position: absolute;
-          font-size: clamp(100px, 17vw, 230px);
-          font-weight: 800;
-          letter-spacing: 16px;
-          color: rgba(130, 99, 76, 0.045);
-          white-space: nowrap;
+          inset: 10px;
+          border: 1px solid rgba(244, 225, 199, 0.58);
+          pointer-events: none;
+          z-index: 2;
+        }
+
+        .reador-shop-hero-image {
+          position: absolute;
+          inset: 0;
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center 54%;
+          filter: brightness(0.68) sepia(0.16);
+          transform: scale(1.01);
+        }
+
+        .reador-shop-hero-frame::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+          background:
+            linear-gradient(
+              90deg,
+              rgba(35, 22, 15, 0.02) 0%,
+              rgba(35, 22, 15, 0.12) 42%,
+              rgba(35, 22, 15, 0.88) 100%
+            );
           pointer-events: none;
         }
 
-        .reador-shop-hero-content {
-          position: relative;
-          text-align: center;
-          max-width: 700px;
-          z-index: 1;
+        .reador-shop-hero-overlay {
+          position: absolute;
+          z-index: 3;
+          top: 50%;
+          right: 8%;
+          width: min(42%, 510px);
+          transform: translateY(-50%);
+          color: #fff8ed;
+          text-align: left;
+          padding: 12px 8px 12px 28px;
         }
 
-        .reador-shop-eyebrow {
-          font-size: 11px;
+        .reador-shop-hero-overlay > span {
+          display: block;
+          color: #d8b895;
+          font-size: 10px;
           font-weight: 700;
           letter-spacing: 4px;
-          color: var(--rs-brown);
+          margin-bottom: 18px;
         }
 
-        .reador-shop-hero h1 {
-          font-family: Georgia, serif;
-          font-size: clamp(38px, 5vw, 62px);
+        .reador-shop-hero-overlay h1 {
+          margin: 0;
+          color: #fff8ed;
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: clamp(30px, 3.7vw, 54px);
           font-weight: 500;
-          line-height: 1.15;
-          margin: 22px 0 15px;
-          color: var(--rs-ink);
+          line-height: 1.08;
+          text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
         }
 
-        .reador-shop-hero h1 span {
-          color: var(--rs-brown);
-          font-style: italic;
+        .reador-shop-hero-overlay h1 em {
+          display: block;
+          margin-top: 5px;
+          color: #d5ad88;
+          font-weight: 400;
         }
 
-        .reador-shop-hero p {
-          color: #766d64;
-          font-size: 15px;
-          line-height: 1.9;
-          max-width: 540px;
-          margin: 0 auto;
+        .reador-shop-hero-overlay p {
+          max-width: 390px;
+          margin: 17px 0 0;
+          color: #f0e3d5;
+          font-size: 13px;
+          line-height: 1.8;
         }
 
-        .reador-shop-hero-line {
-          width: 55px;
+        .reador-shop-hero-rule {
+          width: 58px;
           height: 2px;
-          background: var(--rs-brown);
-          margin: 25px auto 0;
+          margin-top: 22px;
+          background: #c59a73;
         }
 
         /* MAIN */
@@ -669,10 +716,10 @@ export default function Shop() {
           box-shadow: 0 15px 35px rgba(45, 33, 22, 0.09);
         }
 
-        /* LARGER BOOK COVER AREA */
+        /* PREMIUM BOOK COVER DISPLAY */
         .reador-book-cover-area {
           height: 390px;
-          background: linear-gradient(145deg, #f0e9df, #e7ded2);
+          background: linear-gradient(145deg, #f5f0e8, #e9dfd2);
           position: relative;
           display: flex;
           justify-content: center;
@@ -699,7 +746,7 @@ export default function Shop() {
           height: 38px;
           border: 1px solid rgba(120, 90, 65, 0.2);
           border-radius: 50%;
-          background: rgba(255, 253, 249, 0.85);
+          background: rgba(255, 253, 249, 0.9);
           color: var(--rs-brown);
           font-size: 21px;
           cursor: pointer;
@@ -713,19 +760,19 @@ export default function Shop() {
         }
 
         .reador-book-cover {
-          max-height: 320px;
-          max-width: 245px;
-          width: auto;
-          height: auto;
+          display: block;
+          width: 235px;
+          height: 330px;
           object-fit: contain;
           position: relative;
           z-index: 1;
-          box-shadow: 8px 12px 18px rgba(45, 33, 22, 0.18);
-          transition: transform 0.4s ease;
+          filter: drop-shadow(7px 10px 9px rgba(45, 33, 22, 0.22));
+          transition: transform 0.4s ease, filter 0.4s ease;
         }
 
         .reador-book-card:hover .reador-book-cover {
-          transform: scale(1.04);
+          transform: scale(1.045) translateY(-3px);
+          filter: drop-shadow(10px 15px 12px rgba(45, 33, 22, 0.25));
         }
 
         .reador-book-fallback {
@@ -815,7 +862,6 @@ export default function Shop() {
           margin: 0 0 13px;
         }
 
-        /* THREE-LINE DESCRIPTION */
         .reador-book-description {
           font-size: 12px;
           color: #898078;
@@ -987,8 +1033,8 @@ export default function Shop() {
           }
 
           .reador-book-cover {
-            max-width: 220px;
-            max-height: 285px;
+            width: 220px;
+            height: 295px;
           }
 
           .reador-book-fallback {
@@ -1000,21 +1046,44 @@ export default function Shop() {
         /* MOBILE */
         @media (max-width: 650px) {
           .reador-shop-hero {
-            min-height: 300px;
-            padding: 55px 20px;
+            padding: 18px 14px;
           }
 
-          .reador-shop-hero::before {
-            font-size: 85px;
-            letter-spacing: 7px;
+          .reador-shop-hero-frame {
+            height: 260px;
           }
 
-          .reador-shop-hero h1 {
-            font-size: 38px;
+          .reador-shop-hero-frame::before {
+            background: linear-gradient(
+              90deg,
+              rgba(35, 22, 15, 0.2),
+              rgba(35, 22, 15, 0.82)
+            );
           }
 
-          .reador-shop-hero p {
-            font-size: 13px;
+          .reador-shop-hero-overlay {
+            right: 5%;
+            width: 56%;
+            padding-left: 12px;
+          }
+
+          .reador-shop-hero-overlay > span {
+            font-size: 8px;
+            letter-spacing: 2.5px;
+            margin-bottom: 12px;
+          }
+
+          .reador-shop-hero-overlay h1 {
+            font-size: clamp(25px, 5vw, 36px);
+          }
+
+          .reador-shop-hero-overlay p {
+            font-size: 11px;
+            margin-top: 10px;
+          }
+
+          .reador-shop-hero-rule {
+            margin-top: 14px;
           }
 
           .reador-shop-main {
@@ -1064,8 +1133,8 @@ export default function Shop() {
           }
 
           .reador-book-cover {
-            max-width: 230px;
-            max-height: 300px;
+            width: 230px;
+            height: 305px;
           }
 
           .reador-book-fallback {
@@ -1092,13 +1161,30 @@ export default function Shop() {
 
         /* SMALL MOBILE */
         @media (max-width: 380px) {
+          .reador-shop-hero {
+            padding: 14px 10px;
+          }
+
+          .reador-shop-hero-frame {
+            height: 225px;
+          }
+
+          .reador-shop-hero-overlay {
+            right: 4%;
+            width: 62%;
+          }
+
+          .reador-shop-hero-overlay h1 {
+            font-size: 24px;
+          }
+
+          .reador-shop-hero-overlay p {
+            font-size: 10px;
+          }
+
           .reador-shop-main {
             padding-left: 14px;
             padding-right: 14px;
-          }
-
-          .reador-shop-hero h1 {
-            font-size: 33px;
           }
 
           .reador-book-cover-area {
@@ -1106,8 +1192,8 @@ export default function Shop() {
           }
 
           .reador-book-cover {
-            max-width: 205px;
-            max-height: 270px;
+            width: 205px;
+            height: 275px;
           }
 
           .reador-book-fallback {
@@ -1122,6 +1208,16 @@ export default function Shop() {
 
           .reador-book-add {
             width: 100%;
+          }
+        }
+
+        /* REDUCED MOTION */
+        @media (prefers-reduced-motion: reduce) {
+          .reador-shop *,
+          .reador-shop *::before,
+          .reador-shop *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
           }
         }
       `}</style>

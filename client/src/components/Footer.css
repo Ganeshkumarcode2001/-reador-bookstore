@@ -1,44 +1,63 @@
 
-/* =================================
+/* =========================================
    READOR - LUXURY EDITORIAL FOOTER
-================================= */
+========================================= */
 
 .reador-footer {
   width: 100%;
   background: #29241f;
   color: #faf8f4;
-  padding: 38px 7%;
+  padding: 65px 7% 22px;
   margin-top: 0;
   border-top: 2px solid #a16d52;
   box-sizing: border-box;
 }
 
-.reador-footer-inner {
-  width: 100%;
-  max-width: 1500px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
+.reador-footer * {
+  box-sizing: border-box;
 }
 
-/* Brand Section */
+.reador-footer-inner {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   MAIN FOOTER LAYOUT
+========================================= */
+
+.reador-footer-main {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr 1fr 1.2fr;
+  gap: 55px;
+  padding-bottom: 48px;
+}
+
+/* =========================================
+   BRAND SECTION
+========================================= */
 
 .reador-footer-brand-section {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  align-items: flex-start;
 }
 
 .reador-footer-brand {
+  display: inline-block;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 700;
-  letter-spacing: -1px;
+  letter-spacing: -1.5px;
   color: #fffdf9;
   margin: 0;
+  text-decoration: none;
   transition: color 0.3s ease;
+}
+
+.reador-footer-brand span {
+  color: #c49a7e;
 }
 
 .reador-footer-brand:hover {
@@ -47,21 +66,164 @@
 
 .reador-footer-tagline {
   color: #c49a7e;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 3px;
-  margin: 0;
+  margin: 7px 0 0;
   text-transform: uppercase;
 }
 
-/* Copyright Section */
+.reador-footer-description {
+  max-width: 290px;
+  margin: 20px 0 22px;
+  color: #bcb2a8;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   SOCIAL MEDIA ICONS
+========================================= */
+
+.reador-footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 3px;
+}
+
+.reador-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #62564d;
+  border-radius: 50%;
+  color: #e9e0d7;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.reador-social-link svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reador-social-link:nth-child(2) svg,
+.reador-social-link:nth-child(3) svg,
+.reador-social-link:nth-child(4) svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.reador-social-link:hover {
+  background: #a16d52;
+  border-color: #a16d52;
+  color: #fff;
+  transform: translateY(-4px);
+}
+
+/* =========================================
+   FOOTER COLUMNS
+========================================= */
+
+.reador-footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.reador-footer-column h4 {
+  margin: 5px 0 22px;
+  color: #fffdf9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.reador-footer-column ul {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.reador-footer-column ul li a {
+  color: #bcb2a8;
+  font-size: 12px;
+  text-decoration: none;
+  transition:
+    color 0.3s ease,
+    padding-left 0.3s ease;
+}
+
+.reador-footer-column ul li a:hover {
+  color: #d0a083;
+  padding-left: 5px;
+}
+
+/* =========================================
+   CONNECT SECTION
+========================================= */
+
+.reador-footer-connect p {
+  max-width: 260px;
+  margin: 0;
+  color: #bcb2a8;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.reador-footer-connect-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #a16d52;
+  color: #d0a083;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: gap 0.3s ease;
+}
+
+.reador-footer-connect-link:hover {
+  gap: 18px;
+  color: #fff;
+}
+
+/* =========================================
+   COPYRIGHT SECTION
+========================================= */
+
+.reador-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #51463e;
+}
 
 .reador-footer-copyright {
   color: #bcb2a8;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.7;
   margin: 0;
-  text-align: right;
 }
 
 .reador-footer-copyright span {
@@ -69,66 +231,78 @@
   font-weight: 600;
 }
 
-/* Hover Effects */
-
-.reador-footer a {
-  transition: color 0.3s ease;
+.reador-footer-bottom-note {
+  margin: 0;
+  color: #9d9085;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-style: italic;
 }
 
-.reador-footer a:hover {
-  color: #d0a083;
-}
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
 
-/* Tablet Responsive */
-
-@media (max-width: 900px) {
+@media (max-width: 1050px) {
   .reador-footer {
-    padding: 34px 5%;
+    padding: 55px 5% 22px;
   }
 
-  .reador-footer-brand {
-    font-size: 29px;
+  .reador-footer-main {
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 40px 30px;
+  }
+
+  .reador-footer-brand-section {
+    grid-row: span 2;
+  }
+
+  .reador-footer-connect {
+    grid-column: 2 / 4;
   }
 }
 
-/* Mobile Responsive */
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
 
-@media (max-width: 600px) {
+@media (max-width: 650px) {
   .reador-footer {
-    padding: 32px 20px;
+    padding: 45px 24px 20px;
   }
 
-  .reador-footer-inner {
+  .reador-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 22px;
+  }
+
+  .reador-footer-brand-section {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .reador-footer-description {
+    max-width: 350px;
+  }
+
+  .reador-footer-column h4 {
+    font-size: 16px;
+    margin-bottom: 17px;
+  }
+
+  .reador-footer-column ul {
+    gap: 12px;
+  }
+
+  .reador-footer-connect {
+    grid-column: 1 / -1;
+  }
+
+  .reador-footer-bottom {
     flex-direction: column;
-    justify-content: center;
-    text-align: center;
-    gap: 20px;
-  }
-
-  .reador-footer-brand {
-    font-size: 30px;
-  }
-
-  .reador-footer-tagline {
-    font-size: 10px;
-    letter-spacing: 2.5px;
-  }
-
-  .reador-footer-copyright {
-    text-align: center;
-    font-size: 12px;
-  }
-}
-
-/* Small Mobile */
-
-@media (max-width: 380px) {
-  .reador-footer {
-    padding: 28px 15px;
-  }
-
-  .reador-footer-brand {
-    font-size: 27px;
+    align-items: flex-start;
+    gap: 8px;
+    padding-top: 18px;
   }
 
   .reador-footer-copyright {
@@ -136,11 +310,46 @@
   }
 }
 
-/* Reduced Motion */
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .reador-footer {
+    padding: 38px 17px 18px;
+  }
+
+  .reador-footer-main {
+    gap: 30px 15px;
+  }
+
+  .reador-footer-brand {
+    font-size: 32px;
+  }
+
+  .reador-footer-column h4 {
+    font-size: 15px;
+  }
+
+  .reador-footer-column ul li a {
+    font-size: 11px;
+  }
+
+  .reador-social-link {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .reador-footer-brand,
-  .reador-footer a {
-    transition: none;
+  .reador-footer *,
+  .reador-footer *::before,
+  .reador-footer *::after {
+    transition: none !important;
+    animation: none !important;
   }
 }

@@ -14,6 +14,10 @@ function Navbar() {
           Shop
         </NavLink>
 
+        <NavLink to="/blog" className="reador-nav-link">
+          Blog
+        </NavLink>
+
         <NavLink to="/wishlist" className="reador-nav-link">
           Wishlist
         </NavLink>

@@ -3,6 +3,17 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Contact.css";
 
+const storeAddress =
+  "245 Reading Avenue, Westminster, London, SW1A 1AA, United Kingdom";
+
+const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent(
+  storeAddress
+)}&output=embed`;
+
+const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+  storeAddress
+)}`;
+
 function Contact() {
   const [form, setForm] = useState({
     firstName: "",
@@ -77,7 +88,10 @@ function Contact() {
   return (
     <main className="reador-contact-page">
 
-      {/* CONTACT HERO */}
+      {/* =====================================
+          CONTACT HERO
+      ===================================== */}
+
       <section className="contact-hero">
         <span>WE WOULD LOVE TO HEAR FROM YOU</span>
 
@@ -95,16 +109,21 @@ function Contact() {
         </div>
       </section>
 
-      {/* CONTACT MAIN */}
+      {/* =====================================
+          CONTACT MAIN
+      ===================================== */}
+
       <section className="contact-main">
 
         {/* CONTACT INFORMATION */}
+
         <div className="contact-information">
           <h2>Get In Touch With Us!</h2>
 
           <div className="contact-info-grid">
 
             {/* PHONE */}
+
             <div className="contact-info-card">
               <span className="contact-icon">☎</span>
 
@@ -116,6 +135,7 @@ function Contact() {
             </div>
 
             {/* EMAIL */}
+
             <div className="contact-info-card">
               <span className="contact-icon">✉</span>
 
@@ -127,6 +147,7 @@ function Contact() {
             </div>
 
             {/* LOCATION */}
+
             <div className="contact-info-card">
               <span className="contact-icon">⌖</span>
 
@@ -140,6 +161,7 @@ function Contact() {
             </div>
 
             {/* WORKING HOURS */}
+
             <div className="contact-info-card">
               <span className="contact-icon">◷</span>
 
@@ -156,18 +178,20 @@ function Contact() {
           </div>
         </div>
 
-        {/* CONTACT FORM */}
+        {/* =====================================
+            CONTACT FORM
+        ===================================== */}
+
         <div className="contact-form-section">
+
           <h2>Contact Us</h2>
 
-          {/* SUCCESS MESSAGE */}
           {success && (
             <div className="contact-success" role="status">
               Thank you! Your message has been sent successfully!
             </div>
           )}
 
-          {/* ERROR MESSAGE */}
           {errorMessage && (
             <div className="contact-error" role="alert">
               {errorMessage}
@@ -179,6 +203,7 @@ function Contact() {
             <div className="contact-form-grid">
 
               {/* FIRST NAME */}
+
               <div className="contact-field">
                 <label htmlFor="contact-first-name">
                   First Name *
@@ -197,6 +222,7 @@ function Contact() {
               </div>
 
               {/* LAST NAME */}
+
               <div className="contact-field">
                 <label htmlFor="contact-last-name">
                   Last Name
@@ -214,6 +240,7 @@ function Contact() {
               </div>
 
               {/* PHONE */}
+
               <div className="contact-field">
                 <label htmlFor="contact-phone">
                   Mobile Number *
@@ -232,6 +259,7 @@ function Contact() {
               </div>
 
               {/* EMAIL */}
+
               <div className="contact-field">
                 <label htmlFor="contact-email">
                   Email Address *
@@ -250,6 +278,7 @@ function Contact() {
               </div>
 
               {/* MESSAGE */}
+
               <div className="contact-field contact-full">
                 <label htmlFor="contact-message">
                   Message *
@@ -270,6 +299,7 @@ function Contact() {
             </div>
 
             {/* SUBMIT BUTTON */}
+
             <button
               type="submit"
               className="contact-submit-btn"
@@ -281,9 +311,66 @@ function Contact() {
             </button>
 
           </form>
+
         </div>
 
       </section>
+
+      {/* =====================================
+          GOOGLE MAPS LOCATION
+      ===================================== */}
+
+      <section className="contact-map-section">
+
+        <div className="contact-map-heading">
+          <span>FIND YOUR WAY TO READOR</span>
+
+          <h2>Visit Our <em>Location</em></h2>
+
+          <p>
+            Find us on the map and plan your visit.
+          </p>
+        </div>
+
+        <div className="contact-map-container">
+
+          <iframe
+            title="Reador bookstore location on Google Maps"
+            src={mapUrl}
+            width="100%"
+            height="450"
+            style={{ border: 0 }}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+
+        </div>
+
+        <div className="contact-map-footer">
+
+          <div className="contact-map-address">
+            <span className="contact-icon">⌖</span>
+
+            <div>
+              <h3>Reador Bookstore</h3>
+              <p>{storeAddress}</p>
+            </div>
+          </div>
+
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="contact-directions-btn"
+          >
+            Get Directions <span>↗</span>
+          </a>
+
+        </div>
+
+      </section>
+
     </main>
   );
 }

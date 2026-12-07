@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reador | Reading Experience</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #17130f;
+      color: #fffaf3;
+      font-family: Arial, sans-serif;
+      padding: 25px;
+    }
+
+    .player {
+      width: min(1100px, 100%);
+      text-align: center;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #c9b9a8;
+      margin-bottom: 25px;
+    }
+
+    video {
+      width: 100%;
+      max-height: 75vh;
+      background: #000;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="player">
+    <h1>Welcome to Reador</h1>
+    <p>Relax, discover and enjoy the magic of reading.</p>
+
+    <video
+      src="/assets/reador-bookstore-video.mp4"
+      controls
+      autoplay
+      playsinline
+    >
+      Your browser does not support video playback.
+    </video>
+  </main>
+</body>
+</html>
