@@ -3,6 +3,10 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useStore } from "../context/StoreContext.jsx";
 
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
+
 export default function Shop() {
   const [books, setBooks] = useState([]);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -10,6 +14,7 @@ export default function Shop() {
   const [sort, setSort] = useState("default");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [retry, setRetry] = useState(0);
 
   const { cart, wishlist, addToCart, addToWishlist } = useStore();
 
@@ -69,44 +74,78 @@ export default function Shop() {
     return `/assets/${image.split("/").pop()}`;
   };
 
-  // Fetch books from backend
+  // Fetch books from the configured backend
   useEffect(() => {
+    const controller = new AbortController();
+
     const fetchBooks = async () => {
       try {
         setLoading(true);
         setError("");
 
-        const response = await fetch("http://localhost:5000/api/books");
+        const response = await fetch(`${API_BASE_URL}/api/books`, {
+          method: "GET",
+          headers: {
+            Accept: "application/json",
+          },
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
-          throw new Error("Unable to load books");
+          throw new Error(
+            `Unable to load books. Server returned ${response.status}.`
+          );
         }
 
         const data = await response.json();
-        setBooks(Array.isArray(data) ? data : []);
+
+        if (!Array.isArray(data)) {
+          throw new Error(
+            "The books API returned an unexpected response."
+          );
+        }
+
+        setBooks(data);
       } catch (err) {
-        setError(err?.message || "Something went wrong");
+        if (err.name === "AbortError") return;
+
+        console.error("Reador books API error:", err);
+
+        setError(
+          err?.message ||
+            "Unable to connect to the Reador server."
+        );
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     };
 
     fetchBooks();
-  }, []);
+
+    return () => controller.abort();
+  }, [retry]);
 
   // Search and sorting
   const filteredBooks = useMemo(() => {
     const query = search.toLowerCase().trim();
 
     let result = books.filter((book) => {
-      const text = `${book?.title || ""} ${book?.author || ""}`.toLowerCase();
+      const text =
+        `${book?.title || ""} ${book?.author || ""}`.toLowerCase();
+
       return text.includes(query);
     });
 
     if (sort === "low") {
-      result.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+      result.sort(
+        (a, b) => Number(a.price || 0) - Number(b.price || 0)
+      );
     } else if (sort === "high") {
-      result.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+      result.sort(
+        (a, b) => Number(b.price || 0) - Number(a.price || 0)
+      );
     } else if (sort === "name") {
       result.sort((a, b) =>
         String(a.title || "").localeCompare(String(b.title || ""))
@@ -124,7 +163,9 @@ export default function Shop() {
 
   // Wishlist check
   const isInWishlist = (book) =>
-    wishlist.some((item) => String(item.id) === String(book.id));
+    wishlist.some(
+      (item) => String(item.id) === String(book.id)
+    );
 
   // Cart count
   const cartCount = cart.reduce(
@@ -256,11 +297,11 @@ export default function Shop() {
           <div className="reador-shop-message reador-shop-error">
             <div className="reador-shop-message-icon">!</div>
             <h3>We couldn't load the books</h3>
-            <p>{error}. Please make sure your server is running.</p>
+            <p>{error}</p>
 
             <button
               type="button"
-              onClick={() => window.location.reload()}
+              onClick={() => setRetry((value) => value + 1)}
             >
               Try again
             </button>
@@ -301,7 +342,6 @@ export default function Shop() {
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
-                    {/* WISHLIST BUTTON */}
                     <button
                       type="button"
                       className={`reador-book-heart ${
@@ -444,7 +484,6 @@ export default function Shop() {
           font-family: inherit;
         }
 
-        /* VINTAGE HERO BANNER */
         .reador-shop-hero {
           width: 100%;
           padding: 28px 2.1%;
@@ -489,13 +528,12 @@ export default function Shop() {
           position: absolute;
           inset: 0;
           z-index: 1;
-          background:
-            linear-gradient(
-              90deg,
-              rgba(35, 22, 15, 0.02) 0%,
-              rgba(35, 22, 15, 0.12) 42%,
-              rgba(35, 22, 15, 0.88) 100%
-            );
+          background: linear-gradient(
+            90deg,
+            rgba(35, 22, 15, 0.02) 0%,
+            rgba(35, 22, 15, 0.12) 42%,
+            rgba(35, 22, 15, 0.88) 100%
+          );
           pointer-events: none;
         }
 
@@ -552,7 +590,6 @@ export default function Shop() {
           background: #c59a73;
         }
 
-        /* MAIN */
         .reador-shop-main {
           max-width: 1440px;
           margin: 0 auto;
@@ -587,7 +624,6 @@ export default function Shop() {
           margin: 0;
         }
 
-        /* STATS */
         .reador-shop-stats {
           display: flex;
           gap: 30px;
@@ -616,7 +652,6 @@ export default function Shop() {
           color: var(--rs-muted);
         }
 
-        /* TOOLBAR */
         .reador-shop-toolbar {
           display: flex;
           justify-content: space-between;
@@ -678,7 +713,6 @@ export default function Shop() {
           cursor: pointer;
         }
 
-        /* RESULTS */
         .reador-shop-results {
           display: flex;
           justify-content: space-between;
@@ -696,7 +730,6 @@ export default function Shop() {
           color: var(--rs-brown);
         }
 
-        /* BOOK GRID */
         .reador-shop-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -716,7 +749,6 @@ export default function Shop() {
           box-shadow: 0 15px 35px rgba(45, 33, 22, 0.09);
         }
 
-        /* PREMIUM BOOK COVER DISPLAY */
         .reador-book-cover-area {
           height: 390px;
           background: linear-gradient(145deg, #f5f0e8, #e9dfd2);
@@ -818,7 +850,6 @@ export default function Shop() {
           border-radius: 50%;
         }
 
-        /* BOOK DETAILS */
         .reador-book-details {
           padding: 25px 24px 22px;
         }
@@ -887,7 +918,6 @@ export default function Shop() {
           color: var(--rs-brown-dark);
         }
 
-        /* PRICE AND CART */
         .reador-book-bottom {
           display: flex;
           justify-content: space-between;
@@ -934,7 +964,6 @@ export default function Shop() {
           margin-right: 4px;
         }
 
-        /* LOADING AND MESSAGES */
         .reador-shop-message {
           text-align: center;
           padding: 65px 20px;
@@ -987,10 +1016,13 @@ export default function Shop() {
           color: #a34b42;
         }
 
-        /* BOTTOM BANNER */
         .reador-shop-bottom-banner {
           background:
-            radial-gradient(circle at 85% 50%, rgba(255,255,255,0.08), transparent 30%),
+            radial-gradient(
+              circle at 85% 50%,
+              rgba(255, 255, 255, 0.08),
+              transparent 30%
+            ),
             #342a23;
           color: white;
           padding: 65px 25px;

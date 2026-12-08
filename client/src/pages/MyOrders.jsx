@@ -2,7 +2,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-const API_URL = "http://localhost:5000/api";
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
+
+const API_URL = `${API_BASE_URL}/api`;
 
 export default function MyOrders() {
   const [email, setEmail] = useState("");
@@ -141,7 +145,9 @@ export default function MyOrders() {
               <div className="order-meta">
                 <div>
                   <span>Order Date</span>
-                  <strong>{formatDate(order.created_at || order.order_date)}</strong>
+                  <strong>
+                    {formatDate(order.created_at || order.order_date)}
+                  </strong>
                 </div>
 
                 <div>

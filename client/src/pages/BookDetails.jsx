@@ -1,8 +1,13 @@
+
 import { useEffect, useState } from "react";
 
 import { Link, useParams } from "react-router-dom";
 
 import { useStore } from "../context/StoreContext.jsx";
+
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
 
 
 
@@ -43,7 +48,7 @@ export default function BookDetails() {
 
 
 
-        const response = await fetch("http://localhost:5000/api/books");
+        const response = await fetch(`${API_BASE_URL}/api/books`);
 
 
 
@@ -1257,7 +1262,7 @@ export default function BookDetails() {
 
 
 
-        /\* Related Books \*/
+        /* Related Books */
 
         .reador-related-section {
 
@@ -1453,7 +1458,7 @@ export default function BookDetails() {
 
 
 
-        /\* Loading & Error \*/
+        /* Loading & Error */
 
         .reador-details-message {
 
@@ -1531,7 +1536,7 @@ export default function BookDetails() {
 
 
 
-        /\* Tablet \*/
+        /* Tablet */
 
         @media (max-width: 900px) {
 
@@ -1571,7 +1576,7 @@ export default function BookDetails() {
 
 
 
-        /\* Mobile \*/
+        /* Mobile */
 
         @media (max-width: 650px) {
 

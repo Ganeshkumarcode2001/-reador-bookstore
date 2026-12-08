@@ -3,6 +3,10 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Contact.css";
 
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
+
 const storeAddress =
   "245 Reading Avenue, Westminster, London, SW1A 1AA, United Kingdom";
 
@@ -48,7 +52,7 @@ function Contact() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/contact",
+        `${API_BASE_URL}/api/contact`,
         {
           method: "POST",
           headers: {

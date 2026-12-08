@@ -2,6 +2,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
+// Production uses Render; local development uses localhost.
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
+
 function Login() {
   const navigate = useNavigate();
 
@@ -25,11 +30,16 @@ function Login() {
     setError("");
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
+      const response = await fetch(
+        `${API_BASE_URL}/api/auth/login`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(form),
+        }
+      );
 
       const data = await response.json();
 
@@ -38,11 +48,16 @@ function Login() {
       }
 
       localStorage.setItem("reador_token", data.token);
-      localStorage.setItem("reador_customer", JSON.stringify(data.customer));
+      localStorage.setItem(
+        "reador_customer",
+        JSON.stringify(data.customer)
+      );
 
       navigate("/account");
     } catch (err) {
-      setError(err.message || "Unable to login. Please try again.");
+      setError(
+        err.message || "Unable to login. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -52,7 +67,9 @@ function Login() {
     <main className="login-page">
       <div className="login-card">
         <div className="login-brand">
-          <Link to="/" className="login-logo">reador<span>.</span></Link>
+          <Link to="/" className="login-logo">
+            reador<span>.</span>
+          </Link>
           <small>THE ART OF READING</small>
         </div>
 
@@ -91,6 +108,7 @@ function Login() {
               autoComplete="current-password"
               required
             />
+
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
@@ -101,13 +119,18 @@ function Login() {
 
           {error && <p className="login-error">{error}</p>}
 
-          <button className="login-submit" type="submit" disabled={loading}>
+          <button
+            className="login-submit"
+            type="submit"
+            disabled={loading}
+          >
             {loading ? "SIGNING IN..." : "SIGN IN"}
           </button>
         </form>
 
         <p className="login-register">
-          New to Reador? <Link to="/register">Create an Account</Link>
+          New to Reador?{" "}
+          <Link to="/register">Create an Account</Link>
         </p>
 
         <Link to="/shop" className="login-back">

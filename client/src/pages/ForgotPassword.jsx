@@ -2,6 +2,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
+// Production uses Render; local development uses localhost.
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
+
 function ForgotPassword() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
@@ -16,25 +21,31 @@ function ForgotPassword() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/forgot-password",
+        `${API_BASE_URL}/api/auth/forgot-password`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ email: email.trim().toLowerCase() }),
+          body: JSON.stringify({
+            email: email.trim().toLowerCase(),
+          }),
         }
       );
 
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        throw new Error(data.message || "Unable to send reset link.");
+        throw new Error(
+          data.message || "Unable to send reset link."
+        );
       }
 
       setMessage(data.message);
     } catch (err) {
-      setError(err.message || "Something went wrong. Please try again.");
+      setError(
+        err.message || "Something went wrong. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -43,7 +54,9 @@ function ForgotPassword() {
   return (
     <main className="forgot-password-page" style={styles.page}>
       <div className="forgot-password-card" style={styles.card}>
-        <Link to="/" style={styles.logo}>reador<span>.</span></Link>
+        <Link to="/" style={styles.logo}>
+          reador<span>.</span>
+        </Link>
 
         <div style={styles.icon}>✉</div>
 
@@ -57,12 +70,16 @@ function ForgotPassword() {
         {message ? (
           <div style={styles.successBox}>
             <div style={styles.successIcon}>✓</div>
+
             <h3 style={styles.successTitle}>Check your email</h3>
+
             <p style={styles.successText}>{message}</p>
+
             <p style={styles.note}>
               If your account exists, you should receive an email shortly.
               The reset link expires in 15 minutes.
             </p>
+
             <button
               type="button"
               style={styles.button}
@@ -119,6 +136,7 @@ const styles = {
     alignItems: "center",
     padding: "55px 20px",
   },
+
   card: {
     width: "100%",
     maxWidth: "490px",
@@ -129,6 +147,7 @@ const styles = {
     boxSizing: "border-box",
     textAlign: "center",
   },
+
   logo: {
     display: "block",
     color: "#9b7048",
@@ -137,6 +156,7 @@ const styles = {
     textDecoration: "none",
     marginBottom: "30px",
   },
+
   icon: {
     width: "65px",
     height: "65px",
@@ -149,17 +169,20 @@ const styles = {
     alignItems: "center",
     margin: "0 auto 20px",
   },
+
   heading: {
     color: "#29251f",
     fontSize: "28px",
     margin: "0 0 12px",
   },
+
   description: {
     color: "#777",
     fontSize: "14px",
     lineHeight: "1.8",
     marginBottom: "30px",
   },
+
   label: {
     display: "block",
     textAlign: "left",
@@ -168,6 +191,7 @@ const styles = {
     fontWeight: "600",
     marginBottom: "9px",
   },
+
   input: {
     width: "100%",
     padding: "15px",
@@ -177,6 +201,7 @@ const styles = {
     boxSizing: "border-box",
     outlineColor: "#9b7048",
   },
+
   button: {
     width: "100%",
     padding: "15px",
@@ -189,6 +214,7 @@ const styles = {
     fontWeight: "600",
     cursor: "pointer",
   },
+
   backLink: {
     display: "inline-block",
     marginTop: "28px",
@@ -197,18 +223,21 @@ const styles = {
     fontWeight: "600",
     textDecoration: "none",
   },
+
   error: {
     color: "#c0392b",
     fontSize: "13px",
     textAlign: "left",
     marginTop: "12px",
   },
+
   successBox: {
     background: "#f6faf5",
     border: "1px solid #dcebd9",
     borderRadius: "6px",
     padding: "22px 17px",
   },
+
   successIcon: {
     width: "42px",
     height: "42px",
@@ -221,15 +250,18 @@ const styles = {
     alignItems: "center",
     margin: "0 auto 12px",
   },
+
   successTitle: {
     color: "#29251f",
     margin: "0 0 10px",
   },
+
   successText: {
     color: "#486b46",
     fontSize: "14px",
     lineHeight: "1.7",
   },
+
   note: {
     color: "#777",
     fontSize: "12px",
