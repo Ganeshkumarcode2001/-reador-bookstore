@@ -43,12 +43,23 @@ function Contact() {
     setErrorMessage("");
   };
 
+  // =====================================
+  // CONTACT FORM SUBMISSION
+  // =====================================
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     setSuccess(false);
     setErrorMessage("");
     setLoading(true);
+
+    // Stop waiting if the server takes longer than 30 seconds
+    const controller = new AbortController();
+
+    const timeoutId = setTimeout(() => {
+      controller.abort();
+    }, 30000);
 
     try {
       const response = await fetch(
@@ -59,6 +70,7 @@ function Contact() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify(form),
+          signal: controller.signal,
         }
       );
 
@@ -79,12 +91,23 @@ function Contact() {
         email: "",
         message: "",
       });
+
     } catch (error) {
-      setErrorMessage(
-        error.message ||
-          "Something went wrong. Please try again."
-      );
+      console.error("Contact form submission error:", error);
+
+      if (error.name === "AbortError") {
+        setErrorMessage(
+          "The request timed out. Please try again later."
+        );
+      } else {
+        setErrorMessage(
+          error.message ||
+            "Something went wrong. Please try again."
+        );
+      }
+
     } finally {
+      clearTimeout(timeoutId);
       setLoading(false);
     }
   };
