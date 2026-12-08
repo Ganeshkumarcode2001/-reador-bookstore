@@ -3,7 +3,15 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useStore } from "../context/StoreContext.jsx";
 
-const API_URL = "http://localhost:5000/api";
+// ========================================
+// API CONFIGURATION
+// ========================================
+
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
+
+const API_URL = `${API_BASE_URL}/api`;
 
 export default function Checkout() {
   const { cart, clearCart } = useStore();
@@ -32,7 +40,10 @@ export default function Checkout() {
     }));
   };
 
-  // Calculate cart subtotal
+  // ========================================
+  // ORDER TOTALS
+  // ========================================
+
   const subtotal = cart.reduce(
     (sum, book) => sum + Number(book.price || 0),
     0
@@ -42,7 +53,7 @@ export default function Checkout() {
   const total = subtotal + delivery;
 
   // ========================================
-  // PLACE ORDER - CONNECT TO MYSQL BACKEND
+  // PLACE ORDER
   // ========================================
 
   const placeOrder = async (e) => {
@@ -65,8 +76,6 @@ export default function Checkout() {
         country: "India",
         paymentMethod: payment,
 
-        // Each cart entry represents one book unit.
-        // Backend combines duplicate book IDs.
         items: cart.map((book) => ({
           id: book.id,
           quantity: 1,
@@ -89,20 +98,15 @@ export default function Checkout() {
         );
       }
 
-      // Save order confirmation before clearing cart
       setOrderData(result.order);
-
-      // Clear cart only after successful database save
       clearCart();
-
     } catch (err) {
       console.error("Checkout error:", err);
 
       setError(
         err.message ||
-        "Unable to connect to the server. Please try again."
+          "Unable to connect to the server. Please try again."
       );
-
     } finally {
       setLoading(false);
     }
@@ -156,7 +160,8 @@ export default function Checkout() {
           </div>
 
           <p className="demo-payment-note">
-              Your order has been confirmed. Payment will be processed according to your selected payment method.
+            Your order has been confirmed. Payment will be
+            processed according to your selected payment method.
           </p>
 
           <Link to="/shop" className="checkout-button">
@@ -304,7 +309,6 @@ export default function Checkout() {
 
   return (
     <main className="checkout-page">
-
       <div className="checkout-breadcrumb">
         <Link to="/">Home</Link> /
         <Link to="/shop">Shop</Link> /
@@ -315,20 +319,19 @@ export default function Checkout() {
       <section className="checkout-heading">
         <span className="checkout-label">ALMOST THERE</span>
         <h1>Secure Checkout</h1>
-        <p>Complete your details to finish your reading journey.</p>
+        <p>
+          Complete your details to finish your reading journey.
+        </p>
       </section>
 
       <form onSubmit={placeOrder}>
         <div className="checkout-layout">
-
           <div className="checkout-left">
-
             {/* DELIVERY INFORMATION */}
 
             <section className="checkout-card">
               <div className="checkout-section-heading">
                 <span>01</span>
-
                 <div>
                   <h2>Delivery Information</h2>
                   <p>Where should we deliver your books?</p>
@@ -336,7 +339,6 @@ export default function Checkout() {
               </div>
 
               <div className="checkout-fields">
-
                 <label>
                   Full Name *
                   <input
@@ -423,17 +425,14 @@ export default function Checkout() {
                     required
                   />
                 </label>
-
               </div>
             </section>
 
             {/* PAYMENT METHOD */}
 
             <section className="checkout-card">
-
               <div className="checkout-section-heading">
                 <span>02</span>
-
                 <div>
                   <h2>Payment Method</h2>
                   <p>Select your preferred payment method.</p>
@@ -441,8 +440,11 @@ export default function Checkout() {
               </div>
 
               <div className="payment-options">
-
-                <label className={payment === "upi" ? "payment-active" : ""}>
+                <label
+                  className={
+                    payment === "upi" ? "payment-active" : ""
+                  }
+                >
                   <input
                     type="radio"
                     name="payment"
@@ -453,13 +455,19 @@ export default function Checkout() {
 
                   <div>
                     <strong>UPI Payment</strong>
-                    <p>Google Pay, PhonePe, Paytm and other UPI apps</p>
+                    <p>
+                      Google Pay, PhonePe, Paytm and other UPI apps
+                    </p>
                   </div>
 
                   <span>UPI</span>
                 </label>
 
-                <label className={payment === "card" ? "payment-active" : ""}>
+                <label
+                  className={
+                    payment === "card" ? "payment-active" : ""
+                  }
+                >
                   <input
                     type="radio"
                     name="payment"
@@ -476,7 +484,11 @@ export default function Checkout() {
                   <span>CARD</span>
                 </label>
 
-                <label className={payment === "cod" ? "payment-active" : ""}>
+                <label
+                  className={
+                    payment === "cod" ? "payment-active" : ""
+                  }
+                >
                   <input
                     type="radio"
                     name="payment"
@@ -492,27 +504,22 @@ export default function Checkout() {
 
                   <span>COD</span>
                 </label>
-
               </div>
 
               <p className="payment-notice">
                 Payment options are currently for demonstration.
                 No real transaction is processed.
               </p>
-
             </section>
-
           </div>
 
           {/* ORDER SUMMARY */}
 
           <aside className="checkout-summary">
-
             <span className="checkout-label">YOUR ORDER</span>
             <h2>Order Summary</h2>
 
             <div className="checkout-items">
-
               {cart.map((book, index) => (
                 <div
                   className="checkout-book"
@@ -520,12 +527,13 @@ export default function Checkout() {
                 >
                   <img
                     src={book.image || "/assets/book-placeholder.jpg"}
-                   alt={book.title}
-                   onError={(e) => {
-                  e.currentTarget.onerror = null;
-                   e.currentTarget.src = "/assets/book-placeholder.jpg";
-                   }}
-                     />
+                    alt={book.title}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src =
+                        "/assets/book-placeholder.jpg";
+                    }}
+                  />
 
                   <div>
                     <h3>{book.title}</h3>
@@ -536,7 +544,6 @@ export default function Checkout() {
                   </div>
                 </div>
               ))}
-
             </div>
 
             <div className="checkout-total-row">
@@ -587,16 +594,13 @@ export default function Checkout() {
               <br />
               ✓ No actual payment will be collected.
             </div>
-
           </aside>
-
         </div>
       </form>
 
       {/* CHECKOUT CSS */}
 
       <style>{`
-
         .checkout-page {
           max-width: 1450px;
           margin: auto;
@@ -937,9 +941,7 @@ export default function Checkout() {
             font-size: 17px;
           }
         }
-
       `}</style>
-
     </main>
   );
 }
