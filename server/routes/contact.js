@@ -5,19 +5,18 @@ import nodemailer from "nodemailer";
 const router = express.Router();
 
 function createTransporter() {
-  if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
-    throw new Error("SMTP credentials are missing.");
+  const emailUser = process.env.EMAIL_USER?.trim();
+  const emailPass = process.env.EMAIL_PASS?.replace(/\s/g, "");
+
+  if (!emailUser || !emailPass) {
+    throw new Error("Email credentials are missing from Render environment.");
   }
 
-  const port = Number(process.env.SMTP_PORT || 587);
-
   return nodemailer.createTransport({
-    host: process.env.SMTP_HOST || "smtp.gmail.com",
-    port,
-    secure: port === 465,
+    service: "gmail",
     auth: {
-      user: process.env.SMTP_USER.trim(),
-      pass: process.env.SMTP_PASS.replace(/\s/g, ""),
+      user: emailUser,
+      pass: emailPass,
     },
   });
 }
@@ -65,14 +64,15 @@ router.post("/", async (req, res) => {
       });
     }
 
+    const emailUser = process.env.EMAIL_USER.trim();
     const transporter = createTransporter();
 
     const mailInfo = await transporter.sendMail({
       from: {
         name: "Reador Bookstore Contact Form",
-        address: process.env.SMTP_USER.trim(),
+        address: emailUser,
       },
-      to: process.env.SMTP_USER.trim(),
+      to: emailUser,
       replyTo: normalizedEmail,
       subject: `New Contact Message from ${name}`,
       text: `
@@ -106,7 +106,7 @@ ${message.trim()}
       response: mailInfo.response,
     });
 
-    const recipient = process.env.SMTP_USER.trim().toLowerCase();
+    const recipient = emailUser.toLowerCase();
 
     const emailAccepted =
       Array.isArray(mailInfo.accepted) &&

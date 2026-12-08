@@ -25,21 +25,20 @@ function generateToken(customer) {
   );
 }
 
-// Create Gmail SMTP transporter
+// Create Gmail transporter using the same credentials as order emails
 function createTransporter() {
-  if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
-    throw new Error("SMTP_USER or SMTP_PASS is missing from server/.env.");
+  const emailUser = process.env.EMAIL_USER?.trim();
+  const emailPass = process.env.EMAIL_PASS?.replace(/\s/g, "");
+
+  if (!emailUser || !emailPass) {
+    throw new Error("EMAIL_USER or EMAIL_PASS is missing from Render.");
   }
 
-  const port = Number(process.env.SMTP_PORT || 587);
-
   return nodemailer.createTransport({
-    host: process.env.SMTP_HOST || "smtp.gmail.com",
-    port,
-    secure: port === 465,
+    service: "gmail",
     auth: {
-      user: process.env.SMTP_USER.trim(),
-      pass: process.env.SMTP_PASS.replace(/\s/g, ""),
+      user: emailUser,
+      pass: emailPass,
     },
   });
 }
@@ -286,7 +285,7 @@ router.post("/forgot-password", async (req, res) => {
       const mailInfo = await transporter.sendMail({
         from: {
           name: "Reador Bookstore",
-          address: process.env.SMTP_USER.trim(),
+          address: process.env.EMAIL_USER.trim(),
         },
 
         to: customer.email,
