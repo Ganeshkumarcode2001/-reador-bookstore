@@ -32,10 +32,6 @@ if (databaseUrl) {
     queueLimit: 0,
     enableKeepAlive: true,
     keepAliveInitialDelay: 0,
-    ssl:
-      process.env.DB_SSL === "true"
-        ? { rejectUnauthorized: true }
-        : undefined,
   };
 } else {
   databaseConfig = {
@@ -51,11 +47,16 @@ if (databaseUrl) {
 
     enableKeepAlive: true,
     keepAliveInitialDelay: 0,
+  };
+}
 
-    ssl:
-      process.env.DB_SSL === "true"
-        ? { rejectUnauthorized: true }
-        : undefined,
+// ========================================
+// ENABLE MYSQL SSL
+// ========================================
+
+if (process.env.DB_SSL === "true") {
+  databaseConfig.ssl = {
+    rejectUnauthorized: false,
   };
 }
 
