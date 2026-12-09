@@ -1,9 +1,15 @@
 
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+
+
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function Account() {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("profile");
+
   const [customer, setCustomer] = useState({
     name: "",
     email: "",
@@ -13,20 +19,191 @@ function Account() {
     pincode: "",
   });
 
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState("");
 
+  // LOAD CUSTOMER PROFILE FROM MYSQL
+  useEffect(() => {
+    // If the browser refreshed while the user was on the Account page,
+    // clear only the login session and send the user to the Login page.
+    // The customer's saved profile remains safely stored in MySQL.
+    const navigationEntry =
+      window.performance?.getEntriesByType("navigation")?.[0];
+
+    if (navigationEntry?.type === "reload") {
+      localStorage.removeItem("reador_token");
+      localStorage.removeItem("reador_customer");
+
+      navigate("/login", { replace: true });
+      return;
+    }
+
+    let isMounted = true;
+
+    async function loadCustomerProfile() {
+      try {
+        const token = localStorage.getItem("reador_token");
+
+        if (!token) {
+          throw new Error("Please login to view your account.");
+        }
+
+        const response = await fetch(
+          `${API_BASE_URL}/api/auth/profile`,
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(
+            data.message || "Unable to load your profile."
+          );
+        }
+
+        const profile = data.customer;
+
+        const updatedCustomer = {
+          name: profile.full_name || "",
+          email: profile.email || "",
+          phone: profile.phone || "",
+          address: profile.address || "",
+          city: profile.city || "",
+          pincode: profile.pincode || "",
+        };
+
+        if (isMounted) {
+          setCustomer(updatedCustomer);
+
+          // Keep local storage synchronized with MySQL.
+          localStorage.setItem(
+            "reador_customer",
+            JSON.stringify({
+              id: profile.id,
+              full_name: profile.full_name,
+              email: profile.email,
+              phone: profile.phone,
+              address: profile.address,
+              city: profile.city,
+              pincode: profile.pincode,
+            })
+          );
+        }
+      } catch (err) {
+        console.error("Profile loading error:", err);
+
+        if (isMounted) {
+          setError(err.message || "Unable to load your profile.");
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadCustomerProfile();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [navigate]);
+
+  // HANDLE INPUT CHANGES
   function handleChange(e) {
-    setCustomer({
-      ...customer,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setCustomer((previousCustomer) => ({
+      ...previousCustomer,
+      [name]: value,
+    }));
+
     setSaved(false);
+    setError("");
   }
 
-  function handleSave(e) {
+  // SAVE CUSTOMER PROFILE TO MYSQL
+  async function handleSave(e) {
     e.preventDefault();
-    localStorage.setItem("reador_customer", JSON.stringify(customer));
-    setSaved(true);
+
+    setSaving(true);
+    setSaved(false);
+    setError("");
+
+    try {
+      const token = localStorage.getItem("reador_token");
+
+      if (!token) {
+        throw new Error("Please login again to save your profile.");
+      }
+
+      const response = await fetch(
+        `${API_BASE_URL}/api/auth/profile`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            full_name: customer.name,
+            phone: customer.phone,
+            address: customer.address,
+            city: customer.city,
+            pincode: customer.pincode,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || "Unable to save your profile."
+        );
+      }
+
+      const profile = data.customer;
+
+      const updatedCustomer = {
+        name: profile.full_name || "",
+        email: profile.email || "",
+        phone: profile.phone || "",
+        address: profile.address || "",
+        city: profile.city || "",
+        pincode: profile.pincode || "",
+      };
+
+      setCustomer(updatedCustomer);
+
+      // Synchronize local storage with the saved database record.
+      localStorage.setItem(
+        "reador_customer",
+        JSON.stringify({
+          id: profile.id,
+          full_name: profile.full_name,
+          email: profile.email,
+          phone: profile.phone,
+          address: profile.address,
+          city: profile.city,
+          pincode: profile.pincode,
+        })
+      );
+
+      setSaved(true);
+    } catch (err) {
+      console.error("Profile saving error:", err);
+      setError(err.message || "Unable to save your profile.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
@@ -39,167 +216,210 @@ function Account() {
           <p>Manage your profile, orders and personal information.</p>
         </div>
 
-        <div className="account-layout">
+        {loading ? (
+          <div className="account-loading">
+            Loading your account details...
+          </div>
+        ) : (
+          <div className="account-layout">
 
-          {/* SIDEBAR */}
-          <aside className="account-sidebar">
-            <div className="account-user">
-              <div className="account-avatar">
-                {customer.name ? customer.name.charAt(0).toUpperCase() : "R"}
+            {/* SIDEBAR */}
+            <aside className="account-sidebar">
+              <div className="account-user">
+                <div className="account-avatar">
+                  {customer.name
+                    ? customer.name.charAt(0).toUpperCase()
+                    : "R"}
+                </div>
+
+                <h3>{customer.name || "Your Account"}</h3>
+                <p>{customer.email || "Welcome to Reador"}</p>
               </div>
-              <h3>{customer.name || "Your Account"}</h3>
-              <p>{customer.email || "Welcome to Reador"}</p>
-            </div>
 
-            <button
-              className={activeTab === "profile" ? "active" : ""}
-              onClick={() => setActiveTab("profile")}
-            >
-              <span>👤</span> My Profile
-            </button>
+              <button
+                type="button"
+                className={activeTab === "profile" ? "active" : ""}
+                onClick={() => setActiveTab("profile")}
+              >
+                <span>👤</span> My Profile
+              </button>
 
-            <button
-              className={activeTab === "address" ? "active" : ""}
-              onClick={() => setActiveTab("address")}
-            >
-              <span>📍</span> My Address
-            </button>
+              <button
+                type="button"
+                className={activeTab === "address" ? "active" : ""}
+                onClick={() => setActiveTab("address")}
+              >
+                <span>📍</span> My Address
+              </button>
 
-            <Link to="/my-orders" className="account-sidebar-link">
-              <span>📦</span> My Orders
-            </Link>
+              <Link to="/my-orders" className="account-sidebar-link">
+                <span>📦</span> My Orders
+              </Link>
 
-            <Link to="/shop" className="account-sidebar-link">
-              <span>📚</span> Continue Shopping
-            </Link>
-          </aside>
+              <Link to="/shop" className="account-sidebar-link">
+                <span>📚</span> Continue Shopping
+              </Link>
+            </aside>
 
-          {/* CONTENT */}
-          <section className="account-content">
+            {/* CONTENT */}
+            <section className="account-content">
 
-            {activeTab === "profile" && (
-              <>
-                <div className="account-content-heading">
-                  <h2>Personal Information</h2>
-                  <p>Update your personal details below.</p>
-                </div>
-
-                <form onSubmit={handleSave} className="account-form">
-                  <div className="account-form-grid">
-
-                    <div className="account-field">
-                      <label>Full Name</label>
-                      <input
-                        type="text"
-                        name="name"
-                        value={customer.name}
-                        onChange={handleChange}
-                        placeholder="Enter your full name"
-                        required
-                      />
-                    </div>
-
-                    <div className="account-field">
-                      <label>Email Address</label>
-                      <input
-                        type="email"
-                        name="email"
-                        value={customer.email}
-                        onChange={handleChange}
-                        placeholder="Enter your email"
-                        required
-                      />
-                    </div>
-
-                    <div className="account-field">
-                      <label>Phone Number</label>
-                      <input
-                        type="tel"
-                        name="phone"
-                        value={customer.phone}
-                        onChange={handleChange}
-                        placeholder="Enter your phone number"
-                      />
-                    </div>
-
+              {/* PROFILE TAB */}
+              {activeTab === "profile" && (
+                <>
+                  <div className="account-content-heading">
+                    <h2>Personal Information</h2>
+                    <p>Update your personal details below.</p>
                   </div>
 
-                  <button type="submit" className="account-save-btn">
-                    Save Changes
-                  </button>
+                  <form onSubmit={handleSave} className="account-form">
+                    <div className="account-form-grid">
 
-                  {saved && (
-                    <p className="account-success">
-                      Your profile has been saved successfully!
-                    </p>
-                  )}
-                </form>
-              </>
-            )}
+                      <div className="account-field">
+                        <label>Full Name</label>
 
-            {activeTab === "address" && (
-              <>
-                <div className="account-content-heading">
-                  <h2>My Address</h2>
-                  <p>Manage your delivery address.</p>
-                </div>
+                        <input
+                          type="text"
+                          name="name"
+                          value={customer.name}
+                          onChange={handleChange}
+                          placeholder="Enter your full name"
+                          maxLength="150"
+                          required
+                        />
+                      </div>
 
-                <form onSubmit={handleSave} className="account-form">
-                  <div className="account-form-grid">
+                      <div className="account-field">
+                        <label>Email Address</label>
 
-                    <div className="account-field account-full">
-                      <label>Address</label>
-                      <textarea
-                        name="address"
-                        value={customer.address}
-                        onChange={handleChange}
-                        placeholder="House number, street and area"
-                        required
-                      />
+                        <input
+                          type="email"
+                          name="email"
+                          value={customer.email}
+                          readOnly
+                          placeholder="Your registered email"
+                        />
+                      </div>
+
+                      <div className="account-field">
+                        <label>Phone Number</label>
+
+                        <input
+                          type="tel"
+                          name="phone"
+                          value={customer.phone}
+                          onChange={handleChange}
+                          placeholder="Enter your phone number"
+                          maxLength="20"
+                        />
+                      </div>
+
                     </div>
 
-                    <div className="account-field">
-                      <label>City</label>
-                      <input
-                        type="text"
-                        name="city"
-                        value={customer.city}
-                        onChange={handleChange}
-                        placeholder="Enter your city"
-                        required
-                      />
-                    </div>
+                    <button
+                      type="submit"
+                      className="account-save-btn"
+                      disabled={saving}
+                    >
+                      {saving ? "Saving..." : "Save Changes"}
+                    </button>
 
-                    <div className="account-field">
-                      <label>PIN Code</label>
-                      <input
-                        type="text"
-                        name="pincode"
-                        value={customer.pincode}
-                        onChange={handleChange}
-                        placeholder="6-digit PIN code"
-                        maxLength="6"
-                        required
-                      />
-                    </div>
+                    {saved && (
+                      <p className="account-success">
+                        Your profile has been saved successfully!
+                      </p>
+                    )}
 
+                    {error && (
+                      <p className="account-error">
+                        {error}
+                      </p>
+                    )}
+                  </form>
+                </>
+              )}
+
+              {/* ADDRESS TAB */}
+              {activeTab === "address" && (
+                <>
+                  <div className="account-content-heading">
+                    <h2>My Address</h2>
+                    <p>Manage your delivery address.</p>
                   </div>
 
-                  <button type="submit" className="account-save-btn">
-                    Save Address
-                  </button>
+                  <form onSubmit={handleSave} className="account-form">
+                    <div className="account-form-grid">
 
-                  {saved && (
-                    <p className="account-success">
-                      Your address has been saved successfully!
-                    </p>
-                  )}
-                </form>
-              </>
-            )}
+                      <div className="account-field account-full">
+                        <label>Address</label>
 
-          </section>
-        </div>
+                        <textarea
+                          name="address"
+                          value={customer.address}
+                          onChange={handleChange}
+                          placeholder="House number, street and area"
+                          maxLength="500"
+                          required
+                        />
+                      </div>
+
+                      <div className="account-field">
+                        <label>City</label>
+
+                        <input
+                          type="text"
+                          name="city"
+                          value={customer.city}
+                          onChange={handleChange}
+                          placeholder="Enter your city"
+                          maxLength="100"
+                          required
+                        />
+                      </div>
+
+                      <div className="account-field">
+                        <label>PIN Code</label>
+
+                        <input
+                          type="text"
+                          name="pincode"
+                          value={customer.pincode}
+                          onChange={handleChange}
+                          placeholder="6-digit PIN code"
+                          maxLength="6"
+                          pattern="[0-9]{6}"
+                          required
+                        />
+                      </div>
+
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="account-save-btn"
+                      disabled={saving}
+                    >
+                      {saving ? "Saving..." : "Save Address"}
+                    </button>
+
+                    {saved && (
+                      <p className="account-success">
+                        Your address has been saved successfully!
+                      </p>
+                    )}
+
+                    {error && (
+                      <p className="account-error">
+                        {error}
+                      </p>
+                    )}
+                  </form>
+                </>
+              )}
+
+            </section>
+          </div>
+        )}
       </div>
 
       <style>{`
@@ -371,6 +591,12 @@ function Account() {
           border-color: #a77b4c;
         }
 
+        .account-field input:read-only {
+          background: #f8f6f1;
+          color: #81796f;
+          cursor: not-allowed;
+        }
+
         .account-field textarea {
           min-height: 100px;
           resize: vertical;
@@ -396,10 +622,30 @@ function Account() {
           background: #a77b4c;
         }
 
+        .account-save-btn:disabled {
+          opacity: 0.65;
+          cursor: not-allowed;
+        }
+
         .account-success {
           color: #267344;
           font-size: 13px;
           margin-top: 15px;
+        }
+
+        .account-error {
+          color: #c0392b;
+          font-size: 13px;
+          margin-top: 15px;
+        }
+
+        .account-loading {
+          background: #fff;
+          border: 1px solid #eee8df;
+          border-radius: 10px;
+          padding: 35px;
+          text-align: center;
+          color: #81796f;
         }
 
         @media (max-width: 700px) {

@@ -505,7 +505,15 @@ router.post("/reset-password", async (req, res) => {
 router.get("/profile", verifyToken, async (req, res) => {
   try {
     const [customers] = await pool.execute(
-      `SELECT id, full_name, email, phone, created_at
+      `SELECT
+        id,
+        full_name,
+        email,
+        phone,
+        address,
+        city,
+        pincode,
+        created_at
        FROM customers
        WHERE id = ?`,
       [req.customer.id]
@@ -523,11 +531,114 @@ router.get("/profile", verifyToken, async (req, res) => {
       customer: customers[0],
     });
   } catch (error) {
-    console.error("Profile error:", error);
+    console.error("Profile fetch error:", error);
 
     return res.status(500).json({
       success: false,
       message: "Unable to retrieve customer profile.",
+    });
+  }
+});
+
+// UPDATE CUSTOMER PROFILE
+// PUT /api/auth/profile
+router.put("/profile", verifyToken, async (req, res) => {
+  try {
+    const { full_name, phone, address, city, pincode } = req.body;
+
+    if (!full_name || !String(full_name).trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Full name is required.",
+      });
+    }
+
+    const normalizedName = String(full_name).trim();
+    const normalizedPhone = phone ? String(phone).trim() : null;
+    const normalizedAddress = address ? String(address).trim() : null;
+    const normalizedCity = city ? String(city).trim() : null;
+    const normalizedPincode = pincode ? String(pincode).trim() : null;
+
+    if (normalizedName.length > 150) {
+      return res.status(400).json({
+        success: false,
+        message: "Name must not exceed 150 characters.",
+      });
+    }
+
+    if (normalizedPhone && normalizedPhone.length > 20) {
+      return res.status(400).json({
+        success: false,
+        message: "Phone number must not exceed 20 characters.",
+      });
+    }
+
+    if (normalizedAddress && normalizedAddress.length > 500) {
+      return res.status(400).json({
+        success: false,
+        message: "Address must not exceed 500 characters.",
+      });
+    }
+
+    if (normalizedCity && normalizedCity.length > 100) {
+      return res.status(400).json({
+        success: false,
+        message: "City must not exceed 100 characters.",
+      });
+    }
+
+    if (normalizedPincode && normalizedPincode.length > 20) {
+      return res.status(400).json({
+        success: false,
+        message: "Pincode must not exceed 20 characters.",
+      });
+    }
+
+    await pool.execute(
+      `UPDATE customers
+       SET
+         full_name = ?,
+         phone = ?,
+         address = ?,
+         city = ?,
+         pincode = ?
+       WHERE id = ?`,
+      [
+        normalizedName,
+        normalizedPhone,
+        normalizedAddress,
+        normalizedCity,
+        normalizedPincode,
+        req.customer.id,
+      ]
+    );
+
+    const [customers] = await pool.execute(
+      `SELECT
+        id,
+        full_name,
+        email,
+        phone,
+        address,
+        city,
+        pincode,
+        created_at
+       FROM customers
+       WHERE id = ?`,
+      [req.customer.id]
+    );
+
+    return res.json({
+      success: true,
+      message: "Profile updated successfully!",
+      customer: customers[0],
+    });
+  } catch (error) {
+    console.error("Profile update error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to update customer profile.",
     });
   }
 });
