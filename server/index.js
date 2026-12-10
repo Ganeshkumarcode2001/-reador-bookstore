@@ -21,20 +21,49 @@ const app = express();
 
 const allowedOrigins = [
   "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "https://reador-bookstore.vercel.app",
   process.env.CLIENT_URL,
 ].filter(Boolean);
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
+// Allow official Reador Vercel preview deployments.
+const isAllowedVercelPreview = (origin) => {
+  return /^https:\/\/reador-bookstore-[a-z0-9-]+-reador\.vercel\.app$/i.test(
+    origin
+  );
+};
 
-      return callback(new Error("Not allowed by CORS"));
-    },
-  })
-);
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Allow requests without an Origin header (server-to-server tools).
+    if (!origin) {
+      return callback(null, true);
+    }
+
+    // Allow configured production and local development origins.
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    // Allow Reador Vercel preview deployments.
+    if (isAllowedVercelPreview(origin)) {
+      return callback(null, true);
+    }
+
+    console.warn("Blocked by CORS:", origin);
+
+    return callback(new Error("Not allowed by CORS"));
+  },
+
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+
+  allowedHeaders: ["Content-Type", "Authorization"],
+
+  optionsSuccessStatus: 204,
+};
+
+// Apply CORS to all API routes and handle preflight requests.
+app.use(cors(corsOptions));
 
 // ========================================
 // MIDDLEWARE
