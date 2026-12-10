@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -8,7 +7,7 @@ const API_BASE_URL = (
 
 function Account() {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState("profile");
+  const [activeTab, setActiveTab] = useState("dashboard");
 
   const [customer, setCustomer] = useState({
     name: "",
@@ -52,7 +51,6 @@ function Account() {
         if (response.status === 401 || response.status === 403) {
           localStorage.removeItem("reador_token");
           localStorage.removeItem("reador_customer");
-
           navigate("/login", { replace: true });
           return;
         }
@@ -77,7 +75,6 @@ function Account() {
         if (isMounted) {
           setCustomer(updatedCustomer);
 
-          // Synchronize local storage with MySQL.
           localStorage.setItem(
             "reador_customer",
             JSON.stringify({
@@ -163,7 +160,6 @@ function Account() {
       if (response.status === 401 || response.status === 403) {
         localStorage.removeItem("reador_token");
         localStorage.removeItem("reador_customer");
-
         navigate("/login", { replace: true });
         return;
       }
@@ -187,7 +183,6 @@ function Account() {
 
       setCustomer(updatedCustomer);
 
-      // Synchronize local storage with the updated database record.
       localStorage.setItem(
         "reador_customer",
         JSON.stringify({
@@ -212,8 +207,6 @@ function Account() {
 
   // LOGOUT
   function handleLogout() {
-    // Clear login session only.
-    // Customer profile remains saved in Railway MySQL.
     localStorage.removeItem("reador_token");
     localStorage.removeItem("reador_customer");
 
@@ -263,6 +256,14 @@ function Account() {
 
               <button
                 type="button"
+                className={activeTab === "dashboard" ? "active" : ""}
+                onClick={() => setActiveTab("dashboard")}
+              >
+                <span>▦</span> Dashboard
+              </button>
+
+              <button
+                type="button"
                 className={activeTab === "profile" ? "active" : ""}
                 onClick={() => setActiveTab("profile")}
               >
@@ -281,6 +282,10 @@ function Account() {
                 <span>📦</span> My Orders
               </Link>
 
+              <Link to="/wishlist" className="account-sidebar-link">
+                <span>♡</span> My Wishlist
+              </Link>
+
               <Link to="/shop" className="account-sidebar-link">
                 <span>📚</span> Continue Shopping
               </Link>
@@ -297,6 +302,113 @@ function Account() {
 
             {/* CONTENT */}
             <section className="account-content">
+
+              {/* DASHBOARD TAB */}
+              {activeTab === "dashboard" && (
+                <>
+                  <div className="account-content-heading">
+                    <h2>Account Overview</h2>
+                    <p>
+                      Welcome back. Here's a quick look at your Reador account.
+                    </p>
+                  </div>
+
+                  <div className="account-overview-grid">
+
+                    <Link
+                      to="/my-orders"
+                      className="account-overview-card"
+                    >
+                      <span className="account-overview-icon">📦</span>
+                      <span className="account-overview-title">
+                        My Orders
+                      </span>
+                      <span className="account-overview-description">
+                        View your order history and updates.
+                      </span>
+                    </Link>
+
+                    <button
+                      type="button"
+                      className="account-overview-card"
+                      onClick={() => setActiveTab("address")}
+                    >
+                      <span className="account-overview-icon">📍</span>
+                      <span className="account-overview-title">
+                        My Address
+                      </span>
+                      <span className="account-overview-description">
+                        Manage your delivery details.
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className="account-overview-card"
+                      onClick={() => setActiveTab("profile")}
+                    >
+                      <span className="account-overview-icon">👤</span>
+                      <span className="account-overview-title">
+                        My Profile
+                      </span>
+                      <span className="account-overview-description">
+                        Update your personal information.
+                      </span>
+                    </button>
+
+                    <Link
+                      to="/wishlist"
+                      className="account-overview-card"
+                    >
+                      <span className="account-overview-icon">♡</span>
+                      <span className="account-overview-title">
+                        My Wishlist
+                      </span>
+                      <span className="account-overview-description">
+                        Find the books you have saved.
+                      </span>
+                    </Link>
+
+                  </div>
+
+                  <div className="account-summary">
+                    <div className="account-content-heading account-summary-heading">
+                      <h2>Personal Details</h2>
+                      <p>Your registered account information.</p>
+                    </div>
+
+                    <div className="account-summary-details">
+                      <div>
+                        <span>Full Name</span>
+                        <strong>{customer.name || "Not provided"}</strong>
+                      </div>
+
+                      <div>
+                        <span>Email Address</span>
+                        <strong>{customer.email || "Not provided"}</strong>
+                      </div>
+
+                      <div>
+                        <span>Phone Number</span>
+                        <strong>{customer.phone || "Not provided"}</strong>
+                      </div>
+
+                      <div>
+                        <span>City</span>
+                        <strong>{customer.city || "Not provided"}</strong>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="account-save-btn"
+                      onClick={() => setActiveTab("profile")}
+                    >
+                      Edit Profile
+                    </button>
+                  </div>
+                </>
+              )}
 
               {/* PROFILE TAB */}
               {activeTab === "profile" && (
@@ -365,9 +477,7 @@ function Account() {
                     )}
 
                     {error && (
-                      <p className="account-error">
-                        {error}
-                      </p>
+                      <p className="account-error">{error}</p>
                     )}
                   </form>
                 </>
@@ -443,9 +553,7 @@ function Account() {
                     )}
 
                     {error && (
-                      <p className="account-error">
-                        {error}
-                      </p>
+                      <p className="account-error">{error}</p>
                     )}
                   </form>
                 </>
@@ -584,6 +692,87 @@ function Account() {
           padding: 35px;
         }
 
+        .account-overview-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 16px;
+          margin-bottom: 32px;
+        }
+
+        .account-overview-card {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 9px;
+          min-height: 145px;
+          padding: 22px;
+          border: 1px solid #eee8df;
+          border-radius: 8px;
+          background: #fff;
+          color: #29251f;
+          text-align: left;
+          text-decoration: none;
+          font: inherit;
+          cursor: pointer;
+          transition: border-color .2s ease, transform .2s ease, background .2s ease;
+        }
+
+        .account-overview-card:hover {
+          border-color: #c5a27d;
+          background: #fdfbf8;
+          transform: translateY(-2px);
+        }
+
+        .account-overview-icon {
+          color: #a77b4c;
+          font-size: 23px;
+        }
+
+        .account-overview-title {
+          font-size: 15px;
+          font-weight: 700;
+        }
+
+        .account-overview-description {
+          color: #81796f;
+          font-size: 12px;
+          line-height: 1.5;
+        }
+
+        .account-summary {
+          padding-top: 8px;
+          border-top: 1px solid #eee8df;
+        }
+
+        .account-summary-heading {
+          margin-top: 22px;
+        }
+
+        .account-summary-details {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 20px;
+        }
+
+        .account-summary-details div {
+          display: flex;
+          flex-direction: column;
+          gap: 7px;
+          min-width: 0;
+        }
+
+        .account-summary-details span {
+          color: #91877d;
+          font-size: 12px;
+        }
+
+        .account-summary-details strong {
+          color: #40382f;
+          font-size: 13px;
+          font-weight: 600;
+          overflow-wrap: anywhere;
+        }
+
         .account-content-heading {
           padding-bottom: 22px;
           border-bottom: 1px solid #eee8df;
@@ -705,7 +894,9 @@ function Account() {
             padding: 24px 18px;
           }
 
-          .account-form-grid {
+          .account-form-grid,
+          .account-overview-grid,
+          .account-summary-details {
             grid-template-columns: 1fr;
           }
 
