@@ -24,6 +24,49 @@ function escapeHtml(value = "") {
   });
 }
 
+// Format amounts in Indian Rupees.
+function formatCurrency(amount) {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    minimumFractionDigits: 2,
+  }).format(Number(amount) || 0);
+}
+
+// Describe payment methods accurately.
+// UPI and Card are currently demo options.
+function getPaymentDetails(paymentMethod) {
+  const method = String(paymentMethod || "Demo")
+    .trim()
+    .toLowerCase();
+
+  if (["cod", "cash on delivery"].includes(method)) {
+    return {
+      method: "Cash on Delivery (COD)",
+      status: "Pay when your order is delivered.",
+    };
+  }
+
+  if (method === "upi") {
+    return {
+      method: "UPI (Demo)",
+      status: "Pending — UPI payment has not been processed.",
+    };
+  }
+
+  if (["card", "credit card", "debit card"].includes(method)) {
+    return {
+      method: "Card (Demo)",
+      status: "Pending — card payment has not been processed.",
+    };
+  }
+
+  return {
+    method: String(paymentMethod || "Not specified"),
+    status: "Pending",
+  };
+}
+
 // ========================================
 // SEND EMAIL USING RESEND API
 // ========================================
@@ -88,10 +131,10 @@ export async function sendEmail({ to, subject, text, html }) {
 }
 
 // ========================================
-// SEND ORDER EMAILS
+// BUILD ORDER CONFIRMATION EMAIL
 // ========================================
 
-export async function sendOrderEmails(order) {
+function buildOrderEmail(order) {
   const {
     fullName,
     email,
@@ -103,123 +146,309 @@ export async function sendOrderEmails(order) {
     paymentMethod,
   } = order;
 
-  if (!email || !orderNumber || !Array.isArray(items)) {
-    throw new Error("Invalid order email information.");
-  }
-
   const safeName = escapeHtml(fullName);
-  const safeEmail = escapeHtml(email);
   const safeOrderNumber = escapeHtml(orderNumber);
-  const safePaymentMethod = escapeHtml(paymentMethod);
+  const safeEmail = escapeHtml(email);
 
-  const itemRows = items
-    .map((item) => {
-      const title = escapeHtml(item.title);
-      const quantity = Number(item.quantity) || 0;
-      const lineTotal = Number(item.lineTotal) || 0;
+  const payment = getPaymentDetails(paymentMethod);
 
-      return `
-        <tr>
-          <td>${title}</td>
-          <td>${quantity}</td>
-          <td>₹${lineTotal.toFixed(2)}</td>
-        </tr>
-      `;
-    })
-    .join("");
+  const safePaymentMethod = escapeHtml(payment.method);
+  const safePaymentStatus = escapeHtml(payment.status);
 
   const safeSubtotal = Number(subtotal) || 0;
   const safeShipping = Number(shippingCharge) || 0;
   const safeTotal = Number(totalAmount) || 0;
 
-  const emailHtml = `
-    <div style="font-family:Arial,sans-serif;color:#29251f;line-height:1.6;">
-      <h2 style="color:#9b7048;">Thank you for shopping with Reador!</h2>
+  const itemRows = items
+    .map((item) => {
+      const title = escapeHtml(item.title);
+      const quantity = Number(item.quantity) || 0;
+      const price = Number(item.price) || 0;
+      const lineTotal = Number(item.lineTotal) || 0;
 
-      <p>Hello ${safeName},</p>
-
-      <p>Your order has been placed successfully.</p>
-
-      <h3>Order Number: ${safeOrderNumber}</h3>
-
-      <table
-        border="1"
-        cellpadding="10"
-        cellspacing="0"
-        style="border-collapse:collapse;width:100%;"
-      >
+      return `
         <tr>
-          <th>Book</th>
-          <th>Quantity</th>
-          <th>Amount</th>
+          <td style="padding:12px;border-bottom:1px solid #eee;">
+            ${title}
+          </td>
+          <td style="padding:12px;text-align:center;border-bottom:1px solid #eee;">
+            ${quantity}
+          </td>
+          <td style="padding:12px;text-align:right;border-bottom:1px solid #eee;">
+            ${formatCurrency(price)}
+          </td>
+          <td style="padding:12px;text-align:right;border-bottom:1px solid #eee;">
+            ${formatCurrency(lineTotal)}
+          </td>
         </tr>
+      `;
+    })
+    .join("");
 
-        ${itemRows}
-      </table>
+  const emailHtml = `
+    <div style="
+      margin:0;
+      padding:30px 12px;
+      background:#f6f3ee;
+      font-family:Arial,Helvetica,sans-serif;
+      color:#29251f;
+    ">
+      <div style="
+        max-width:650px;
+        margin:auto;
+        background:#ffffff;
+        border-radius:10px;
+        overflow:hidden;
+      ">
 
-      <p>Subtotal: ₹${safeSubtotal.toFixed(2)}</p>
-      <p>Shipping: ₹${safeShipping.toFixed(2)}</p>
+        <div style="
+          background:#29251f;
+          padding:25px;
+          text-align:center;
+        ">
+          <h1 style="
+            color:#ffffff;
+            margin:0;
+            font-size:32px;
+            letter-spacing:1px;
+          ">reador.</h1>
 
-      <h3>Total: ₹${safeTotal.toFixed(2)}</h3>
+          <p style="
+            color:#e8d8c5;
+            margin:8px 0 0;
+            font-size:13px;
+          ">Your destination for great books</p>
+        </div>
 
-      <p>Payment Method: ${safePaymentMethod}</p>
-      <p>Payment Status: Pending</p>
-      <p>Order Status: Pending</p>
+        <div style="padding:30px;">
 
-      <p>Thank you for choosing Reador!</p>
+          <h2 style="
+            color:#9b7048;
+            margin-top:0;
+          ">Your order has been placed!</h2>
+
+          <p>Hello ${safeName},</p>
+
+          <p>
+            Thank you for shopping with Reador.
+            Your order has been successfully placed.
+            We appreciate your purchase!
+          </p>
+
+          <div style="
+            background:#f8f5ef;
+            border:1px solid #eadfce;
+            padding:18px;
+            border-radius:6px;
+            margin:22px 0;
+          ">
+            <p style="margin:0 0 5px;color:#777;font-size:13px;">
+              YOUR ORDER NUMBER
+            </p>
+
+            <h2 style="
+              margin:0;
+              color:#9b7048;
+              font-size:21px;
+            ">${safeOrderNumber}</h2>
+          </div>
+
+          <h3 style="margin-top:28px;">Order Summary</h3>
+
+          <table style="
+            width:100%;
+            border-collapse:collapse;
+            font-size:13px;
+          ">
+            <thead>
+              <tr style="background:#f6f3ee;">
+                <th style="padding:12px;text-align:left;">Book</th>
+                <th style="padding:12px;text-align:center;">Qty</th>
+                <th style="padding:12px;text-align:right;">Price</th>
+                <th style="padding:12px;text-align:right;">Total</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              ${itemRows}
+            </tbody>
+          </table>
+
+          <div style="
+            margin-top:20px;
+            text-align:right;
+            line-height:1.9;
+          ">
+            <p style="margin:0;">
+              Subtotal: ${formatCurrency(safeSubtotal)}
+            </p>
+
+            <p style="margin:0;">
+              Shipping: ${formatCurrency(safeShipping)}
+            </p>
+
+            <h2 style="
+              color:#9b7048;
+              margin:8px 0;
+            ">
+              Grand Total: ${formatCurrency(safeTotal)}
+            </h2>
+          </div>
+
+          <div style="
+            margin-top:25px;
+            padding:18px;
+            background:#f8f5ef;
+            border-radius:6px;
+          ">
+            <h3 style="margin:0 0 12px;">Payment Information</h3>
+
+            <p style="margin:6px 0;">
+              <strong>Payment Method:</strong>
+              ${safePaymentMethod}
+            </p>
+
+            <p style="margin:6px 0;">
+              <strong>Payment Status:</strong>
+              ${safePaymentStatus}
+            </p>
+
+            <p style="margin:6px 0;">
+              <strong>Order Status:</strong>
+              Pending
+            </p>
+          </div>
+
+          <p style="margin-top:28px;">
+            We will keep you updated about your order.
+          </p>
+
+          <p>
+            Thank you for choosing
+            <strong style="color:#9b7048;">Reador Bookstore!</strong>
+          </p>
+
+        </div>
+
+        <div style="
+          background:#29251f;
+          padding:18px;
+          text-align:center;
+          color:#ffffff;
+          font-size:12px;
+        ">
+          <p style="margin:0;">© Reador Bookstore</p>
+          <p style="margin:6px 0 0;color:#d6c6b3;">
+            Happy Reading!
+          </p>
+        </div>
+
+      </div>
     </div>
   `;
 
   const emailText = `
-Thank you for shopping with Reador!
+READOR BOOKSTORE
+Your order has been placed successfully!
 
 Hello ${fullName},
 
-Your order has been placed successfully.
+Thank you for shopping with Reador.
 
-Order Number: ${orderNumber}
+ORDER NUMBER: ${orderNumber}
 
-Subtotal: ₹${safeSubtotal.toFixed(2)}
-Shipping: ₹${safeShipping.toFixed(2)}
-Total: ₹${safeTotal.toFixed(2)}
+ORDER SUMMARY
+${items
+  .map(
+    (item) =>
+      `${item.title} | Quantity: ${item.quantity} | ${formatCurrency(item.lineTotal)}`
+  )
+  .join("\n")}
 
-Payment Method: ${paymentMethod}
-Payment Status: Pending
+Subtotal: ${formatCurrency(safeSubtotal)}
+Shipping: ${formatCurrency(safeShipping)}
+Grand Total: ${formatCurrency(safeTotal)}
+
+PAYMENT INFORMATION
+Payment Method: ${payment.method}
+Payment Status: ${payment.status}
 Order Status: Pending
 
-Thank you for choosing Reador!
+Thank you for choosing Reador Bookstore!
   `;
 
-  // Send order confirmation to the customer.
+  return {
+    safeName,
+    safeEmail,
+    emailHtml,
+    emailText,
+    orderNumber,
+  };
+}
+
+// ========================================
+// SEND ORDER EMAILS
+// ========================================
+
+export async function sendOrderEmails(order) {
+  const {
+    fullName,
+    email,
+    orderNumber,
+    items,
+  } = order;
+
+  if (!email || !orderNumber || !Array.isArray(items) || items.length === 0) {
+    throw new Error("Invalid order email information.");
+  }
+
+  const {
+    safeName,
+    safeEmail,
+    emailHtml,
+    emailText,
+  } = buildOrderEmail(order);
+
+  // Send confirmation to the customer first.
   const customerEmailResult = await sendEmail({
     to: email,
-    subject: `Reador Order Confirmation - ${orderNumber}`,
+    subject: `Your Reador Order is Confirmed - ${orderNumber}`,
     text: emailText,
     html: emailHtml,
   });
 
-  // Send notification to store admin if configured.
+  // Send a separate notification to the admin, if configured.
   let adminEmailResult = null;
 
   if (process.env.ADMIN_EMAIL?.trim()) {
-    adminEmailResult = await sendEmail({
-      to: process.env.ADMIN_EMAIL.trim(),
-      subject: `New Reador Order - ${orderNumber}`,
-      text: `
-New Order Received!
+    try {
+      adminEmailResult = await sendEmail({
+        to: process.env.ADMIN_EMAIL.trim(),
+        subject: `New Reador Order - ${orderNumber}`,
+        text: `
+NEW READOR ORDER
 
 Customer: ${fullName}
 Customer Email: ${email}
 
 ${emailText}
-      `,
-      html: `
-        <h2>New Order Received!</h2>
-        <p>Customer: ${safeName}</p>
-        <p>Customer Email: ${safeEmail}</p>
-        ${emailHtml}
-      `,
-    });
+        `,
+        html: `
+          <div style="font-family:Arial,sans-serif;">
+            <h2>New Reador Order Received!</h2>
+            <p><strong>Customer:</strong> ${safeName}</p>
+            <p><strong>Customer Email:</strong> ${safeEmail}</p>
+            ${emailHtml}
+          </div>
+        `,
+      });
+    } catch (adminError) {
+      // An admin email failure should not undo customer confirmation.
+      console.error("Reador admin order email failed:", {
+        orderNumber,
+        message: adminError.message,
+      });
+    }
   }
 
   return {
