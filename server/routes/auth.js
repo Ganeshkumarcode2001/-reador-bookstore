@@ -1,13 +1,12 @@
-
 import express from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import crypto from "crypto";
-import nodemailer from "nodemailer";
 import { OAuth2Client } from "google-auth-library";
 
 import { pool } from "../config/db.js";
 import { verifyToken } from "../middleware/authMiddleware.js";
+import { sendEmail } from "../config/mailer.js";
 
 const router = express.Router();
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
@@ -23,24 +22,6 @@ function generateToken(customer) {
     process.env.JWT_SECRET,
     { expiresIn: "1d" }
   );
-}
-
-// Create Gmail transporter using the same credentials as order emails
-function createTransporter() {
-  const emailUser = process.env.EMAIL_USER?.trim();
-  const emailPass = process.env.EMAIL_PASS?.replace(/\s/g, "");
-
-  if (!emailUser || !emailPass) {
-    throw new Error("EMAIL_USER or EMAIL_PASS is missing from Render.");
-  }
-
-  return nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: emailUser,
-      pass: emailPass,
-    },
-  });
 }
 
 // CUSTOMER REGISTRATION
@@ -280,14 +261,20 @@ router.post("/forgot-password", async (req, res) => {
       `${clientUrl}/reset-password?token=${encodeURIComponent(resetToken)}`;
 
     try {
-      const transporter = createTransporter();
+      // Escape customer name before inserting it into HTML
+      const safeCustomerName = String(customer.full_name || "there").replace(
+        /[&<>"']/g,
+        (character) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[character]
+      );
 
-      const mailInfo = await transporter.sendMail({
-        from: {
-          name: "Reador Bookstore",
-          address: process.env.EMAIL_USER.trim(),
-        },
-
+      // Send password reset email using Resend API
+      const mailInfo = await sendEmail({
         to: customer.email,
 
         subject: "Reset your Reador password",
@@ -313,7 +300,7 @@ Reador Bookstore`,
 
               <h2 style="color:#29251f;">Reset your password</h2>
 
-              <p>Hello ${customer.full_name},</p>
+              <p>Hello ${safeCustomerName},</p>
 
               <p>
                 We received a request to reset your Reador account password.
@@ -344,27 +331,12 @@ Reador Bookstore`,
         `,
       });
 
-      // Log delivery information without exposing the reset token
-      console.log("Reador password-reset email result:", {
-        messageId: mailInfo.messageId,
-        accepted: mailInfo.accepted,
-        rejected: mailInfo.rejected,
-        response: mailInfo.response,
+      // Log email acceptance without exposing the reset token
+      console.log("Reador password-reset email accepted by Resend:", {
+        emailId: mailInfo.id || mailInfo.messageId || null,
         recipient: customer.email,
       });
 
-      const emailAccepted =
-        Array.isArray(mailInfo.accepted) &&
-        mailInfo.accepted.some(
-          (address) =>
-            String(address).toLowerCase() === customer.email.toLowerCase()
-        );
-
-      if (!emailAccepted) {
-        throw new Error(
-          "SMTP did not accept the customer's email address."
-        );
-      }
     } catch (mailError) {
       // Delete token if sending fails
       await pool.execute(
@@ -374,9 +346,6 @@ Reador Bookstore`,
 
       console.error("Reador password-reset email error:", {
         message: mailError.message,
-        code: mailError.code,
-        command: mailError.command,
-        response: mailError.response,
         recipient: customer.email,
       });
 
@@ -391,6 +360,7 @@ Reador Bookstore`,
       success: true,
       message: genericMessage,
     });
+
   } catch (error) {
     console.error("Forgot password error:", error);
 
@@ -482,6 +452,7 @@ router.post("/reset-password", async (req, res) => {
       success: true,
       message: "Password updated successfully!",
     });
+
   } catch (error) {
     if (connection) {
       await connection.rollback();
@@ -493,6 +464,7 @@ router.post("/reset-password", async (req, res) => {
       success: false,
       message: "Unable to reset password. Please try again.",
     });
+
   } finally {
     if (connection) {
       connection.release();
@@ -530,6 +502,7 @@ router.get("/profile", verifyToken, async (req, res) => {
       success: true,
       customer: customers[0],
     });
+
   } catch (error) {
     console.error("Profile fetch error:", error);
 
@@ -633,6 +606,7 @@ router.put("/profile", verifyToken, async (req, res) => {
       message: "Profile updated successfully!",
       customer: customers[0],
     });
+
   } catch (error) {
     console.error("Profile update error:", error);
 
@@ -719,6 +693,7 @@ router.post("/google", async (req, res) => {
             phone: null,
           },
         ];
+
       } catch (insertError) {
         // Handle simultaneous registration attempts for the same email
         if (insertError.code !== "ER_DUP_ENTRY") {
@@ -753,6 +728,7 @@ router.post("/google", async (req, res) => {
         phone: customer.phone,
       },
     });
+
   } catch (error) {
     console.error("Google authentication error:", error.message);
 
