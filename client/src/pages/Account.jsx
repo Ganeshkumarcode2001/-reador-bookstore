@@ -2,9 +2,9 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
 
 function Account() {
   const navigate = useNavigate();
@@ -26,20 +26,6 @@ function Account() {
 
   // LOAD CUSTOMER PROFILE FROM MYSQL
   useEffect(() => {
-    // If the browser refreshed while the user was on the Account page,
-    // clear only the login session and send the user to the Login page.
-    // The customer's saved profile remains safely stored in MySQL.
-    const navigationEntry =
-      window.performance?.getEntriesByType("navigation")?.[0];
-
-    if (navigationEntry?.type === "reload") {
-      localStorage.removeItem("reador_token");
-      localStorage.removeItem("reador_customer");
-
-      navigate("/login", { replace: true });
-      return;
-    }
-
     let isMounted = true;
 
     async function loadCustomerProfile() {
@@ -47,7 +33,8 @@ function Account() {
         const token = localStorage.getItem("reador_token");
 
         if (!token) {
-          throw new Error("Please login to view your account.");
+          navigate("/login", { replace: true });
+          return;
         }
 
         const response = await fetch(
@@ -62,7 +49,15 @@ function Account() {
 
         const data = await response.json();
 
-        if (!response.ok || !data.success) {
+        if (response.status === 401 || response.status === 403) {
+          localStorage.removeItem("reador_token");
+          localStorage.removeItem("reador_customer");
+
+          navigate("/login", { replace: true });
+          return;
+        }
+
+        if (!response.ok || !data.success || !data.customer) {
           throw new Error(
             data.message || "Unable to load your profile."
           );
@@ -82,7 +77,7 @@ function Account() {
         if (isMounted) {
           setCustomer(updatedCustomer);
 
-          // Keep local storage synchronized with MySQL.
+          // Synchronize local storage with MySQL.
           localStorage.setItem(
             "reador_customer",
             JSON.stringify({
@@ -141,7 +136,8 @@ function Account() {
       const token = localStorage.getItem("reador_token");
 
       if (!token) {
-        throw new Error("Please login again to save your profile.");
+        navigate("/login", { replace: true });
+        return;
       }
 
       const response = await fetch(
@@ -164,7 +160,15 @@ function Account() {
 
       const data = await response.json();
 
-      if (!response.ok || !data.success) {
+      if (response.status === 401 || response.status === 403) {
+        localStorage.removeItem("reador_token");
+        localStorage.removeItem("reador_customer");
+
+        navigate("/login", { replace: true });
+        return;
+      }
+
+      if (!response.ok || !data.success || !data.customer) {
         throw new Error(
           data.message || "Unable to save your profile."
         );
@@ -183,7 +187,7 @@ function Account() {
 
       setCustomer(updatedCustomer);
 
-      // Synchronize local storage with the saved database record.
+      // Synchronize local storage with the updated database record.
       localStorage.setItem(
         "reador_customer",
         JSON.stringify({
@@ -206,14 +210,33 @@ function Account() {
     }
   }
 
+  // LOGOUT
+  function handleLogout() {
+    // Clear login session only.
+    // Customer profile remains saved in Railway MySQL.
+    localStorage.removeItem("reador_token");
+    localStorage.removeItem("reador_customer");
+
+    navigate("/login", { replace: true });
+  }
+
   return (
     <main className="account-page">
       <div className="account-container">
 
+        {/* ACCOUNT HEADING */}
         <div className="account-heading">
           <span>MY ACCOUNT</span>
-          <h1>Welcome to Reador.</h1>
-          <p>Manage your profile, orders and personal information.</p>
+
+          <h1>
+            {customer.name
+              ? `Welcome, ${customer.name}.`
+              : "Welcome to Reador."}
+          </h1>
+
+          <p>
+            Manage your profile, orders and personal information.
+          </p>
         </div>
 
         {loading ? (
@@ -225,6 +248,7 @@ function Account() {
 
             {/* SIDEBAR */}
             <aside className="account-sidebar">
+
               <div className="account-user">
                 <div className="account-avatar">
                   {customer.name
@@ -233,6 +257,7 @@ function Account() {
                 </div>
 
                 <h3>{customer.name || "Your Account"}</h3>
+
                 <p>{customer.email || "Welcome to Reador"}</p>
               </div>
 
@@ -259,6 +284,15 @@ function Account() {
               <Link to="/shop" className="account-sidebar-link">
                 <span>📚</span> Continue Shopping
               </Link>
+
+              <button
+                type="button"
+                className="account-logout-btn"
+                onClick={handleLogout}
+              >
+                <span>↪</span> Logout
+              </button>
+
             </aside>
 
             {/* CONTENT */}
@@ -522,6 +556,7 @@ function Account() {
           border-radius: 5px;
           cursor: pointer;
           font-family: inherit;
+          box-sizing: border-box;
         }
 
         .account-sidebar button.active,
@@ -529,6 +564,19 @@ function Account() {
         .account-sidebar-link:hover {
           background: #f4eee6;
           color: #936b42;
+        }
+
+        .account-sidebar .account-logout-btn {
+          color: #b33a32;
+          border-top: 1px solid #eee8df;
+          border-radius: 0;
+          margin-top: 12px;
+          padding-top: 20px;
+        }
+
+        .account-sidebar .account-logout-btn:hover {
+          background: #fff2f0;
+          color: #9f2721;
         }
 
         .account-content {

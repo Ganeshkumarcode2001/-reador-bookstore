@@ -22,16 +22,62 @@ function Register() {
   const [error, setError] = useState("");
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+
+    setForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+
     setError("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (loading) return;
+
     setError("");
 
-    if (form.password !== form.confirmPassword) {
-      setError("Passwords do not match.");
+    const fullName = form.full_name.trim();
+    const normalizedEmail = form.email.trim().toLowerCase();
+    const phone = form.phone.trim();
+
+    if (!fullName || !normalizedEmail || !form.password) {
+      setError("Please complete all required fields.");
+      return;
+    }
+
+    if (fullName.length > 150) {
+      setError("Your name cannot exceed 150 characters.");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+
+    if (normalizedEmail.length > 255) {
+      setError("Email address is too long.");
+      return;
+    }
+
+    if (phone.length > 20) {
+      setError("Phone number cannot exceed 20 characters.");
+      return;
+    }
+
+    if (phone && !/^[+()\d\s-]+$/.test(phone)) {
+      setError("Please enter a valid phone number.");
+      return;
+    }
+
+    if (
+      phone &&
+      phone.replace(/\D/g, "").length < 7
+    ) {
+      setError("Please enter a valid phone number.");
       return;
     }
 
@@ -45,9 +91,14 @@ function Register() {
       return;
     }
 
-    setLoading(true);
+    if (form.password !== form.confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
 
     try {
+      setLoading(true);
+
       const response = await fetch(
         `${API_BASE_URL}/api/auth/register`,
         {
@@ -56,36 +107,54 @@ function Register() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            full_name: form.full_name.trim(),
-            email: form.email.trim().toLowerCase(),
-            phone: form.phone.trim(),
+            full_name: fullName,
+            email: normalizedEmail,
+            phone: phone || null,
             password: form.password,
           }),
         }
       );
 
-      const data = await response.json();
+      let data;
 
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Registration failed.");
-      }
-
-      if (data.token) {
-        localStorage.setItem("reador_token", data.token);
-      }
-
-      if (data.customer) {
-        localStorage.setItem(
-          "reador_customer",
-          JSON.stringify(data.customer)
+      try {
+        data = await response.json();
+      } catch {
+        throw new Error(
+          "The server returned an invalid response. Please try again."
         );
       }
 
-      navigate(data.token ? "/account" : "/login");
+      if (
+        !response.ok ||
+        !data.success ||
+        !data.token ||
+        !data.customer
+      ) {
+        throw new Error(
+          data.message || "Unable to create your account."
+        );
+      }
+
+      // Save the real authenticated session.
+      localStorage.setItem("reador_token", data.token);
+
+      // Save the registered customer information.
+      localStorage.setItem(
+        "reador_customer",
+        JSON.stringify(data.customer)
+      );
+
+      // Open the real customer account.
+      navigate("/account", { replace: true });
 
     } catch (err) {
-      setError(err.message || "Unable to create your account.");
+      console.error("Reador registration error:", err);
 
+      setError(
+        err.message ||
+        "Unable to create your account. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -93,110 +162,118 @@ function Register() {
 
   return (
     <main className="register-page">
-
       <div className="register-card">
 
-        {/* BRAND LOGO */}
         <Link to="/" className="register-logo">
           READOR<span>.</span>
         </Link>
 
-        {/* PAGE HEADING */}
         <div className="register-heading">
           <span>JOIN THE READOR COMMUNITY</span>
-
           <h1>Create your account</h1>
-
           <p>
             Discover your next favourite book with us.
           </p>
         </div>
 
-        {/* REGISTER FORM */}
         <form onSubmit={handleSubmit}>
 
-          {/* FULL NAME */}
-          <label htmlFor="register-name">
-            Full Name
-          </label>
+          <div className="register-field">
+            <label htmlFor="register-name">
+              Full Name *
+            </label>
 
-          <input
-            id="register-name"
-            name="full_name"
-            type="text"
-            placeholder="Enter your full name"
-            value={form.full_name}
-            onChange={handleChange}
-            autoComplete="name"
-            required
-          />
+            <input
+              id="register-name"
+              name="full_name"
+              type="text"
+              placeholder="Enter your full name"
+              value={form.full_name}
+              onChange={handleChange}
+              autoComplete="name"
+              maxLength={150}
+              required
+              disabled={loading}
+            />
+          </div>
 
-          {/* EMAIL */}
-          <label htmlFor="register-email">
-            Email Address
-          </label>
+          <div className="register-field">
+            <label htmlFor="register-email">
+              Email Address *
+            </label>
 
-          <input
-            id="register-email"
-            name="email"
-            type="email"
-            placeholder="Enter your email"
-            value={form.email}
-            onChange={handleChange}
-            autoComplete="email"
-            required
-          />
+            <input
+              id="register-email"
+              name="email"
+              type="email"
+              placeholder="Enter your email"
+              value={form.email}
+              onChange={handleChange}
+              autoComplete="email"
+              maxLength={255}
+              required
+              disabled={loading}
+            />
+          </div>
 
-          {/* PHONE */}
-          <label htmlFor="register-phone">
-            Phone Number
-          </label>
+          <div className="register-field">
+            <label htmlFor="register-phone">
+              Phone Number
+            </label>
 
-          <input
-            id="register-phone"
-            name="phone"
-            type="tel"
-            placeholder="Enter your phone number"
-            value={form.phone}
-            onChange={handleChange}
-            autoComplete="tel"
-          />
+            <input
+              id="register-phone"
+              name="phone"
+              type="tel"
+              placeholder="Enter your phone number"
+              value={form.phone}
+              onChange={handleChange}
+              autoComplete="tel"
+              maxLength={20}
+              disabled={loading}
+            />
+          </div>
 
-          {/* PASSWORD */}
-          <label htmlFor="register-password">
-            Password
-          </label>
+          <div className="register-field">
+            <label htmlFor="register-password">
+              Password *
+            </label>
 
-          <input
-            id="register-password"
-            name="password"
-            type={showPassword ? "text" : "password"}
-            placeholder="Create a password"
-            value={form.password}
-            onChange={handleChange}
-            minLength={8}
-            maxLength={72}
-            autoComplete="new-password"
-            required
-          />
+            <div className="register-password-input">
+              <input
+                id="register-password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                placeholder="Create a password"
+                value={form.password}
+                onChange={handleChange}
+                autoComplete="new-password"
+                minLength={8}
+                maxLength={72}
+                required
+                disabled={loading}
+              />
+            </div>
+          </div>
 
-          {/* CONFIRM PASSWORD */}
-          <label htmlFor="register-confirm-password">
-            Confirm Password
-          </label>
+          <div className="register-field">
+            <label htmlFor="register-confirm-password">
+              Confirm Password *
+            </label>
 
-          <input
-            id="register-confirm-password"
-            name="confirmPassword"
-            type={showPassword ? "text" : "password"}
-            placeholder="Confirm your password"
-            value={form.confirmPassword}
-            onChange={handleChange}
-            autoComplete="new-password"
-            required
-          />
+            <input
+              id="register-confirm-password"
+              name="confirmPassword"
+              type={showPassword ? "text" : "password"}
+              placeholder="Confirm your password"
+              value={form.confirmPassword}
+              onChange={handleChange}
+              autoComplete="new-password"
+              required
+              disabled={loading}
+            />
+          </div>
 
-          {/* SHOW PASSWORD */}
           <label className="register-show-password">
             <input
               type="checkbox"
@@ -204,46 +281,224 @@ function Register() {
               onChange={(e) =>
                 setShowPassword(e.target.checked)
               }
+              disabled={loading}
             />
-
             Show password
           </label>
 
-          {/* ERROR MESSAGE */}
+          <p className="register-password-hint">
+            Use at least 8 characters for your password.
+          </p>
+
           {error && (
-            <p className="register-error" role="alert">
+            <div className="register-error" role="alert">
               {error}
-            </p>
+            </div>
           )}
 
-          {/* SUBMIT BUTTON */}
           <button
             type="submit"
             className="register-submit"
             disabled={loading}
           >
-            {loading
-              ? "CREATING ACCOUNT..."
-              : "CREATE ACCOUNT"}
+            {loading ? "CREATING ACCOUNT..." : "CREATE ACCOUNT"}
           </button>
 
         </form>
 
-        {/* LOGIN LINK */}
         <p className="register-footer">
           Already have an account?{" "}
-          <Link to="/login">
-            Sign In
-          </Link>
+          <Link to="/login">Sign In</Link>
         </p>
 
-        {/* SHOPPING LINK */}
         <Link to="/shop" className="register-back">
           ← Continue Shopping
         </Link>
 
       </div>
 
+      <style>{`
+        .register-page {
+          min-height: 75vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 55px 20px;
+          background: #f8f8f8;
+        }
+
+        .register-card {
+          width: 100%;
+          max-width: 490px;
+          padding: 40px;
+          background: #ffffff;
+          border-radius: 12px;
+          box-shadow: 0 8px 35px rgba(0,0,0,0.07);
+          box-sizing: border-box;
+        }
+
+        .register-logo {
+          display: block;
+          text-align: center;
+          font-size: 32px;
+          font-weight: 800;
+          letter-spacing: 1px;
+          color: #171717;
+          text-decoration: none;
+          margin-bottom: 30px;
+        }
+
+        .register-logo span {
+          color: #d4a017;
+        }
+
+        .register-heading {
+          text-align: center;
+          margin-bottom: 28px;
+        }
+
+        .register-heading > span {
+          color: #b58913;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 1.5px;
+        }
+
+        .register-heading h1 {
+          color: #171717;
+          font-size: 26px;
+          margin: 12px 0;
+        }
+
+        .register-heading p {
+          color: #777777;
+          font-size: 14px;
+        }
+
+        .register-field {
+          margin-bottom: 19px;
+        }
+
+        .register-field label {
+          display: block;
+          color: #333333;
+          font-size: 13px;
+          font-weight: 600;
+          margin-bottom: 8px;
+        }
+
+        .register-field input {
+          width: 100%;
+          height: 47px;
+          padding: 0 13px;
+          border: 1px solid #dddddd;
+          border-radius: 6px;
+          outline: none;
+          font-size: 14px;
+          box-sizing: border-box;
+          background: #ffffff;
+          color: #222222;
+          transition: border-color 0.2s ease;
+        }
+
+        .register-field input:focus {
+          border-color: #d4a017;
+        }
+
+        .register-field input:disabled {
+          background: #f5f5f5;
+        }
+
+        .register-show-password {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          color: #555555;
+          font-size: 13px;
+          cursor: pointer;
+        }
+
+        .register-show-password input {
+          accent-color: #b58913;
+        }
+
+        .register-password-hint {
+          color: #888888;
+          font-size: 12px;
+          margin: 10px 0 18px;
+        }
+
+        .register-error {
+          background: #fff0f0;
+          color: #c62828;
+          border: 1px solid #ffd5d5;
+          padding: 12px;
+          border-radius: 6px;
+          font-size: 13px;
+          margin-bottom: 18px;
+        }
+
+        .register-submit {
+          width: 100%;
+          height: 49px;
+          background: #171717;
+          color: #ffffff;
+          border: none;
+          border-radius: 6px;
+          font-size: 14px;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+          cursor: pointer;
+          transition: background 0.2s ease;
+        }
+
+        .register-submit:hover:not(:disabled) {
+          background: #b58913;
+        }
+
+        .register-submit:disabled {
+          opacity: 0.65;
+          cursor: not-allowed;
+        }
+
+        .register-footer {
+          text-align: center;
+          color: #777777;
+          font-size: 13px;
+          margin-top: 25px;
+        }
+
+        .register-footer a {
+          color: #b58913;
+          font-weight: 700;
+          text-decoration: none;
+        }
+
+        .register-back {
+          display: block;
+          text-align: center;
+          border-top: 1px solid #eeeeee;
+          padding-top: 20px;
+          margin-top: 23px;
+          color: #555555;
+          font-size: 13px;
+          text-decoration: none;
+        }
+
+        .register-back:hover {
+          color: #b58913;
+        }
+
+        @media (max-width: 480px) {
+          .register-card {
+            padding: 30px 22px;
+          }
+
+          .register-heading h1 {
+            font-size: 23px;
+          }
+        }
+      `}</style>
     </main>
   );
 }

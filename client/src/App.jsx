@@ -1,5 +1,9 @@
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from "react-router-dom";
 
 import Header from "./components/Header.jsx";
 import Navbar from "./components/Navbar.jsx";
@@ -33,31 +37,39 @@ function App() {
         <Navbar />
 
         <Routes>
-          {/* HOME */}
+          {/* Home */}
           <Route path="/" element={<Home />} />
 
-          {/* SHOP */}
+          {/* Shop */}
           <Route path="/shop" element={<Shop />} />
           <Route path="/book/:id" element={<BookDetails />} />
 
-          {/* SHOPPING */}
+          {/* Shopping */}
           <Route path="/cart" element={<Cart />} />
           <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/checkout" element={<Checkout />} />
+
+          {/* Customer Account */}
+          <Route path="/account" element={<Account />} />
           <Route path="/my-orders" element={<MyOrders />} />
 
-          {/* ACCOUNT */}
-          <Route path="/account" element={<Account />} />
+          {/* Authentication */}
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
-          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route
+            path="/forgot-password"
+            element={<ForgotPassword />}
+          />
+          <Route
+            path="/reset-password"
+            element={<ResetPassword />}
+          />
 
-          {/* BLOG */}
+          {/* Blog */}
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogDetails />} />
 
-          {/* CONTACT */}
+          {/* Contact */}
           <Route path="/contact" element={<Contact />} />
         </Routes>
 

@@ -1,7 +1,10 @@
+
 import express from "express";
 import crypto from "crypto";
 import { pool } from "../config/db.js";
 import { sendOrderEmails } from "../config/mailer.js";
+import { verifyToken } from "../middleware/authMiddleware.js";
+
 const router = express.Router();
 
 // Generate unique READOR order number
@@ -210,31 +213,34 @@ router.post("/", async (req, res) => {
     // Commit transaction
     await connection.commit();
 
-   // Send order confirmation emails to customer and admin
-let emailSent = false;
+    // Send order confirmation emails to customer and admin
+    let emailSent = false;
 
-try {
-  await sendOrderEmails({
-    fullName: fullName.trim(),
-    email: email.trim(),
-    orderNumber,
-    items: orderItems,
-    subtotal,
-    shippingCharge,
-    totalAmount,
-    paymentMethod,
-  });
+    try {
+      await sendOrderEmails({
+        fullName: fullName.trim(),
+        email: email.trim(),
+        orderNumber,
+        items: orderItems,
+        subtotal,
+        shippingCharge,
+        totalAmount,
+        paymentMethod,
+      });
 
-  emailSent = true;
-  console.log("Order confirmation emails sent:", orderNumber);
-} catch (emailError) {
-  console.error("Order saved, but email sending failed:", emailError);
-}
+      emailSent = true;
+      console.log("Order confirmation emails sent:", orderNumber);
+    } catch (emailError) {
+      console.error(
+        "Order saved, but email sending failed:",
+        emailError
+      );
+    }
 
     return res.status(201).json({
-    success: true,
-    emailSent,
-    message: "Your order has been placed successfully!",
+      success: true,
+      emailSent,
+      message: "Your order has been placed successfully!",
       order: {
         id: orderId,
         orderNumber,
@@ -268,18 +274,21 @@ try {
 });
 
 // ========================================
-// GET ALL ORDERS FOR A CUSTOMER
-// GET /api/orders/customer/:email
+// GET ALL ORDERS FOR LOGGED-IN CUSTOMER
+// GET /api/orders/customer/me
+// Requires valid login token
 // ========================================
 
-router.get("/customer/:email", async (req, res) => {
+router.get("/customer/me", verifyToken, async (req, res) => {
   try {
-    const email = req.params.email.trim();
+    // Use the email from the verified JWT.
+    // Never accept a customer email from the URL for this request.
+    const email = req.customer.email;
 
     if (!email) {
-      return res.status(400).json({
+      return res.status(401).json({
         success: false,
-        message: "Email address is required.",
+        message: "Customer login information is missing.",
       });
     }
 

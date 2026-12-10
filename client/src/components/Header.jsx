@@ -1,10 +1,27 @@
 
 import { Link, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 import { useStore } from "../context/StoreContext.jsx";
 
 function Header() {
   const navigate = useNavigate();
   const { cart, wishlist } = useStore();
+
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    Boolean(localStorage.getItem("reador_token"))
+  );
+
+  useEffect(() => {
+    const updateLoginStatus = () => {
+      setIsLoggedIn(Boolean(localStorage.getItem("reador_token")));
+    };
+
+    window.addEventListener("storage", updateLoginStatus);
+
+    return () => {
+      window.removeEventListener("storage", updateLoginStatus);
+    };
+  }, []);
 
   const cartCount = (cart || []).reduce(
     (total, item) => total + Number(item.quantity || 1),
@@ -20,6 +37,16 @@ function Header() {
     if (value) {
       navigate(`/shop?search=${encodeURIComponent(value)}`);
     }
+  }
+
+  function handleLogout() {
+    // Clear browser login session only.
+    // Customer profile in Railway MySQL remains unchanged.
+    localStorage.removeItem("reador_token");
+    localStorage.removeItem("reador_customer");
+
+    setIsLoggedIn(false);
+    navigate("/login", { replace: true });
   }
 
   return (
@@ -62,9 +89,9 @@ function Header() {
 
           {/* ACCOUNT */}
           <Link
-         to={localStorage.getItem("reador_token") ? "/account" : "/login"}
-         className="reador-header-action"
->
+            to={isLoggedIn ? "/account" : "/login"}
+            className="reador-header-action"
+          >
             <span className="reador-action-icon">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="8" r="3.5" />
@@ -93,7 +120,9 @@ function Header() {
               </svg>
 
               {wishlistCount > 0 && (
-                <span className="reador-header-count">{wishlistCount}</span>
+                <span className="reador-header-count">
+                  {wishlistCount}
+                </span>
               )}
             </span>
             <span className="reador-action-label">Wishlist</span>
@@ -109,11 +138,30 @@ function Header() {
               </svg>
 
               {cartCount > 0 && (
-                <span className="reador-header-count">{cartCount}</span>
+                <span className="reador-header-count">
+                  {cartCount}
+                </span>
               )}
             </span>
             <span className="reador-action-label">Cart</span>
           </Link>
+
+          {/* LOGOUT */}
+          {isLoggedIn && (
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="reador-header-action"
+              style={{
+                border: "none",
+                background: "transparent",
+                cursor: "pointer",
+                font: "inherit",
+              }}
+            >
+              <span className="reador-action-label">Logout</span>
+            </button>
+          )}
 
         </div>
       </div>

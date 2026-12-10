@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const API_BASE_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000"
@@ -9,40 +9,107 @@ const API_BASE_URL = (
 const API_URL = `${API_BASE_URL}/api`;
 
 export default function MyOrders() {
-  const [email, setEmail] = useState("");
+  const navigate = useNavigate();
+
   const [orders, setOrders] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [searched, setSearched] = useState(false);
   const [error, setError] = useState("");
 
-  const fetchOrders = async (e) => {
-    e.preventDefault();
+  // ========================================
+  // FETCH ORDERS FOR LOGGED-IN CUSTOMER
+  // ========================================
 
-    if (!email.trim()) return;
+  useEffect(() => {
+    let isMounted = true;
 
-    setLoading(true);
-    setError("");
-    setSearched(true);
-    setOrders([]);
+    const fetchOrders = async () => {
+      const token = localStorage.getItem("reador_token");
 
-    try {
-      const response = await fetch(
-        `${API_URL}/orders/customer/${encodeURIComponent(email.trim())}`
-      );
-
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || "Unable to fetch orders.");
+      // Redirect customers who are not logged in
+      if (!token) {
+        navigate("/login", {
+          replace: true,
+          state: {
+            from: "/my-orders",
+            message: "Please login to view your orders.",
+          },
+        });
+        return;
       }
 
-      setOrders(result.orders || []);
-    } catch (err) {
-      setError(err.message || "Unable to connect to the server.");
-    } finally {
-      setLoading(false);
-    }
-  };
+      try {
+        if (isMounted) {
+          setLoading(true);
+          setError("");
+          setSearched(false);
+          setOrders([]);
+        }
+
+        const response = await fetch(
+          `${API_URL}/orders/customer/me`,
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
+        const result = await response.json();
+
+        // Handle expired or invalid login session
+        if (response.status === 401) {
+          localStorage.removeItem("reador_token");
+          localStorage.removeItem("reador_customer");
+
+          navigate("/login", {
+            replace: true,
+            state: {
+              from: "/my-orders",
+              message:
+                "Your login session has expired. Please login again.",
+            },
+          });
+
+          return;
+        }
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.message || "Unable to fetch your orders."
+          );
+        }
+
+        if (isMounted) {
+          setOrders(result.orders || []);
+          setSearched(true);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(
+            err.message || "Unable to connect to the server."
+          );
+          setSearched(true);
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchOrders();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [navigate]);
+
+  // ========================================
+  // FORMAT DATE
+  // ========================================
 
   const formatDate = (date) => {
     if (!date) return "Date unavailable";
@@ -54,11 +121,19 @@ export default function MyOrders() {
     });
   };
 
+  // ========================================
+  // FORMAT PRICE
+  // ========================================
+
   const formatPrice = (price) =>
     `₹${Number(price || 0).toLocaleString("en-IN", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     })}`;
+
+  // ========================================
+  // PAGE UI
+  // ========================================
 
   return (
     <main className="my-orders-page">
@@ -73,22 +148,11 @@ export default function MyOrders() {
       </section>
 
       <section className="orders-search-card">
-        <h2>Find Your Orders</h2>
-        <p>Enter the email address used when placing your order.</p>
-
-        <form onSubmit={fetchOrders} className="orders-search-form">
-          <input
-            type="email"
-            placeholder="Enter your email address"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-
-          <button type="submit" disabled={loading}>
-            {loading ? "Searching..." : "Find Orders"}
-          </button>
-        </form>
+        <h2>Your Order History</h2>
+        <p>
+          View all your READOR purchases in one place.
+          Your orders are securely linked to your account.
+        </p>
       </section>
 
       {error && (
@@ -109,8 +173,8 @@ export default function MyOrders() {
           <div className="orders-empty-icon">📚</div>
           <h2>No orders found</h2>
           <p>
-            We couldn't find orders associated with this email address.
-            Check your email and try again.
+            You haven't placed any orders yet.
+            Explore our collection and find your next favourite book.
           </p>
           <Link to="/shop">Explore Books</Link>
         </section>
@@ -154,7 +218,8 @@ export default function MyOrders() {
                   <span>Items</span>
                   <strong>
                     {order.items?.reduce(
-                      (total, item) => total + Number(item.quantity || 1),
+                      (total, item) =>
+                        total + Number(item.quantity || 1),
                       0
                     ) || 0}
                   </strong>
@@ -170,13 +235,20 @@ export default function MyOrders() {
 
               <div className="order-books">
                 {order.items?.map((item, index) => (
-                  <div className="order-book" key={item.id || index}>
+                  <div
+                    className="order-book"
+                    key={item.id || index}
+                  >
                     <img
-                      src={item.book_image || "/assets/book-placeholder.jpg"}
+                      src={
+                        item.book_image ||
+                        "/assets/book-placeholder.jpg"
+                      }
                       alt={item.book_title}
                       onError={(e) => {
                         e.currentTarget.onerror = null;
-                        e.currentTarget.src = "/assets/book-placeholder.jpg";
+                        e.currentTarget.src =
+                          "/assets/book-placeholder.jpg";
                       }}
                     />
 
@@ -184,7 +256,8 @@ export default function MyOrders() {
                       <h4>{item.book_title}</h4>
                       <p>{item.author || "Unknown Author"}</p>
                       <span>
-                        Qty: {item.quantity} × {formatPrice(item.unit_price)}
+                        Qty: {item.quantity} ×{" "}
+                        {formatPrice(item.unit_price)}
                       </span>
                     </div>
 
@@ -196,7 +269,9 @@ export default function MyOrders() {
               </div>
 
               <div className="order-card-footer">
-                <span>Payment: {order.payment_method || "N/A"}</span>
+                <span>
+                  Payment: {order.payment_method || "N/A"}
+                </span>
                 <span>
                   Payment status: {order.payment_status || "Pending"}
                 </span>
@@ -269,41 +344,8 @@ export default function MyOrders() {
         .orders-search-card > p {
           color: #888;
           font-size: 13px;
-          margin-bottom: 22px;
-        }
-
-        .orders-search-form {
-          display: flex;
-          gap: 12px;
-        }
-
-        .orders-search-form input {
-          flex: 1;
-          min-width: 0;
-          padding: 14px;
-          border: 1px solid #ddd;
-          border-radius: 5px;
-          outline: none;
-          font-size: 14px;
-        }
-
-        .orders-search-form input:focus {
-          border-color: #bd3022;
-        }
-
-        .orders-search-form button {
-          padding: 14px 20px;
-          border: none;
-          border-radius: 5px;
-          background: #bd3022;
-          color: white;
-          font-weight: 600;
-          cursor: pointer;
-        }
-
-        .orders-search-form button:disabled {
-          opacity: 0.6;
-          cursor: wait;
+          margin-bottom: 0;
+          line-height: 1.7;
         }
 
         .orders-error {
@@ -544,14 +586,6 @@ export default function MyOrders() {
 
           .orders-search-card {
             padding: 20px;
-          }
-
-          .orders-search-form {
-            flex-direction: column;
-          }
-
-          .orders-search-form button {
-            width: 100%;
           }
 
           .orders-results-heading {

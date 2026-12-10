@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-// Production uses Render; local development uses localhost.
 const API_BASE_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000"
 ).replace(/\/+$/, "");
@@ -10,231 +9,187 @@ const API_BASE_URL = (
 function Login() {
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({
-    email: "",
-    password: "",
-  });
-
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
-    setError("");
-  }
-
-  async function handleSubmit(e) {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    setLoading(true);
+
+    if (loading) return;
+
     setError("");
+
+    const normalizedEmail = email.trim().toLowerCase();
+
+    if (!normalizedEmail || !password) {
+      setError("Please enter your email address and password.");
+      return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(normalizedEmail)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
 
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/auth/login`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(form),
-        }
-      );
+      setLoading(true);
 
-      const data = await response.json();
+      const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: normalizedEmail,
+          password,
+        }),
+      });
 
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Login failed.");
+      let data;
+
+      try {
+        data = await response.json();
+      } catch {
+        throw new Error("The server returned an invalid response.");
       }
 
+      if (
+        !response.ok ||
+        !data.success ||
+        !data.token ||
+        !data.customer
+      ) {
+        throw new Error(
+          data.message || "Invalid email or password. Please try again."
+        );
+      }
+
+      // Save the authenticated customer session.
       localStorage.setItem("reador_token", data.token);
       localStorage.setItem(
         "reador_customer",
         JSON.stringify(data.customer)
       );
 
-      navigate("/account");
+      // Open the customer dashboard.
+      navigate("/account", { replace: true });
     } catch (err) {
+      console.error("Reador login error:", err);
+
       setError(
-        err.message || "Unable to login. Please try again."
+        err.message ||
+          "Unable to connect to Reador. Please try again."
       );
     } finally {
       setLoading(false);
     }
-  }
+  };
 
   return (
-    <main className="login-page">
-      <div className="login-card">
-        <div className="login-brand">
-          <Link to="/" className="login-logo">
-            reador<span>.</span>
-          </Link>
-          <small>THE ART OF READING</small>
-        </div>
-
-        <div className="login-heading">
-          <span>WELCOME BACK</span>
-          <h1>Sign in to Reador.</h1>
-          <p>Continue your reading journey with us.</p>
-        </div>
-
-        <form onSubmit={handleSubmit}>
-          <label htmlFor="login-email">Email Address</label>
-          <input
-            id="login-email"
-            type="email"
-            name="email"
-            value={form.email}
-            onChange={handleChange}
-            placeholder="Enter your email"
-            autoComplete="email"
-            required
-          />
-
-          <div className="login-password-heading">
-            <label htmlFor="login-password">Password</label>
-            <Link to="/forgot-password">Forgot Password?</Link>
-          </div>
-
-          <div className="login-password-wrap">
-            <input
-              id="login-password"
-              type={showPassword ? "text" : "password"}
-              name="password"
-              value={form.password}
-              onChange={handleChange}
-              placeholder="Enter your password"
-              autoComplete="current-password"
-              required
-            />
-
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-            >
-              {showPassword ? "Hide" : "Show"}
-            </button>
-          </div>
-
-          {error && <p className="login-error">{error}</p>}
-
-          <button
-            className="login-submit"
-            type="submit"
-            disabled={loading}
-          >
-            {loading ? "SIGNING IN..." : "SIGN IN"}
-          </button>
-        </form>
-
-        <p className="login-register">
-          New to Reador?{" "}
-          <Link to="/register">Create an Account</Link>
-        </p>
-
-        <Link to="/shop" className="login-back">
-          ← Continue Shopping
-        </Link>
-      </div>
-
+    <main className="reador-login">
       <style>{`
-        .login-page {
-          min-height: 650px;
-          padding: 65px 20px;
-          background: #f8f6f1;
+        .reador-login {
+          min-height: 85vh;
           display: flex;
-          justify-content: center;
           align-items: center;
-          color: #302820;
+          justify-content: center;
+          padding: 65px 20px;
+          background: #f7f4ee;
+          font-family: Arial, sans-serif;
+        }
+
+        .reador-login * {
+          box-sizing: border-box;
         }
 
         .login-card {
           width: 100%;
-          max-width: 460px;
-          background: #fff;
-          padding: 45px;
-          border: 1px solid #eee8df;
-          border-radius: 10px;
-          box-shadow: 0 12px 40px rgba(50,40,30,.05);
+          max-width: 470px;
+          padding: 45px 42px;
+          background: #ffffff;
+          border: 1px solid #eae4d9;
+          border-radius: 12px;
+          box-shadow: 0 12px 40px rgba(42, 32, 20, 0.07);
         }
 
         .login-brand {
           text-align: center;
-          margin-bottom: 38px;
+          margin-bottom: 32px;
         }
 
-        .login-logo {
-          display: block;
+        .login-brand a {
+          color: #29231e;
           font-family: Georgia, serif;
-          font-size: 42px;
+          font-size: 39px;
           font-weight: bold;
-          color: #302820;
           text-decoration: none;
+          letter-spacing: -2px;
         }
 
-        .login-logo span { color: #a77b4c; }
-
-        .login-brand small {
-          letter-spacing: 3px;
-          font-size: 9px;
-          color: #a77b4c;
+        .login-brand a span {
+          color: #b28a4b;
         }
 
-        .login-heading { margin-bottom: 30px; }
-
-        .login-heading > span {
-          color: #a77b4c;
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 2px;
-        }
-
-        .login-heading h1 {
-          font-family: Georgia, serif;
-          font-size: 30px;
-          margin: 10px 0;
-        }
-
-        .login-heading p {
-          color: #91877d;
+        .login-brand p {
+          color: #77716a;
           font-size: 13px;
+          margin-top: 9px;
+          letter-spacing: 1px;
         }
 
-        .login-card form > label,
-        .login-password-heading label {
+        .login-title {
+          text-align: center;
+          margin-bottom: 30px;
+        }
+
+        .login-title h1 {
+          color: #29231e;
+          font-family: Georgia, serif;
+          font-size: 29px;
+          font-weight: 500;
+          margin: 0 0 10px;
+        }
+
+        .login-title p {
+          color: #77716a;
+          font-size: 14px;
+          line-height: 1.6;
+          margin: 0;
+        }
+
+        .login-field {
+          margin-bottom: 21px;
+        }
+
+        .login-field label {
           display: block;
+          color: #38322c;
           font-size: 13px;
           font-weight: 600;
           margin-bottom: 9px;
         }
 
-        .login-card input {
+        .login-field input {
           width: 100%;
-          box-sizing: border-box;
-          padding: 14px;
-          border: 1px solid #e6dfd5;
+          height: 49px;
+          border: 1px solid #ded8ce;
           border-radius: 5px;
-          margin-bottom: 22px;
+          padding: 0 14px;
+          background: #fff;
+          color: #29231e;
+          font-size: 14px;
           outline: none;
-          font-size: 13px;
+          transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        .login-card input:focus {
-          border-color: #a77b4c;
-        }
-
-        .login-password-heading {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-        }
-
-        .login-password-heading a {
-          font-size: 12px;
-          color: #a77b4c;
-          text-decoration: none;
-          margin-bottom: 9px;
+        .login-field input:focus {
+          border-color: #b28a4b;
+          box-shadow: 0 0 0 3px rgba(178, 138, 75, 0.12);
         }
 
         .login-password-wrap {
@@ -242,69 +197,200 @@ function Login() {
         }
 
         .login-password-wrap input {
-          padding-right: 65px;
+          padding-right: 75px;
         }
 
-        .login-password-wrap button {
+        .login-show-password {
           position: absolute;
-          right: 12px;
-          top: 13px;
-          border: none;
-          background: none;
-          color: #a77b4c;
+          top: 50%;
+          right: 13px;
+          transform: translateY(-50%);
+          border: 0;
+          background: transparent;
+          color: #9a773f;
           cursor: pointer;
           font-size: 12px;
+          font-weight: 600;
+        }
+
+        .login-forgot {
+          display: flex;
+          justify-content: flex-end;
+          margin-top: -8px;
+          margin-bottom: 23px;
+        }
+
+        .login-forgot a,
+        .login-create a {
+          color: #a47c3e;
+          font-size: 13px;
+          font-weight: 600;
+          text-decoration: none;
+        }
+
+        .login-forgot a:hover,
+        .login-create a:hover {
+          color: #735126;
+          text-decoration: underline;
         }
 
         .login-error {
-          color: #c0392b;
+          padding: 12px 14px;
+          margin-bottom: 20px;
+          color: #a32c2c;
+          background: #fff0ef;
+          border: 1px solid #f1ceca;
+          border-radius: 5px;
           font-size: 13px;
-          margin: -8px 0 15px;
+          line-height: 1.5;
         }
 
         .login-submit {
           width: 100%;
-          padding: 16px;
-          border: none;
-          border-radius: 4px;
-          background: #302820;
-          color: white;
+          height: 51px;
+          border: 0;
+          border-radius: 5px;
+          background: #29231e;
+          color: #fff;
+          font-size: 14px;
           font-weight: 600;
           letter-spacing: 1px;
           cursor: pointer;
-          transition: background .25s;
+          transition: background 0.2s, transform 0.2s;
         }
 
-        .login-submit:hover { background: #a77b4c; }
-        .login-submit:disabled { opacity: .6; cursor: not-allowed; }
+        .login-submit:hover:not(:disabled) {
+          background: #a47c3e;
+          transform: translateY(-1px);
+        }
 
-        .login-register {
+        .login-submit:disabled {
+          opacity: 0.65;
+          cursor: not-allowed;
+        }
+
+        .login-create {
           text-align: center;
-          margin-top: 28px;
+          margin-top: 27px;
+          color: #77716a;
           font-size: 13px;
-          color: #81796f;
+          line-height: 1.8;
         }
 
-        .login-register a {
-          color: #a77b4c;
-          font-weight: 600;
-          text-decoration: none;
+        .login-divider {
+          height: 1px;
+          background: #eee9e1;
+          margin: 27px 0 20px;
         }
 
-        .login-back {
+        .login-home {
           display: block;
           text-align: center;
-          margin-top: 25px;
-          color: #81796f;
+          color: #77716a;
+          font-size: 13px;
           text-decoration: none;
-          font-size: 12px;
         }
 
-        @media (max-width: 500px) {
-          .login-card { padding: 30px 22px; }
-          .login-heading h1 { font-size: 26px; }
+        .login-home:hover {
+          color: #a47c3e;
+        }
+
+        @media (max-width: 520px) {
+          .reador-login {
+            padding: 35px 14px;
+          }
+
+          .login-card {
+            padding: 35px 23px;
+          }
+
+          .login-title h1 {
+            font-size: 25px;
+          }
         }
       `}</style>
+
+      <section className="login-card">
+        <div className="login-brand">
+          <Link to="/">
+            Read<span>or</span>
+          </Link>
+          <p>YOUR WORLD OF BOOKS</p>
+        </div>
+
+        <div className="login-title">
+          <h1>Welcome Back</h1>
+          <p>Sign in to continue your reading journey.</p>
+        </div>
+
+        {error && (
+          <div className="login-error" role="alert">
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleLogin}>
+          <div className="login-field">
+            <label htmlFor="reador-email">Email Address</label>
+            <input
+              id="reador-email"
+              type="email"
+              placeholder="Enter your email address"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="username"
+              required
+            />
+          </div>
+
+          <div className="login-field">
+            <label htmlFor="reador-password">Password</label>
+
+            <div className="login-password-wrap">
+              <input
+                id="reador-password"
+                type={showPassword ? "text" : "password"}
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
+                required
+              />
+
+              <button
+                type="button"
+                className="login-show-password"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? "HIDE" : "SHOW"}
+              </button>
+            </div>
+          </div>
+
+          <div className="login-forgot">
+            <Link to="/forgot-password">Forgot Password?</Link>
+          </div>
+
+          <button
+            type="submit"
+            className="login-submit"
+            disabled={loading}
+          >
+            {loading ? "SIGNING IN..." : "SIGN IN"}
+          </button>
+        </form>
+
+        <div className="login-create">
+          Don't have an account?{" "}
+          <Link to="/register">Create Account</Link>
+        </div>
+
+        <div className="login-divider" />
+
+        <Link to="/" className="login-home">
+          ← Continue Shopping
+        </Link>
+      </section>
     </main>
   );
 }
