@@ -169,7 +169,7 @@ const blogData = [
     author: "Cal Newport",
     category: "Productivity",
     readTime: "8 min read",
-    image: "/assets/deep-work.jpg",
+   image: "/assets/blog-focused-reading.jpg",
     excerpt:
       "Discover how focused, distraction-free work can improve the quality of your learning and professional output.",
     introduction:
@@ -181,7 +181,7 @@ const blogData = [
           "Deep work refers to professional activities performed with intense concentration and without distraction. These activities often involve solving difficult problems, learning complex subjects or creating something valuable.",
           "Unlike shallow tasks that can be completed with limited attention, deep work requires time, mental effort and an environment that supports concentration."
         ],
-        image: "/assets/deep-work.jpg",
+  image: "/assets/blog-focused-reading.jpg",
         imageAlt: "A quiet desk arranged for focused work"
       },
       {
