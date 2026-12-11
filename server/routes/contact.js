@@ -1,27 +1,11 @@
 
 import express from "express";
-import nodemailer from "nodemailer";
+import { sendEmail } from "../config/mailer.js";
 
 const router = express.Router();
 
-function createTransporter() {
-  const emailUser = process.env.EMAIL_USER?.trim();
-  const emailPass = process.env.EMAIL_PASS?.replace(/\s/g, "");
-
-  if (!emailUser || !emailPass) {
-    throw new Error("Email credentials are missing from Render environment.");
-  }
-
-  return nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: emailUser,
-      pass: emailPass,
-    },
-  });
-}
-
-function escapeHtml(value) {
+// Escape HTML to protect the email template.
+function escapeHtml(value = "") {
   return String(value).replace(/[&<>"']/g, (char) => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -34,13 +18,18 @@ function escapeHtml(value) {
 // POST /api/contact
 router.post("/", async (req, res) => {
   try {
-    const { firstName, lastName, phone, email, message } = req.body;
+    const { firstName, lastName, phone, email, message } = req.body || {};
 
+    // Validate required fields.
     if (
-      !firstName?.trim() ||
-      !phone?.trim() ||
-      !email?.trim() ||
-      !message?.trim()
+      typeof firstName !== "string" ||
+      typeof phone !== "string" ||
+      typeof email !== "string" ||
+      typeof message !== "string" ||
+      !firstName.trim() ||
+      !phone.trim() ||
+      !email.trim() ||
+      !message.trim()
     ) {
       return res.status(400).json({
         success: false,
@@ -48,14 +37,22 @@ router.post("/", async (req, res) => {
       });
     }
 
-    const name = `${firstName.trim()} ${lastName?.trim() || ""}`.trim();
-    const normalizedEmail = email.trim();
+    // Clean submitted information.
+    const cleanFirstName = firstName.trim();
+    const cleanLastName =
+      typeof lastName === "string" ? lastName.trim() : "";
 
+    const name = `${cleanFirstName} ${cleanLastName}`.trim();
+    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedPhone = phone.trim();
+    const normalizedMessage = message.trim();
+
+    // Validate submitted information.
     if (
       name.length > 150 ||
       normalizedEmail.length > 254 ||
-      phone.trim().length > 30 ||
-      message.trim().length > 5000 ||
+      normalizedPhone.length > 30 ||
+      normalizedMessage.length > 5000 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)
     ) {
       return res.status(400).json({
@@ -64,76 +61,109 @@ router.post("/", async (req, res) => {
       });
     }
 
-    const emailUser = process.env.EMAIL_USER.trim();
-    const transporter = createTransporter();
+    // Get the admin email from environment variables.
+    const recipient =
+      process.env.ADMIN_EMAIL?.trim() ||
+      process.env.EMAIL_USER?.trim();
 
-    const mailInfo = await transporter.sendMail({
-      from: {
-        name: "Reador Bookstore Contact Form",
-        address: emailUser,
-      },
-      to: emailUser,
+    if (!recipient) {
+      throw new Error(
+        "ADMIN_EMAIL or EMAIL_USER is missing from environment variables."
+      );
+    }
+
+    // Escape customer information for HTML.
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(normalizedEmail);
+    const safePhone = escapeHtml(normalizedPhone);
+    const safeMessage = escapeHtml(normalizedMessage);
+
+    // Send contact email using Resend.
+    const result = await sendEmail({
+      to: recipient,
       replyTo: normalizedEmail,
-      subject: `New Contact Message from ${name}`,
+      subject: `New Reador Contact Message from ${name}`,
+
       text: `
+NEW READOR CONTACT MESSAGE
+
 Name: ${name}
-Phone: ${phone.trim()}
+Phone: ${normalizedPhone}
 Email: ${normalizedEmail}
 
 Message:
-${message.trim()}
+${normalizedMessage}
       `,
+
       html: `
-        <div style="font-family:Arial,sans-serif;padding:25px;background:#faf8f4;">
-          <div style="max-width:600px;margin:auto;background:#ffffff;padding:30px;border-radius:8px;">
-            <h2 style="color:#29241f;">New Reador Contact Message</h2>
-            <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-            <p><strong>Phone:</strong> ${escapeHtml(phone.trim())}</p>
-            <p><strong>Email:</strong> ${escapeHtml(normalizedEmail)}</p>
-            <hr />
-            <h3>Message</h3>
-            <p style="white-space:pre-wrap;">${escapeHtml(message.trim())}</p>
+        <div style="
+          font-family:Arial,sans-serif;
+          padding:25px;
+          background:#faf8f4;
+          color:#29241f;
+        ">
+          <div style="
+            max-width:600px;
+            margin:auto;
+            background:#ffffff;
+            padding:30px;
+            border-radius:8px;
+          ">
+            <h2 style="color:#9b7048;">
+              New Reador Contact Message
+            </h2>
+
+            <p><strong>Name:</strong> ${safeName}</p>
+
+            <p><strong>Phone:</strong> ${safePhone}</p>
+
+            <p><strong>Email:</strong> ${safeEmail}</p>
+
+            <hr style="
+              border:0;
+              border-top:1px solid #eee;
+            " />
+
+            <h3>Customer Message</h3>
+
+            <p style="
+              white-space:pre-wrap;
+              line-height:1.7;
+            ">${safeMessage}</p>
+
+            <hr style="
+              border:0;
+              border-top:1px solid #eee;
+            " />
+
+            <p style="font-size:12px;color:#888;">
+              This message was submitted through the Reador Bookstore
+              Contact Us form.
+            </p>
           </div>
         </div>
       `,
     });
 
-    // Email delivery diagnostics
-    console.log("CONTACT EMAIL DELIVERY:", {
-      messageId: mailInfo.messageId,
-      accepted: mailInfo.accepted,
-      rejected: mailInfo.rejected,
-      response: mailInfo.response,
+    console.log("Reador contact email accepted:", {
+      emailId: result?.id,
+      recipient,
     });
 
-    const recipient = emailUser.toLowerCase();
-
-    const emailAccepted =
-      Array.isArray(mailInfo.accepted) &&
-      mailInfo.accepted.some(
-        (address) => address.toLowerCase() === recipient
-      );
-
-    if (!emailAccepted) {
-      throw new Error("SMTP did not accept the contact email.");
-    }
-
-    return res.json({
+    return res.status(200).json({
       success: true,
       message: "Your message has been sent successfully!",
     });
 
   } catch (error) {
-    console.error("Contact email error:", {
+    console.error("Reador contact email error:", {
       message: error.message,
-      code: error.code,
-      command: error.command,
-      response: error.response,
     });
 
     return res.status(503).json({
       success: false,
-      message: "Unable to send your message right now. Please try again later.",
+      message:
+        "Unable to send your message right now. Please try again later.",
     });
   }
 });

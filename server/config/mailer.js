@@ -71,7 +71,13 @@ function getPaymentDetails(paymentMethod) {
 // SEND EMAIL USING RESEND API
 // ========================================
 
-export async function sendEmail({ to, subject, text, html }) {
+export async function sendEmail({
+  to,
+  subject,
+  text,
+  html,
+  replyTo,
+}) {
   const apiKey = process.env.RESEND_API_KEY?.trim();
 
   if (!apiKey) {
@@ -92,6 +98,7 @@ export async function sendEmail({ to, subject, text, html }) {
       from: EMAIL_FROM,
       to: Array.isArray(to) ? to : [to],
       subject,
+      ...(replyTo ? { reply_to: replyTo } : {}),
       ...(text ? { text } : {}),
       ...(html ? { html } : {}),
     }),
