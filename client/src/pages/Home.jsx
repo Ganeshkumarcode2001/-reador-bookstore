@@ -1,7 +1,68 @@
-
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "../Home.css";
+
+// =========================================
+// API CONFIGURATION
+// =========================================
+
+const API_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
+
+// =========================================
+// DEFAULT HOME PAGE CONTENT
+// =========================================
+
+const DEFAULT_HERO = {
+  title: "Books that inspire.\nStories that stay.",
+  subtitle: "YOUR NEXT CHAPTER STARTS HERE",
+  description:
+    "Discover your next favourite read. From timeless classics to modern bestsellers, find books that spark imagination, inspire growth and stay with you long after the last page.",
+  image: "/assets/atomic-habits.jpg",
+  buttonText: "Explore Collection",
+  buttonLink: "/shop",
+  isVisible: true,
+};
+
+// =========================================
+// DEFAULT CATEGORIES
+// =========================================
+
+const DEFAULT_CATEGORIES = [
+  {
+    id: "fiction",
+    name: "Fiction",
+    subtitle: "Stories & imagination",
+    description: "Escape into unforgettable worlds.",
+    isVisible: true,
+    displayOrder: 1,
+  },
+  {
+    id: "business",
+    name: "Business",
+    subtitle: "Ideas & success",
+    description: "Build knowledge and ambition.",
+    isVisible: true,
+    displayOrder: 2,
+  },
+  {
+    id: "growth",
+    name: "Self Growth",
+    subtitle: "Mindset & habits",
+    description: "Become a better version of you.",
+    isVisible: true,
+    displayOrder: 3,
+  },
+  {
+    id: "finance",
+    name: "Finance",
+    subtitle: "Money & mindset",
+    description: "Make smarter money decisions.",
+    isVisible: true,
+    displayOrder: 4,
+  },
+];
 
 // =========================================
 // CUSTOMER TESTIMONIALS
@@ -66,8 +127,295 @@ const testimonials = [
 function Home() {
   const [rating, setRating] = useState(0);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [homeContent, setHomeContent] = useState(null);
+  const [homeBooks, setHomeBooks] = useState([]);
+  const [booksLoading, setBooksLoading] = useState(true);
 
   const bookstoreVideoRef = useRef(null);
+
+  // =========================================
+  // FETCH PUBLISHED HOME PAGE CONTENT
+  // =========================================
+
+  useEffect(() => {
+    const fetchHomeContent = async () => {
+      try {
+        const response = await fetch(
+          `${API_URL}/api/page-content/public/home`
+        );
+
+        if (!response.ok) {
+          console.warn(
+            "Published Home CMS content not available. Using default content."
+          );
+          return;
+        }
+
+        const result = await response.json();
+
+        if (result.success && result.page) {
+          setHomeContent(result.page);
+        }
+      } catch (error) {
+        console.error(
+          "Unable to load published Home content:",
+          error
+        );
+      }
+    };
+
+    fetchHomeContent();
+  }, []);
+
+  // =========================================
+  // FETCH BOOKS FROM THE EXISTING MYSQL BOOKS API
+  // =========================================
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const fetchBooks = async () => {
+      try {
+        const response = await fetch(`${API_URL}/api/books`, {
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error(`Books request failed: ${response.status}`);
+        }
+
+        const result = await response.json();
+
+        const books = Array.isArray(result)
+          ? result
+          : Array.isArray(result?.books)
+            ? result.books
+            : Array.isArray(result?.data)
+              ? result.data
+              : [];
+
+        setHomeBooks(books);
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error("Unable to load homepage books:", error);
+          setHomeBooks([]);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setBooksLoading(false);
+        }
+      }
+    };
+
+    fetchBooks();
+
+    return () => controller.abort();
+  }, []);
+
+  // =========================================
+  // BOOK COVER IMAGE HELPER
+  // =========================================
+
+  const getHomeBookImage = (book) => {
+    const imageMap = {
+      "rich dad poor dad": "/assets/rich-dad-poor-dad.jpg",
+      "the psychology of money": "/assets/psychology-of-money.jpg",
+      "atomic habits": "/assets/atomic-habits.jpg",
+    };
+
+    const title = String(book?.title || "").toLowerCase().trim();
+
+    if (imageMap[title]) return imageMap[title];
+
+    let image = String(
+      book?.image || book?.image_url || book?.cover_image || ""
+    ).trim();
+
+    if (!image) return "/assets/atomic-habits.jpg";
+
+    if (/^(https?:\/\/|data:|blob:)/i.test(image)) {
+      return image;
+    }
+
+    image = image.replace(/\\/g, "/").replace(/^\/+/, "");
+    image = image.replace(/^public\//i, "");
+
+    if (image.startsWith("assets/")) return `/${image}`;
+
+    if (image.startsWith("icons/")) return `/assets/${image}`;
+
+    return `/assets/${image.split("/").pop()}`;
+  };
+
+  // =========================================
+  // GET HERO CONTENT FROM CMS
+  // =========================================
+
+  const heroSection = homeContent?.sections?.find(
+    (section) => section.sectionKey === "main-hero"
+  );
+
+  const hero = {
+    ...DEFAULT_HERO,
+    ...(heroSection || {}),
+  };
+
+  const heroTitle = hero.title || DEFAULT_HERO.title;
+  const heroSubtitle = hero.subtitle || DEFAULT_HERO.subtitle;
+  const heroDescription =
+    hero.description || DEFAULT_HERO.description;
+  const heroImage = hero.image || DEFAULT_HERO.image;
+
+  const heroButtonText =
+    hero.buttonText || DEFAULT_HERO.buttonText;
+
+  const heroButtonLink =
+    hero.buttonLink || DEFAULT_HERO.buttonLink;
+
+  // =========================================
+  // GET CATEGORIES CONTENT FROM CMS
+  // =========================================
+
+  const categoriesSection = homeContent?.sections?.find(
+    (section) => section.sectionKey === "categories"
+  );
+
+  const categoriesContent = categoriesSection?.content || {};
+
+  const categories = Array.isArray(categoriesContent.categories)
+    ? categoriesContent.categories
+    : DEFAULT_CATEGORIES;
+
+  const visibleCategories = categories
+    .filter((category) => category.isVisible !== false)
+    .sort(
+      (a, b) =>
+        (Number(a.displayOrder) || 0) -
+        (Number(b.displayOrder) || 0)
+    );
+
+  const categorySectionTitle =
+    categoriesSection?.title ||
+    categoriesContent.title ||
+    "Explore by category";
+
+  const categorySectionSubtitle =
+    categoriesSection?.subtitle ||
+    "FIND YOUR NEXT READ";
+
+  const categorySectionDescription =
+    categoriesSection?.description ||
+    "There's a book for every mood, moment and ambition.";
+
+  // =========================================
+  // GET FEATURED BOOKS FROM PUBLISHED CMS CONTENT
+  // =========================================
+
+  const featuredBooksSection = homeContent?.sections?.find(
+    (section) => section.sectionKey === "featured-books"
+  );
+
+  const featuredBooksContent = featuredBooksSection?.content || {};
+
+  const hasCmsBookSelection = Array.isArray(
+    featuredBooksContent.bookIds
+  );
+
+  const featuredBookIds = hasCmsBookSelection
+    ? featuredBooksContent.bookIds.map((id) => String(id))
+    : [];
+
+  const selectedFeaturedBooks = featuredBookIds
+    .map((id) =>
+      homeBooks.find(
+        (book) => String(book.id ?? book._id) === id
+      )
+    )
+    .filter(Boolean);
+
+  const defaultFeaturedBooks = [
+    {
+      id: "default-atomic-habits",
+      title: "Atomic Habits",
+      author: "James Clear",
+      image: "/assets/atomic-habits.jpg",
+      category: "PERSONAL DEVELOPMENT",
+      tag: "BESTSELLER",
+    },
+    {
+      id: "default-psychology-of-money",
+      title: "The Psychology of Money",
+      author: "Morgan Housel",
+      image: "/assets/psychology-of-money.jpg",
+      category: "FINANCE",
+      tag: "POPULAR PICK",
+    },
+    {
+      id: "default-rich-dad-poor-dad",
+      title: "Rich Dad Poor Dad",
+      author: "Robert Kiyosaki",
+      image: "/assets/rich-dad-poor-dad.jpg",
+      category: "FINANCIAL LITERACY",
+      tag: "READER FAVOURITE",
+    },
+  ];
+
+  const featuredBooksToDisplay = hasCmsBookSelection
+    ? selectedFeaturedBooks
+    : defaultFeaturedBooks;
+
+  const featuredBooksTitle =
+    featuredBooksSection?.title || "Readers' favourites";
+
+  const featuredBooksSubtitle =
+    featuredBooksSection?.subtitle || "HANDPICKED FOR YOU";
+
+  const featuredBooksDescription =
+    featuredBooksSection?.description ||
+    "Start with the books readers can't stop talking about.";
+
+  const featuredBooksButtonText =
+    featuredBooksSection?.buttonText || "Shop all books";
+
+  const featuredBooksButtonLink =
+    featuredBooksSection?.buttonLink || "/shop";
+
+  // =========================================
+  // GET PROMOTIONAL BANNER CONTENT FROM CMS
+  // =========================================
+
+  const promotionalBannerSection = homeContent?.sections?.find(
+    (section) => section.sectionKey === "promotional-banner"
+  );
+
+  const promotionalBannerTitle =
+    promotionalBannerSection?.title ||
+    "Make time for\nthe things that matter.";
+
+  const promotionalBannerTitleLines = promotionalBannerTitle
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  const promotionalBannerFirstLine =
+    promotionalBannerTitleLines[0] || "Make time for";
+
+  const promotionalBannerSecondLine =
+    promotionalBannerTitleLines.slice(1).join(" ") ||
+    "the things that matter.";
+
+  const promotionalBannerSubtitle =
+    promotionalBannerSection?.subtitle || "A WORLD BETWEEN THE PAGES";
+
+  const promotionalBannerDescription =
+    promotionalBannerSection?.description ||
+    "One chapter at a time. One idea at a time. Let every book take you somewhere new.";
+
+  const promotionalBannerButtonText =
+    promotionalBannerSection?.buttonText || "Find your next book";
+
+  const promotionalBannerButtonLink =
+    promotionalBannerSection?.buttonLink || "/shop";
 
   // =========================================
   // RATING COUNTER ANIMATION
@@ -160,100 +508,115 @@ function Home() {
     <main className="reador-home-new">
 
       {/* =====================================
-          HERO SECTION
+          HERO SECTION - CMS CONNECTED
       ===================================== */}
 
-      <section className="home-premium-hero">
+      {hero.isVisible !== false && (
+        <section className="home-premium-hero">
 
-        <div className="home-hero-left">
+          <div className="home-hero-left">
 
-          <span className="home-eyebrow">
-            YOUR NEXT CHAPTER STARTS HERE
-          </span>
+            <span className="home-eyebrow">
+              {heroSubtitle}
+            </span>
 
-          <h1>
-            Books that inspire.
-            <br />
-            <span>Stories that stay.</span>
-          </h1>
+            <h1>
+              {heroTitle.split("\n").map((line, index) => (
+                <React.Fragment key={index}>
+                  {index > 0 && <br />}
 
-          <p>
-            Discover your next favourite read. From timeless classics
-            to modern bestsellers, find books that spark imagination,
-            inspire growth and stay with you long after the last page.
-          </p>
+                  {index === 1 ? (
+                    <span>{line}</span>
+                  ) : (
+                    line
+                  )}
+                </React.Fragment>
+              ))}
+            </h1>
 
-          <div className="home-hero-buttons">
+            <p>{heroDescription}</p>
 
-            <Link to="/shop" className="home-primary-btn">
-              Explore Collection <span>→</span>
-            </Link>
+            <div className="home-hero-buttons">
 
-            <Link to="/shop" className="home-secondary-btn">
-              Discover Books
-            </Link>
+              <Link
+                to={heroButtonLink}
+                className="home-primary-btn"
+              >
+                {heroButtonText} <span>→</span>
+              </Link>
 
-          </div>
+              <Link
+                to="/shop"
+                className="home-secondary-btn"
+              >
+                Discover Books
+              </Link>
 
-          <div className="home-trust-row">
-
-            <div className="home-trust-item">
-              <strong>Curated</strong>
-              <span>Collections</span>
             </div>
 
-            <div className="home-trust-divider"></div>
+            <div className="home-trust-row">
 
-            <div className="home-trust-item">
-              <strong>Every Page</strong>
-              <span>Inspires You</span>
-            </div>
+              <div className="home-trust-item">
+                <strong>Curated</strong>
+                <span>Collections</span>
+              </div>
 
-            <div className="home-trust-divider"></div>
+              <div className="home-trust-divider"></div>
 
-            <div className="home-trust-item">
-              <strong>Every Reader</strong>
-              <span>Belongs Here</span>
-            </div>
+              <div className="home-trust-item">
+                <strong>Every Page</strong>
+                <span>Inspires You</span>
+              </div>
 
-          </div>
+              <div className="home-trust-divider"></div>
 
-        </div>
-
-        <div className="home-hero-right">
-
-          <div className="home-hero-image-wrap">
-
-            <div className="home-hero-image-bg"></div>
-
-            <img
-              src="/assets/atomic-habits.jpg"
-              alt="Atomic Habits book"
-              className="home-hero-book"
-            />
-
-            <div className="home-floating-note">
-
-              <span className="home-note-icon">✦</span>
-
-              <div>
-                <strong>A little reading</strong>
-                <span>Changes everything</span>
+              <div className="home-trust-item">
+                <strong>Every Reader</strong>
+                <span>Belongs Here</span>
               </div>
 
             </div>
 
-            <div className="home-hero-badge">
-              <span>READ</span>
-              <strong>MORE.</strong>
-              <span>LIVE MORE.</span>
+          </div>
+
+          <div className="home-hero-right">
+
+            <div className="home-hero-image-wrap">
+
+              <div className="home-hero-image-bg"></div>
+
+              <img
+                src={heroImage}
+                alt={heroTitle.replace(/\n/g, " ")}
+                className="home-hero-book"
+                onError={(event) => {
+                  event.currentTarget.src = DEFAULT_HERO.image;
+                }}
+              />
+
+              <div className="home-floating-note">
+
+                <span className="home-note-icon">✦</span>
+
+                <div>
+                  <strong>A little reading</strong>
+                  <span>Changes everything</span>
+                </div>
+
+              </div>
+
+              <div className="home-hero-badge">
+                <span>READ</span>
+                <strong>MORE.</strong>
+                <span>LIVE MORE.</span>
+              </div>
+
             </div>
 
           </div>
 
-        </div>
-
-      </section>
+        </section>
+      )}
 
       {/* =====================================
           BENEFITS STRIP
@@ -291,232 +654,237 @@ function Home() {
       </section>
 
       {/* =====================================
-          CATEGORY SECTION
+          CATEGORY SECTION - CMS CONNECTED
       ===================================== */}
 
-      <section className="home-category-section">
+      {categoriesSection?.isVisible !== false && (
+        <section className="home-category-section">
 
-        <div className="home-section-heading">
+          <div className="home-section-heading">
 
-          <div>
-            <span className="home-section-label">
-              FIND YOUR NEXT READ
-            </span>
+            <div>
+              <span className="home-section-label">
+                {categorySectionSubtitle}
+              </span>
 
-            <h2>Explore by category</h2>
+              <h2>{categorySectionTitle}</h2>
 
-            <p>
-              There's a book for every mood, moment and ambition.
-            </p>
+              <p>{categorySectionDescription}</p>
+            </div>
+
+            <Link to="/shop" className="home-view-all">
+              View all books <span>→</span>
+            </Link>
+
           </div>
 
-          <Link to="/shop" className="home-view-all">
-            View all books <span>→</span>
-          </Link>
+          <div className="home-category-grid">
 
-        </div>
+            {visibleCategories.map((category, index) => {
+              const categoryStyleClasses = [
+                "home-cat-fiction",
+                "home-cat-business",
+                "home-cat-growth",
+                "home-cat-money",
+              ];
 
-        <div className="home-category-grid">
+              const categoryClass =
+                categoryStyleClasses[
+                  index % categoryStyleClasses.length
+                ];
 
-          <Link
-            to="/shop"
-            className="home-category-card home-cat-fiction"
-          >
-            <div className="home-category-number">01</div>
+              // Admin saves category names using `name`.
+              // `title` remains supported for older saved content.
+              const categoryName =
+                category.name || category.title || "Category";
 
-            <div className="home-category-content">
-              <span>Stories & imagination</span>
-              <h3>Fiction</h3>
-              <p>Escape into unforgettable worlds.</p>
-              <span className="home-category-arrow">↗</span>
-            </div>
-          </Link>
+              return (
+                <Link
+                  to={`/shop?category=${encodeURIComponent(
+                    categoryName
+                  )}`}
+                  className={`home-category-card ${categoryClass}`}
+                  key={
+                    category._id ||
+                    category.id ||
+                    `${categoryName}-${index}`
+                  }
+                >
 
-          <Link
-            to="/shop"
-            className="home-category-card home-cat-business"
-          >
-            <div className="home-category-number">02</div>
+                  <div className="home-category-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </div>
 
-            <div className="home-category-content">
-              <span>Ideas & success</span>
-              <h3>Business</h3>
-              <p>Build knowledge and ambition.</p>
-              <span className="home-category-arrow">↗</span>
-            </div>
-          </Link>
+                  <div className="home-category-content">
+                    <span>{category.subtitle || ""}</span>
+                    <h3>{categoryName}</h3>
+                    <p>{category.description || ""}</p>
+                    <span className="home-category-arrow">↗</span>
+                  </div>
 
-          <Link
-            to="/shop"
-            className="home-category-card home-cat-growth"
-          >
-            <div className="home-category-number">03</div>
+                </Link>
+              );
+            })}
 
-            <div className="home-category-content">
-              <span>Mindset & habits</span>
-              <h3>Self Growth</h3>
-              <p>Become a better version of you.</p>
-              <span className="home-category-arrow">↗</span>
-            </div>
-          </Link>
-
-          <Link
-            to="/shop"
-            className="home-category-card home-cat-money"
-          >
-            <div className="home-category-number">04</div>
-
-            <div className="home-category-content">
-              <span>Money & mindset</span>
-              <h3>Finance</h3>
-              <p>Make smarter money decisions.</p>
-              <span className="home-category-arrow">↗</span>
-            </div>
-          </Link>
-
-        </div>
-
-      </section>
-
-      {/* =====================================
-          FEATURED BOOKS SECTION
-      ===================================== */}
-
-      <section className="home-book-showcase">
-
-        <div className="home-section-heading">
-
-          <div>
-            <span className="home-section-label">
-              HANDPICKED FOR YOU
-            </span>
-
-            <h2>Readers' favourites</h2>
-
-            <p>
-              Start with the books readers can't stop talking about.
-            </p>
           </div>
 
-          <Link to="/shop" className="home-view-all">
-            Shop all books <span>→</span>
-          </Link>
-
-        </div>
-
-        <div className="home-featured-books">
-
-          <Link to="/shop" className="home-featured-book">
-
-            <div className="home-featured-cover">
-
-              <img
-                src="/assets/atomic-habits.jpg"
-                alt="Atomic Habits by James Clear"
-              />
-
-              <span className="home-book-tag">
-                BESTSELLER
-              </span>
-
-            </div>
-
-            <div className="home-featured-info">
-              <span>PERSONAL DEVELOPMENT</span>
-              <h3>Atomic Habits</h3>
-              <p>James Clear</p>
-            </div>
-
-          </Link>
-
-          <Link to="/shop" className="home-featured-book">
-
-            <div className="home-featured-cover">
-
-              <img
-                src="/assets/psychology-of-money.jpg"
-                alt="The Psychology of Money by Morgan Housel"
-              />
-
-              <span className="home-book-tag">
-                POPULAR PICK
-              </span>
-
-            </div>
-
-            <div className="home-featured-info">
-              <span>FINANCE</span>
-              <h3>The Psychology of Money</h3>
-              <p>Morgan Housel</p>
-            </div>
-
-          </Link>
-
-          <Link to="/shop" className="home-featured-book">
-
-            <div className="home-featured-cover">
-
-              <img
-                src="/assets/rich-dad-poor-dad.jpg"
-                alt="Rich Dad Poor Dad by Robert Kiyosaki"
-              />
-
-              <span className="home-book-tag">
-                READER FAVOURITE
-              </span>
-
-            </div>
-
-            <div className="home-featured-info">
-              <span>FINANCIAL LITERACY</span>
-              <h3>Rich Dad Poor Dad</h3>
-              <p>Robert Kiyosaki</p>
-            </div>
-
-          </Link>
-
-        </div>
-
-      </section>
+        </section>
+      )}
 
       {/* =====================================
-          PROMOTIONAL BANNER
+          FEATURED BOOKS SECTION - CMS CONNECTED
       ===================================== */}
 
-      <section className="home-reading-banner">
+      {featuredBooksSection?.isVisible !== false && (
+        <section className="home-book-showcase">
 
-        <div className="home-reading-banner-content">
+          <div className="home-section-heading">
 
-          <span className="home-section-label">
-            A WORLD BETWEEN THE PAGES
-          </span>
+            <div>
+              <span className="home-section-label">
+                {featuredBooksSubtitle}
+              </span>
 
-          <h2>
-            Make time for
-            <br />
-            <span>the things that matter.</span>
-          </h2>
+              <h2>{featuredBooksTitle}</h2>
 
-          <p>
-            One chapter at a time. One idea at a time.
-            Let every book take you somewhere new.
-          </p>
+              <p>{featuredBooksDescription}</p>
+            </div>
 
-          <Link to="/shop" className="home-banner-btn">
-            Find your next book <span>→</span>
-          </Link>
+            <Link
+              to={featuredBooksButtonLink}
+              className="home-view-all"
+            >
+              {featuredBooksButtonText} <span>→</span>
+            </Link>
 
-        </div>
+          </div>
 
-        <div className="home-banner-decoration">
-          <span className="home-banner-star">✳</span>
-          <span className="home-banner-circle"></span>
-          <span className="home-banner-text">
-            READ • DREAM • DISCOVER
-          </span>
-        </div>
+          <div className="home-featured-books">
 
-      </section>
+            {featuredBooksToDisplay.map((book, index) => {
+              const bookTitle = book.title || "Untitled book";
+              const bookAuthor = book.author || "Unknown author";
+
+              const bookImage = book.image
+                ? book.image.startsWith("/")
+                  ? book.image
+                  : getHomeBookImage(book)
+                : getHomeBookImage(book);
+
+              const bookCategory =
+                book.category ||
+                book.genre ||
+                (bookTitle.toLowerCase().includes("psychology")
+                  ? "FINANCE"
+                  : "FEATURED BOOK");
+
+              const defaultTags = [
+                "BESTSELLER",
+                "POPULAR PICK",
+                "READER FAVOURITE",
+              ];
+
+              return (
+                <Link
+                  to="/shop"
+                  className="home-featured-book"
+                  key={
+                    book.id ??
+                    book._id ??
+                    `${bookTitle}-${index}`
+                  }
+                >
+
+                  <div className="home-featured-cover">
+
+                    <img
+                      src={bookImage}
+                      alt={`${bookTitle} by ${bookAuthor}`}
+                      loading="lazy"
+                      onError={(event) => {
+                        event.currentTarget.src =
+                          "/assets/atomic-habits.jpg";
+                      }}
+                    />
+
+                    <span className="home-book-tag">
+                      {book.tag ||
+                        defaultTags[index % defaultTags.length]}
+                    </span>
+
+                  </div>
+
+                  <div className="home-featured-info">
+                    <span>{String(bookCategory).toUpperCase()}</span>
+                    <h3>{bookTitle}</h3>
+                    <p>{bookAuthor}</p>
+                  </div>
+
+                </Link>
+              );
+            })}
+
+            {hasCmsBookSelection &&
+              !booksLoading &&
+              featuredBookIds.length > 0 &&
+              selectedFeaturedBooks.length === 0 && (
+                <p className="home-featured-empty">
+                  The selected books are currently unavailable.
+                </p>
+              )}
+
+            {hasCmsBookSelection &&
+              featuredBookIds.length === 0 && (
+                <p className="home-featured-empty">
+                  Featured books will be added soon.
+                </p>
+              )}
+
+          </div>
+
+        </section>
+      )}
+
+      {/* =====================================
+          PROMOTIONAL BANNER - CMS CONNECTED
+      ===================================== */}
+
+      {promotionalBannerSection?.isVisible !== false && (
+        <section className="home-reading-banner">
+
+          <div className="home-reading-banner-content">
+
+            <span className="home-section-label">
+              {promotionalBannerSubtitle}
+            </span>
+
+            <h2>
+              {promotionalBannerFirstLine}
+              <br />
+              <span>{promotionalBannerSecondLine}</span>
+            </h2>
+
+            <p>{promotionalBannerDescription}</p>
+
+            <Link
+              to={promotionalBannerButtonLink}
+              className="home-banner-btn"
+            >
+              {promotionalBannerButtonText} <span>→</span>
+            </Link>
+
+          </div>
+
+          <div className="home-banner-decoration">
+            <span className="home-banner-star">✳</span>
+            <span className="home-banner-circle"></span>
+            <span className="home-banner-text">
+              READ • DREAM • DISCOVER
+            </span>
+          </div>
+
+        </section>
+      )}
 
       {/* =====================================
           FINAL CTA
@@ -591,7 +959,7 @@ function Home() {
               onClick={openBookstoreVideo}
             >
               <span>▶</span>
-              Play Video 
+              Play Video
             </button>
 
           </div>
@@ -630,6 +998,7 @@ function Home() {
               <span className="rating-number">
                 {rating.toFixed(1)}
               </span>
+
               <span>/5</span>
             </strong>
 
