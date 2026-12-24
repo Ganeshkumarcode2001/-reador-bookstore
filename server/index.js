@@ -2,15 +2,22 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import mongoose from "mongoose";
 
 import booksRouter from "./routes/books.js";
 import ordersRouter from "./routes/orders.js";
 import authRouter from "./routes/auth.js";
 import contactRouter from "./routes/contact.js";
+import adminRouter from "./routes/admin.js";
+import pageContentRouter from "./routes/pageContent.js";
 
 import { pool } from "./config/db.js";
+import connectMongoDB from "./config/mongodb.js";
 
-// Load environment variables
+// ========================================
+// LOAD ENVIRONMENT VARIABLES
+// ========================================
+
 dotenv.config();
 
 const app = express();
@@ -20,9 +27,18 @@ const app = express();
 // ========================================
 
 const allowedOrigins = [
+  // Customer frontend
   "http://localhost:5173",
   "http://127.0.0.1:5173",
+
+  // Admin CMS
+  "http://localhost:5174",
+  "http://127.0.0.1:5174",
+
+  // Production customer website
   "https://reador-bookstore.vercel.app",
+
+  // Environment configuration
   process.env.CLIENT_URL,
 ].filter(Boolean);
 
@@ -35,17 +51,17 @@ const isAllowedVercelPreview = (origin) => {
 
 const corsOptions = {
   origin: (origin, callback) => {
-    // Allow requests without an Origin header (server-to-server tools).
+    // Allow requests without an Origin header.
     if (!origin) {
       return callback(null, true);
     }
 
-    // Allow configured production and local development origins.
+    // Check approved frontend origins.
     if (allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
 
-    // Allow Reador Vercel preview deployments.
+    // Allow official Vercel preview deployments.
     if (isAllowedVercelPreview(origin)) {
       return callback(null, true);
     }
@@ -55,14 +71,26 @@ const corsOptions = {
     return callback(new Error("Not allowed by CORS"));
   },
 
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  methods: [
+    "GET",
+    "POST",
+    "PUT",
+    "PATCH",
+    "DELETE",
+    "OPTIONS",
+  ],
 
-  allowedHeaders: ["Content-Type", "Authorization"],
+  allowedHeaders: [
+    "Content-Type",
+    "Authorization",
+  ],
+
+  credentials: true,
 
   optionsSuccessStatus: 204,
 };
 
-// Apply CORS to all API routes and handle preflight requests.
+// Apply CORS middleware.
 app.use(cors(corsOptions));
 
 // ========================================
@@ -83,7 +111,7 @@ app.get("/", (req, res) => {
 });
 
 // ========================================
-// DATABASE CONNECTION TEST
+// MYSQL CONNECTION TEST
 // ========================================
 
 app.get("/api/test-db", async (req, res) => {
@@ -98,13 +126,29 @@ app.get("/api/test-db", async (req, res) => {
       database: result[0].database_name,
     });
   } catch (error) {
-    console.error("Database connection error:", error);
+    console.error("MySQL connection error:", error);
 
     res.status(500).json({
       success: false,
       message: "MySQL Connection Failed",
     });
   }
+});
+
+// ========================================
+// MONGODB CONNECTION TEST
+// ========================================
+
+app.get("/api/test-mongodb", (req, res) => {
+  const isConnected = mongoose.connection.readyState === 1;
+
+  res.status(isConnected ? 200 : 503).json({
+    success: isConnected,
+    message: isConnected
+      ? "MongoDB Connected Successfully!"
+      : "MongoDB Not Connected",
+    database: mongoose.connection.name || null,
+  });
 });
 
 // ========================================
@@ -115,6 +159,12 @@ app.use("/api/books", booksRouter);
 app.use("/api/orders", ordersRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/contact", contactRouter);
+
+// Admin authentication and management.
+app.use("/api/admin", adminRouter);
+
+// Website CMS content management.
+app.use("/api/page-content", pageContentRouter);
 
 // ========================================
 // 404 HANDLER
@@ -150,6 +200,28 @@ app.use((error, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`Reador API running on port ${PORT}`);
-});
+const startServer = async () => {
+  try {
+    // Connect MongoDB before starting the server.
+    await connectMongoDB();
+
+    app.listen(PORT, () => {
+      console.log("------------------------------------");
+      console.log("Reador Backend Started Successfully");
+      console.log("------------------------------------");
+      console.log(`API Server: http://localhost:${PORT}`);
+      console.log("Customer: http://localhost:5173");
+      console.log("Admin CMS: http://localhost:5174");
+      console.log("------------------------------------");
+    });
+  } catch (error) {
+    console.error(
+      "Unable to start Reador server:",
+      error.message
+    );
+
+    process.exit(1);
+  }
+};
+
+startServer();
