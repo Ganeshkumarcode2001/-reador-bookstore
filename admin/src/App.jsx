@@ -26,6 +26,7 @@ import {
 
 import "./App.css";
 import HomeEditor from "./pages/HomeEditor";
+import BooksEditor from "./pages/BooksEditor";
 
 const API_URL = "http://localhost:5000";
 
@@ -66,7 +67,7 @@ function Login() {
         throw new Error(data.message || "Login failed.");
       }
 
-      // Store the Admin authentication token
+      // Store Admin authentication token
       localStorage.setItem("reador_admin_token", data.token);
 
       // Store Admin profile information
@@ -75,7 +76,6 @@ function Login() {
         JSON.stringify(data.admin)
       );
 
-      // Navigate to Admin Dashboard
       navigate("/dashboard");
 
     } catch (err) {
@@ -413,9 +413,7 @@ function Dashboard() {
 
     <div className="dashboard-layout">
 
-      {/* ==================================
-          SIDEBAR
-      ================================== */}
+      {/* SIDEBAR */}
 
       <aside className="sidebar">
 
@@ -430,7 +428,6 @@ function Dashboard() {
         <p className="sidebar-caption">
           MANAGEMENT
         </p>
-
 
         {/* NAVIGATION */}
 
@@ -465,7 +462,6 @@ function Dashboard() {
 
         </nav>
 
-
         {/* LOGOUT */}
 
         <button
@@ -483,12 +479,9 @@ function Dashboard() {
       </aside>
 
 
-      {/* ==================================
-          MAIN DASHBOARD CONTENT
-      ================================== */}
+      {/* MAIN DASHBOARD CONTENT */}
 
       <main className="dashboard-main">
-
 
         {/* HEADER */}
 
@@ -503,7 +496,6 @@ function Dashboard() {
             <h2>Dashboard</h2>
 
           </div>
-
 
           {/* ADMIN PROFILE */}
 
@@ -580,7 +572,10 @@ function Dashboard() {
                 role="button"
                 tabIndex={0}
                 onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
+                  if (
+                    event.key === "Enter" ||
+                    event.key === " "
+                  ) {
                     event.preventDefault();
                     navigate(item.path);
                   }
@@ -603,9 +598,12 @@ function Dashboard() {
                 </p>
 
                 <span>
+
                   {item.label === "Home Page"
                     ? "Edit Home Page"
-                    : "Coming next"}
+                    : item.label === "Books"
+                      ? "Manage Books"
+                      : "Coming next"}
 
                   <ArrowRight size={15} />
 
@@ -669,6 +667,14 @@ export default function App() {
       <Route
         path="/home-editor"
         element={<HomeEditor />}
+      />
+
+
+      {/* BOOKS MANAGEMENT */}
+
+      <Route
+        path="/books"
+        element={<BooksEditor />}
       />
 
 
