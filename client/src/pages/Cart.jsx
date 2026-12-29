@@ -134,6 +134,12 @@ export default function Cart() {
 
             {groupedCart.map((book) => {
               const bookImage = getBookImage(book);
+              const availableStock = Math.max(
+                0,
+                Number(book.stock ?? 0)
+              );
+              const isStockLimitReached =
+                book.quantity >= availableStock;
 
               return (
                 <article
@@ -219,6 +225,12 @@ export default function Cart() {
                     <button
                       type="button"
                       aria-label="Increase quantity"
+                      disabled={isStockLimitReached}
+                      title={
+                        isStockLimitReached
+                          ? `Only ${availableStock} copies are available`
+                          : "Increase quantity"
+                      }
                       onClick={() => addToCart(book)}
                     >
                       +
@@ -604,10 +616,18 @@ export default function Cart() {
           transition: .2s;
         }
 
-        .cart-quantity button:hover {
+        .cart-quantity button:hover:not(:disabled) {
           background: var(--cart-brown);
           color: white;
           border-color: var(--cart-brown);
+        }
+
+        .cart-quantity button:disabled {
+          opacity: .4;
+          cursor: not-allowed;
+          background: #eee9e2;
+          color: #a09589;
+          border-color: var(--cart-border);
         }
 
         .cart-quantity span {

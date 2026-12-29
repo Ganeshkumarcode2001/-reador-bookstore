@@ -1,3 +1,4 @@
+
 import {
   createContext,
   useContext,
@@ -26,20 +27,13 @@ const normalizeBook = (book) => {
       .replace(/^\/+/, "")
       .replace(/^public\//, "");
 
-    // Already inside assets
     if (image.startsWith("assets/")) {
-      // Keep as is
-    }
-    // Icons folder
-    else if (image.startsWith("icons/")) {
+      // Already inside assets
+    } else if (image.startsWith("icons/")) {
       image = `assets/${image}`;
-    }
-    // Other folders
-    else if (image.includes("/")) {
+    } else if (image.includes("/")) {
       image = `assets/${image}`;
-    }
-    // Just filename
-    else {
+    } else {
       image = `assets/icons/${image}`;
     }
 
@@ -146,10 +140,32 @@ export function StoreProvider({ children }) {
   }, [wishlist]);
 
   // ===============================
-  // ADD TO CART
+  // ADD TO CART WITH STOCK VALIDATION
   // ===============================
   const addToCart = (book) => {
     const updatedBook = normalizeBook(book);
+    const availableStock = Number(updatedBook.stock ?? 0);
+
+    const currentQuantity = cart.filter(
+      (item) =>
+        String(item.id) === String(updatedBook.id)
+    ).length;
+
+    if (availableStock <= 0) {
+      showToast(
+        "This book is currently out of stock.",
+        "info"
+      );
+      return;
+    }
+
+    if (currentQuantity >= availableStock) {
+      showToast(
+        `Only ${availableStock} copies are available.`,
+        "info"
+      );
+      return;
+    }
 
     setCart((previous) => [
       ...previous,
@@ -157,7 +173,7 @@ export function StoreProvider({ children }) {
     ]);
 
     showToast(
-      `${book.title || book.book_title || "Book"} added to cart!`,
+      `${updatedBook.title || updatedBook.book_title || "Book"} added to cart!`,
       "success"
     );
   };
@@ -167,7 +183,9 @@ export function StoreProvider({ children }) {
   // ===============================
   const removeFromCart = (bookId) => {
     setCart((previous) =>
-      previous.filter((book) => book.id !== bookId)
+      previous.filter(
+        (book) => String(book.id) !== String(bookId)
+      )
     );
 
     showToast("Item removed from cart", "info");
@@ -179,7 +197,7 @@ export function StoreProvider({ children }) {
   const decrementCartItem = (bookId) => {
     setCart((previous) => {
       const index = previous.findIndex(
-        (book) => book.id === bookId
+        (book) => String(book.id) === String(bookId)
       );
 
       if (index === -1) return previous;
@@ -197,11 +215,14 @@ export function StoreProvider({ children }) {
     const updatedBook = normalizeBook(book);
 
     const alreadyExists = wishlist.some(
-      (item) => item.id === updatedBook.id
+      (item) => String(item.id) === String(updatedBook.id)
     );
 
     if (alreadyExists) {
-      showToast("This book is already in your wishlist!", "info");
+      showToast(
+        "This book is already in your wishlist!",
+        "info"
+      );
       return;
     }
 
@@ -211,7 +232,7 @@ export function StoreProvider({ children }) {
     ]);
 
     showToast(
-      `${book.title || book.book_title || "Book"} added to wishlist!`,
+      `${updatedBook.title || updatedBook.book_title || "Book"} added to wishlist!`,
       "success"
     );
   };
@@ -221,7 +242,9 @@ export function StoreProvider({ children }) {
   // ===============================
   const removeFromWishlist = (bookId) => {
     setWishlist((previous) =>
-      previous.filter((book) => book.id !== bookId)
+      previous.filter(
+        (book) => String(book.id) !== String(bookId)
+      )
     );
 
     showToast("Item removed from wishlist", "info");
@@ -264,4 +287,4 @@ export function StoreProvider({ children }) {
 // ===============================
 export function useStore() {
   return useContext(StoreContext);
-} 
+}
