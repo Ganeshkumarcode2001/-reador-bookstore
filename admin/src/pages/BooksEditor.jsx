@@ -15,7 +15,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import "./BooksEditor.css";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://reador-backend.onrender.com";
 
 const emptyForm = {
   title: "",

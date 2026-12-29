@@ -28,7 +28,7 @@ import "./App.css";
 import HomeEditor from "./pages/HomeEditor";
 import BooksEditor from "./pages/BooksEditor";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://reador-backend.onrender.com";
 
 // ==========================================
 // ADMIN LOGIN PAGE
